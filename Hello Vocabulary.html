@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Vocab — Units 1–12</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0f0e0c; --surface:#1a1916; --surface2:#232220; --border:#2e2c29;
+    --text:#f0ede6; --muted:#888074;
+    --c1:#e8c56d; --c2:#7ec8a4; --c3:#e07f7f; --c4:#7aacdc;
+    --c5:#f0b030; --c6:#50d890; --c7:#f09090; --c8:#6ab8f8;
+    --c9:#b07edc; --c10:#dc9e5a; --c11:#dc7aac; --c12:#5adcd4; --cp:#8dc44e;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; }
+
+  header { padding:2.5rem 2rem 0; text-align:center; }
+  header h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,3.2rem); letter-spacing:-.02em; background:linear-gradient(135deg,var(--c1) 0%,#f5dfa0 50%,var(--c2) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  header p { color:var(--muted); font-size:.9rem; margin-top:.4rem; letter-spacing:.04em; text-transform:uppercase; }
+
+  .unit-tabs { display:flex; gap:.5rem; padding:2rem 2rem .5rem; overflow-x:auto; scrollbar-width:none; justify-content:center; flex-wrap:wrap; }
+  .unit-tab { background:var(--surface); border:1.5px solid var(--border); color:var(--muted); padding:.55rem 1.3rem; border-radius:100px; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:.85rem; font-weight:500; transition:all .2s ease; white-space:nowrap; }
+  .unit-tab:hover { color:var(--text); border-color:#555; }
+  .unit-tab.active[data-unit="1"]  { background:#3a2e00; border-color:var(--c1);  color:var(--c1); }
+  .unit-tab.active[data-unit="2"]  { background:#0a2e1e; border-color:var(--c2);  color:var(--c2); }
+  .unit-tab.active[data-unit="3"]  { background:#2e0e0e; border-color:var(--c3);  color:var(--c3); }
+  .unit-tab.active[data-unit="4"]  { background:#0a1e30; border-color:var(--c4);  color:var(--c4); }
+  .unit-tab.active[data-unit="5"]  { background:#3a2800; border-color:var(--c5);  color:var(--c5); }
+  .unit-tab.active[data-unit="6"]  { background:#002e16; border-color:var(--c6);  color:var(--c6); }
+  .unit-tab.active[data-unit="7"]  { background:#2e1010; border-color:var(--c7);  color:var(--c7); }
+  .unit-tab.active[data-unit="8"]  { background:#0a1e2e; border-color:var(--c8);  color:var(--c8); }
+  .unit-tab.active[data-unit="9"]  { background:#1e0a30; border-color:var(--c9);  color:var(--c9); }
+  .unit-tab.active[data-unit="10"] { background:#2e1800; border-color:var(--c10); color:var(--c10); }
+  .unit-tab.active[data-unit="11"] { background:#2e0a20; border-color:var(--c11); color:var(--c11); }
+  .unit-tab.active[data-unit="12"] { background:#002e2c; border-color:var(--c12); color:var(--c12); }
+  .unit-tab.active[data-unit="p"]  { background:#102200; border-color:var(--cp);  color:var(--cp); }
+
+  .unit-panel { display:none; padding:1rem 2rem 4rem; max-width:1100px; margin:0 auto; }
+  .unit-panel.active { display:block; }
+
+  .unit-title { font-family:'Playfair Display',serif; font-size:1.6rem; margin-bottom:1.8rem; padding-bottom:.8rem; border-bottom:1px solid var(--border); }
+  .unit-panel[data-unit="1"]  .unit-title { color:var(--c1); }
+  .unit-panel[data-unit="2"]  .unit-title { color:var(--c2); }
+  .unit-panel[data-unit="3"]  .unit-title { color:var(--c3); }
+  .unit-panel[data-unit="4"]  .unit-title { color:var(--c4); }
+  .unit-panel[data-unit="5"]  .unit-title { color:var(--c5); }
+  .unit-panel[data-unit="6"]  .unit-title { color:var(--c6); }
+  .unit-panel[data-unit="7"]  .unit-title { color:var(--c7); }
+  .unit-panel[data-unit="8"]  .unit-title { color:var(--c8); }
+  .unit-panel[data-unit="9"]  .unit-title { color:var(--c9); }
+  .unit-panel[data-unit="10"] .unit-title { color:var(--c10); }
+  .unit-panel[data-unit="11"] .unit-title { color:var(--c11); }
+  .unit-panel[data-unit="12"] .unit-title { color:var(--c12); }
+  .unit-panel[data-unit="p"]  .unit-title { color:var(--cp); }
+
+  .section { margin-bottom:2.5rem; }
+  .section-header { display:flex; align-items:center; gap:.7rem; margin-bottom:1rem; }
+  .section-label { font-size:.7rem; font-weight:600; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); background:var(--surface2); padding:.3rem .7rem; border-radius:4px; }
+  .section-count { font-size:.75rem; color:var(--muted); font-family:'DM Mono',monospace; }
+
+  .chip-grid { display:flex; flex-wrap:wrap; gap:.5rem; }
+  .chip { background:var(--surface); border:1px solid var(--border); color:var(--text); padding:.4rem .9rem; border-radius:6px; font-size:.875rem; font-family:'DM Mono',monospace; transition:background .15s; cursor:default; }
+  .chip:hover { background:var(--surface2); }
+
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:.6rem; }
+  .vocab-card { height:72px; cursor:pointer; perspective:600px; }
+  .card-inner { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform .38s cubic-bezier(.4,0,.2,1); }
+  .vocab-card.flipped .card-inner { transform:rotateY(180deg); }
+  .card-front,.card-back { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:8px; display:flex; align-items:center; justify-content:center; padding:.4rem .6rem; text-align:center; }
+  .card-front { background:var(--surface); border:1px solid var(--border); }
+  .card-front .word { font-weight:600; font-size:.875rem; line-height:1.3; }
+  .card-front .pos { font-size:.68rem; color:var(--muted); font-family:'DM Mono',monospace; display:block; margin-top:.15rem; }
+  .card-back { background:var(--surface2); border:1px solid #3a3830; transform:rotateY(180deg); font-size:.78rem; color:var(--muted); font-family:'DM Mono',monospace; line-height:1.4; }
+
+  .unit-panel[data-unit="1"]  .card-front { border-top:2px solid var(--c1); }
+  .unit-panel[data-unit="2"]  .card-front { border-top:2px solid var(--c2); }
+  .unit-panel[data-unit="3"]  .card-front { border-top:2px solid var(--c3); }
+  .unit-panel[data-unit="4"]  .card-front { border-top:2px solid var(--c4); }
+  .unit-panel[data-unit="5"]  .card-front { border-top:2px solid var(--c5); }
+  .unit-panel[data-unit="6"]  .card-front { border-top:2px solid var(--c6); }
+  .unit-panel[data-unit="7"]  .card-front { border-top:2px solid var(--c7); }
+  .unit-panel[data-unit="8"]  .card-front { border-top:2px solid var(--c8); }
+  .unit-panel[data-unit="9"]  .card-front { border-top:2px solid var(--c9); }
+  .unit-panel[data-unit="10"] .card-front { border-top:2px solid var(--c10); }
+  .unit-panel[data-unit="11"] .card-front { border-top:2px solid var(--c11); }
+  .unit-panel[data-unit="12"] .card-front { border-top:2px solid var(--c12); }
+
+  .syn-table { width:100%; border-collapse:collapse; }
+  .syn-table tr { border-bottom:1px solid var(--border); }
+  .syn-table tr:last-child { border-bottom:none; }
+  .syn-table td { padding:.55rem .5rem; vertical-align:middle; }
+  .syn-word { font-weight:600; font-size:.9rem; min-width:140px; font-family:'DM Mono',monospace; }
+  .syn-pills { display:flex; flex-wrap:wrap; gap:.3rem; }
+  .syn-pill { font-size:.75rem; padding:.2rem .6rem; border-radius:100px; background:#1e2e1a; color:var(--c2); border:1px solid #2a4030; font-family:'DM Mono',monospace; }
+  .ant-pill { font-size:.75rem; padding:.2rem .6rem; border-radius:100px; background:#2e1a1a; color:var(--c3); border:1px solid #4a2a2a; font-family:'DM Mono',monospace; }
+  .syn-toggle { background:none; border:none; cursor:pointer; color:var(--muted); font-size:.75rem; padding:.2rem .5rem; border-radius:4px; font-family:'DM Sans',sans-serif; transition:color .15s; }
+  .syn-toggle:hover { color:var(--text); }
+  .syn-hidden { display:none; }
+  .syn-label { font-size:.65rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-right:.3rem; }
+
+  .deriv-list { display:flex; flex-direction:column; gap:.45rem; }
+  .deriv-row { display:flex; align-items:baseline; flex-wrap:wrap; gap:.35rem; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:.5rem .8rem; }
+  .deriv-root { font-weight:600; font-size:.85rem; color:var(--c1); font-family:'DM Mono',monospace; min-width:90px; }
+  .deriv-chip { font-size:.78rem; padding:.15rem .55rem; background:var(--bg); border:1px solid var(--border); border-radius:4px; color:var(--muted); font-family:'DM Mono',monospace; }
+
+  .confusion-grid { display:flex; flex-wrap:wrap; gap:.6rem; }
+  .confusion-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:.6rem .9rem; display:flex; flex-wrap:wrap; gap:.3rem; align-items:center; }
+  .conf-word { font-family:'DM Mono',monospace; font-size:.82rem; color:var(--c4); background:#0a1e30; border:1px solid #1a3a5a; border-radius:4px; padding:.15rem .5rem; }
+  .conf-sep { color:var(--muted); font-size:.75rem; }
+
+  .progress-bar { position:fixed; top:0; left:0; height:2.5px; background:linear-gradient(90deg,var(--c1),var(--c2)); width:0; transition:width .3s ease; z-index:100; }
+  .scroll-top { position:fixed; bottom:1.5rem; right:1.5rem; width:38px; height:38px; background:var(--surface2); border:1px solid var(--border); border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:opacity .2s; color:var(--muted); font-size:1rem; }
+  .scroll-top.visible { opacity:1; }
+  .scroll-top:hover { color:var(--text); }
+  .reveal-btn { background:none; border:1px solid var(--border); color:var(--muted); font-size:.75rem; padding:.25rem .7rem; border-radius:100px; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all .15s; }
+  .reveal-btn:hover { border-color:#666; color:var(--text); }
+
+  /* ── QUIZ ── */
+  .quiz-intro { color:var(--muted); font-size:.85rem; margin-bottom:1.5rem; }
+  .quiz-grid { display:flex; flex-direction:column; gap:1.2rem; }
+  .quiz-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.2rem 1.4rem; }
+  .quiz-num { font-size:.68rem; color:var(--muted); font-family:'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; margin-bottom:.4rem; }
+  .quiz-q { font-size:.9rem; line-height:1.65; margin-bottom:.9rem; }
+  .quiz-opts { display:grid; grid-template-columns:1fr 1fr; gap:.4rem; margin-bottom:.7rem; }
+  .quiz-opt { background:var(--bg); border:1px solid var(--border); color:var(--muted); font-size:.8rem; padding:.5rem .8rem; border-radius:6px; text-align:left; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all .15s; line-height:1.4; }
+  .quiz-opt:hover:not(:disabled) { border-color:#555; color:var(--text); }
+  .quiz-opt.selected { border-color:var(--c4); color:var(--c4); background:#0a1e30; }
+  .quiz-opt.correct { background:#0a2e1a; border-color:var(--c2); color:var(--c2); font-weight:600; }
+  .quiz-opt.wrong { background:#2e0a0a; border-color:#5a2a2a; color:#a06060; }
+  .quiz-opt.faded { opacity:.35; }
+  .quiz-reveal { background:none; border:1px solid var(--border); color:var(--muted); font-size:.75rem; padding:.3rem .9rem; border-radius:100px; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all .15s; }
+  .quiz-reveal:hover { border-color:#666; color:var(--text); }
+  .quiz-section-title { font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.1em; color:var(--cp); margin:1.5rem 0 .8rem; padding-bottom:.4rem; border-bottom:1px solid var(--border); }
+
+  @media (max-width:600px) {
+    .unit-tabs { padding:1.5rem 1rem .5rem; }
+    .unit-panel { padding:1rem 1rem 4rem; }
+    .card-grid { grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); }
+    .syn-word { min-width:100px; font-size:.8rem; }
+    .quiz-opts { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<header>
+  <h1>Hello Vocab</h1>
+  <p>Units 1–12 · Tap cards to reveal · Synonyms hidden by default</p>
+</header>
+
+<div class="unit-tabs">
+  <button class="unit-tab active" data-unit="1"  onclick="switchUnit(1)">Unit 1 · Care</button>
+  <button class="unit-tab" data-unit="2"  onclick="switchUnit(2)">Unit 2 · Machines</button>
+  <button class="unit-tab" data-unit="3"  onclick="switchUnit(3)">Unit 3 · Nature</button>
+  <button class="unit-tab" data-unit="4"  onclick="switchUnit(4)">Unit 4 · Marine Life</button>
+  <button class="unit-tab" data-unit="5"  onclick="switchUnit(5)">Unit 5 · Mindset</button>
+  <button class="unit-tab" data-unit="6"  onclick="switchUnit(6)">Unit 6 · Hang Out</button>
+  <button class="unit-tab" data-unit="7"  onclick="switchUnit(7)">Unit 7 · Airport</button>
+  <button class="unit-tab" data-unit="8"  onclick="switchUnit(8)">Unit 8 · History</button>
+  <button class="unit-tab" data-unit="9"  onclick="switchUnit(9)">Unit 9 · Universe</button>
+  <button class="unit-tab" data-unit="10" onclick="switchUnit(10)">Unit 10 · Kindness</button>
+  <button class="unit-tab" data-unit="11" onclick="switchUnit(11)">Unit 11 · Literature</button>
+  <button class="unit-tab" data-unit="12" onclick="switchUnit(12)">Unit 12 · University</button>
+  <button class="unit-tab" data-unit="p"  onclick="switchUnit('p')">&#9998; Practice</button>
+</div>
+
+<!-- ═══ UNIT 1 ═══ -->
+<div class="unit-panel active" data-unit="1" id="unit-1">
+  <h2 class="unit-title">Unit 1 — Inside the World of Care</h2>
+  <div class="section"><div class="section-header"><span class="section-label">Phrasal Verbs &amp; Idioms</span></div><div class="chip-grid" id="pv1"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Core Vocabulary</span><button class="reveal-btn" onclick="flipAll('cards1')">Flip all</button></div><div class="card-grid" id="cards1"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Synonyms &amp; Antonyms</span></div><table class="syn-table" id="syn1"></table></div>
+  <div class="section"><div class="section-header"><span class="section-label">Derivative Families</span></div><div class="deriv-list" id="deriv1"></div></div>
+</div>
+
+<!-- ═══ UNIT 2 ═══ -->
+<div class="unit-panel" data-unit="2" id="unit-2">
+  <h2 class="unit-title">Unit 2 — The Power of Machines</h2>
+  <div class="section"><div class="section-header"><span class="section-label">Phrasal Verbs &amp; Idioms</span></div><div class="chip-grid" id="pv2"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Core Vocabulary</span><button class="reveal-btn" onclick="flipAll('cards2')">Flip all</button></div><div class="card-grid" id="cards2"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Synonyms &amp; Antonyms</span></div><table class="syn-table" id="syn2"></table></div>
+  <div class="section"><div class="section-header"><span class="section-label">Derivative Families</span></div><div class="deriv-list" id="deriv2"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Clear Confusions</span></div><div class="confusion-grid" id="conf2"></div></div>
+</div>
+
+<!-- ═══ UNIT 3 ═══ -->
+<div class="unit-panel" data-unit="3" id="unit-3">
+  <h2 class="unit-title">Unit 3 — Protect Nature, Protect Future</h2>
+  <div class="section"><div class="section-header"><span class="section-label">Phrasal Verbs &amp; Collocations</span></div><div class="chip-grid" id="pv3"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Idioms &amp; Expressions</span></div><div class="chip-grid" id="idioms3"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Verb + Preposition</span></div><div class="chip-grid" id="verbprep3"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Core Vocabulary</span><button class="reveal-btn" onclick="flipAll('cards3')">Flip all</button></div><div class="card-grid" id="cards3"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Synonyms &amp; Antonyms</span></div><table class="syn-table" id="syn3"></table></div>
+  <div class="section"><div class="section-header"><span class="section-label">Derivative Families</span></div><div class="deriv-list" id="deriv3"></div></div>
+</div>
+
+<!-- ═══ UNIT 4 ═══ -->
+<div class="unit-panel" data-unit="4" id="unit-4">
+  <h2 class="unit-title">Unit 4 — Marine Life</h2>
+  <div class="section"><div class="section-header"><span class="section-label">Phrasal Verbs &amp; Collocations</span></div><div class="chip-grid" id="pv4"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Idioms &amp; Expressions</span></div><div class="chip-grid" id="idioms4"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Verb + Preposition</span></div><div class="chip-grid" id="verbprep4"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Core Vocabulary</span><button class="reveal-btn" onclick="flipAll('cards4')">Flip all</button></div><div class="card-grid" id="cards4"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Synonyms &amp; Antonyms</span></div><table class="syn-table" id="syn4"></table></div>
+  <div class="section"><div class="section-header"><span class="section-label">Derivative Families</span></div><div class="deriv-list" id="deriv4"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Clear Confusions</span></div><div class="confusion-grid" id="conf4"></div></div>
+</div>
+
+<!-- ═══ UNIT 5 ═══ -->
+<div class="unit-panel" data-unit="5" id="unit-5">
+  <h2 class="unit-title">Unit 5 — From Muscles to Mindset</h2>
+  <div class="section"><div class="section-header"><span class="section-label">Phrasal Verbs &amp; Idioms</span></div><div class="chip-grid" id="pv5"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Core Vocabulary</span><button class="reveal-btn" onclick="flipAll('cards5')">Flip all</button></div><div class="card-grid" id="cards5"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Synonyms &amp; Antonyms</span></div><table class="syn-table" id="syn5"></table></div>
+  <div class="section"><div class="section-header"><span class="section-label">Derivative Families</span></div><div class="deriv-list" id="deriv5"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Clear Confusions</span></div><div class="confusion-grid" id="conf5"></div></div>
+</div>
+
+<!-- ═══ UNIT 6 ═══ -->
+<div class="unit-panel" data-unit="6" id="unit-6">
+  <h2 class="unit-title">Unit 6 — Let's Hang Out!</h2>
+  <div class="section"><div class="section-header"><span class="section-label">Phrasal Verbs &amp; Idioms</span></div><div class="chip-grid" id="pv6"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Core Vocabulary</span><button class="reveal-btn" onclick="flipAll('cards6')">Flip all</button></div><div class="card-grid" id="cards6"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Synonyms &amp; Antonyms</span></div><table class="syn-table" id="syn6"></table></div>
+  <div class="section"><div class="section-header"><span class="section-label">Derivative Families</span></div><div class="deriv-list" id="deriv6"></div></div>
+</div>
+
+<!-- ═══ UNIT 7 ═══ -->
+<div class="unit-panel" data-unit="7" id="unit-7">
+  <h2 class="unit-title">Unit 7 — At the Airport</h2>
+  <div class="section"><div class="section-header"><span class="section-label">Phrasal Verbs &amp; Idioms</span></div><div class="chip-grid" id="pv7"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Core Vocabulary</span><button class="reveal-btn" onclick="flipAll('cards7')">Flip all</button></div><div class="card-grid" id="cards7"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Synonyms &amp; Antonyms</span></div><table class="syn-table" id="syn7"></table></div>
+  <div class="section"><div class="section-header"><span class="section-label">Derivative Families</span></div><div class="deriv-list" id="deriv7"></div></div>
+</div>
+
+<!-- ═══ UNIT 8 ═══ -->
+<div class="unit-panel" data-unit="8" id="unit-8">
+  <h2 class="unit-title">Unit 8 — A Journey Through Time</h2>
+  <div class="section"><div class="section-header"><span class="section-label">Phrasal Verbs &amp; Collocations</span></div><div class="chip-grid" id="pv8"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Core Vocabulary</span><button class="reveal-btn" onclick="flipAll('cards8')">Flip all</button></div><div class="card-grid" id="cards8"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Synonyms &amp; Antonyms</span></div><table class="syn-table" id="syn8"></table></div>
+  <div class="section"><div class="section-header"><span class="section-label">Derivative Families</span></div><div class="deriv-list" id="deriv8"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Clear Confusions</span></div><div class="confusion-grid" id="conf8"></div></div>
+</div>
+
+<!-- ═══ UNIT 9 ═══ -->
+<div class="unit-panel" data-unit="9" id="unit-9">
+  <h2 class="unit-title">Unit 9 — The Universe's Mysteries</h2>
+  <div class="section"><div class="section-header"><span class="section-label">Phrasal Verbs &amp; Idioms</span></div><div class="chip-grid" id="pv9"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Core Vocabulary</span><button class="reveal-btn" onclick="flipAll('cards9')">Flip all</button></div><div class="card-grid" id="cards9"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Synonyms &amp; Antonyms</span></div><table class="syn-table" id="syn9"></table></div>
+  <div class="section"><div class="section-header"><span class="section-label">Derivative Families</span></div><div class="deriv-list" id="deriv9"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Clear Confusions</span></div><div class="confusion-grid" id="conf9"></div></div>
+</div>
+
+<!-- ═══ UNIT 10 ═══ -->
+<div class="unit-panel" data-unit="10" id="unit-10">
+  <h2 class="unit-title">Unit 10 — Expressions of Kindness Around the World</h2>
+  <div class="section"><div class="section-header"><span class="section-label">Phrasal Verbs &amp; Idioms</span></div><div class="chip-grid" id="pv10"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Core Vocabulary</span><button class="reveal-btn" onclick="flipAll('cards10')">Flip all</button></div><div class="card-grid" id="cards10"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Synonyms &amp; Antonyms</span></div><table class="syn-table" id="syn10"></table></div>
+  <div class="section"><div class="section-header"><span class="section-label">Derivative Families</span></div><div class="deriv-list" id="deriv10"></div></div>
+</div>
+
+<!-- ═══ UNIT 11 ═══ -->
+<div class="unit-panel" data-unit="11" id="unit-11">
+  <h2 class="unit-title">Unit 11 — Literature</h2>
+  <div class="section"><div class="section-header"><span class="section-label">Phrasal Verbs &amp; Idioms</span></div><div class="chip-grid" id="pv11"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Core Vocabulary</span><button class="reveal-btn" onclick="flipAll('cards11')">Flip all</button></div><div class="card-grid" id="cards11"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Synonyms &amp; Antonyms</span></div><table class="syn-table" id="syn11"></table></div>
+  <div class="section"><div class="section-header"><span class="section-label">Derivative Families</span></div><div class="deriv-list" id="deriv11"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Clear Confusions</span></div><div class="confusion-grid" id="conf11"></div></div>
+</div>
+
+<!-- ═══ UNIT 12 ═══ -->
+<div class="unit-panel" data-unit="12" id="unit-12">
+  <h2 class="unit-title">Unit 12 — University Life</h2>
+  <div class="section"><div class="section-header"><span class="section-label">Phrasal Verbs &amp; Idioms</span></div><div class="chip-grid" id="pv12"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Core Vocabulary</span><button class="reveal-btn" onclick="flipAll('cards12')">Flip all</button></div><div class="card-grid" id="cards12"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Synonyms &amp; Antonyms</span></div><table class="syn-table" id="syn12"></table></div>
+  <div class="section"><div class="section-header"><span class="section-label">Derivative Families</span></div><div class="deriv-list" id="deriv12"></div></div>
+  <div class="section"><div class="section-header"><span class="section-label">Clear Confusions</span></div><div class="confusion-grid" id="conf12"></div></div>
+</div>
+
+<!-- ═══ PRACTICE ═══ -->
+<div class="unit-panel" data-unit="p" id="unit-p">
+  <h2 class="unit-title">Vocabulary Practice</h2>
+  <p class="quiz-intro">Select an option, then click <strong>Show Answer</strong> to check. Correct answers highlight in green.</p>
+  <div class="quiz-grid" id="quizGrid"></div>
+</div>
+
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+/* ══════════════════════ DATA ══════════════════════ */
+const data = {
+/* ─ UNIT 1 ─ */
+pv1:["spring into action","pay attention to","buzz with activity","care for","complain of","move on","move on to","burst in","check up on","come down with","get over","hurry into","rush in","make an appointment","see a doctor","take X-rays","take temperature","have a sore throat","save lives","jump into action","feel much better","pale as a ghost","return to calm","weep with relief","soak to the skin","rain cats and dogs","come to an end","running nose"],
+cards1:[["assist","v"],["alarm","n"],["anxiously","adv"],["appointment","n"],["beyond","adv/prep"],["beep","v/n"],["buzz","v/n"],["calmness","n"],["care","v/n"],["chest","n"],["choking","n/adj"],["clinic","n"],["cold","n"],["construction","n"],["cough","n/v"],["CPR","n","Cardiopulmonary Resuscitation"],["ER","n","Emergency Room"],["experience","n/v"],["flexible","adj"],["forehead","n"],["fulfilled","adj"],["gratitude","n"],["ghost","n"],["heart attack","n"],["hesitation","n"],["lifeguard","n"],["medication","n"],["mentally","adv"],["miserable","adj"],["nonstop","adj/adv"],["pain","n"],["pale","adj"],["patience","n"],["paramedic","n"],["prescription","n"],["proudly","adv"],["relief","n"],["remind","v"],["retrieve","v"],["rollercoaster","n"],["scope","n"],["serious","adj"],["severe","adj"],["shift","n"],["soaked","adj"],["staff","n"],["sterile","adj"],["stethoscope","n"],["swallow","v"],["symptoms","n"],["tears","n"],["toddler","n"],["urgency","n"],["victim","n"],["viral","adj"],["weep","v"],["wipe","n/v"],["withdrawn","adj"]],
+syn1:[{word:"administer",syn:["give","apply","provide","dispense"]},{word:"attention",syn:["focus","concentration","notice"]},{word:"chaos",syn:["disorder","confusion","turmoil"]},{word:"collapse",syn:["fall down","faint","pass out"]},{word:"consciousness",syn:["awareness","alertness","wakefulness","responsiveness"]},{word:"emergency",syn:["crisis","urgent situation","catastrophe"]},{word:"grab",syn:["seize","snatch","clutch"]},{word:"heartbreaking",syn:["distressing","tragic","upsetting","painful"]},{word:"pulse",syn:["heartbeat","beat","rhythm"]},{word:"rewarding",syn:["fulfilling","satisfying","worthwhile"]},{word:"clutch",syn:["grasp","grip","seize","hold tightly"],ant:["release","let go","drop","free"]},{word:"panicked",syn:["frantic","agitated","frenzied","anxious"],ant:["calm","relaxed","untroubled"]},{word:"groan",syn:["moan","sigh","grumble","cry"],ant:["cheer","laugh","exclaim"]},{word:"stitch",syn:["suture","sew","mend"]},{word:"worsen",syn:["deteriorate","decline","aggravate","intensify"],ant:["improve","heal","recover","strengthen"]},{word:"moan",ant:["praise","celebrate","rejoice"]}],
+deriv1:[{root:"attention",forms:["attentive","inattentive","attentively"]},{root:"conscious",forms:["consciousness","unconscious","consciously"]},{root:"reward",forms:["rewarding"]},{root:"victim",forms:["victimize","victimized","victimization"]},{root:"rise/raise",forms:["arise","arouse"]}],
+
+/* ─ UNIT 2 ─ */
+pv2:["full steam ahead","lay the groundwork","play a pivotal role","drive forward","set up","turn off","work with","rely on","take over","blend old and new","tools, not replacements","technical support","step by step","got it","come to a standstill","completely negative","control over technology","for or against","fully positive","imagine life without","in charge of","in conclusion","live on autopilot","agree with","connect with","depend on","rule over","sum up","wake up"],
+cards2:[["artifact","n"],["automation","n"],["cable","n"],["driver","n"],["dynasty","n"],["cotton gin","n"],["infrastructure","n"],["lever","n"],["offline","adj"],["right-click","v"],["initiative","n"],["revolutionize","v"],["rudimentary","adj"],["version","n"],["accurately","adv"],["alarm","n"],["argumentative","adj"],["autopilot","n"],["balanced","adj"],["banned","adj"],["cheating","n"],["choice","n"],["comfort","n"],["detect","v"],["document","n/v"],["double","v"],["entertain","v"],["evidence","n"],["fail","v"],["fairness","n"],["imagine","v"],["influence","n/v"],["kettle","n"],["medical","adj"],["meeting","n"],["monitor","n/v"],["powered","adj"],["pressure","n"],["production","n"],["products","n"],["rate","n"],["react","v"],["recent","adj"],["require","v"],["routine","n"],["rule","n/v"],["scanner","n"],["shape","n/v"],["smartwatch","n"],["speed","n"],["spellcheck","n"],["struggle","n/v"],["treatment","n"],["unclear","adj"],["vacuum cleaner","n"],["various","adj"],["viewpoint","n"],["workplace","n"]],
+syn2:[{word:"artifact/artefact",syn:["antiquity","relic"]},{word:"automation",syn:["mechanization","computerization"],ant:["manual labor","handwork"]},{word:"cable",syn:["wire","cord","line","connector"]},{word:"partnership",syn:["collaboration","alliance","association","cooperation"],ant:["separation","rivalry","isolation","competition"]},{word:"drive",syn:["lead","power","push forward"],ant:["hinder","block","discourage"]},{word:"basic",syn:["primitive","undeveloped","elementary"],ant:["advanced","sophisticated","developed"]},{word:"embrace",syn:["accept","adopt","welcome","support"],ant:["reject","refuse","oppose"]},{word:"sophisticated",syn:["advanced","refined","complex","high-tech"],ant:["simple","primitive","basic"]},{word:"enhance",syn:["improve","boost","upgrade","strengthen"],ant:["reduce","weaken"]},{word:"troubleshoot",syn:["diagnose","resolve"]},{word:"groundwork",syn:["foundation","basis","preparation","setup"]},{word:"urgency",syn:["importance","immediacy","necessity"],ant:["unimportance"]},{word:"appliance",syn:["device","machine","gadget"]},{word:"household",syn:["domestic","family","home-related"],ant:["public","common"]},{word:"standstill",syn:["motionless","still"],ant:["movement","activity","motion"]},{word:"chores",syn:["tasks","duties","housework"]},{word:"track",syn:["monitor","follow","trace"],ant:["ignore","overlook","lose"]},{word:"efficiency",syn:["productivity","effectiveness","competence"],ant:["inefficiency","wastefulness","incompetence"]},{word:"pack",syn:["package","wrap","box"],ant:["unpack","empty","unload"]}],
+deriv2:[{root:"enhance",forms:["enhancement","enhanced"]},{root:"partner",forms:["partnered","partnership"]},{root:"product",forms:["productive","unproductive","productivity"]},{root:"sophisticated",forms:["sophistication"]},{root:"urgent",forms:["urgently","urgency"]},{root:"appliance",forms:["apply","application","applicable","applicant"]},{root:"efficiency",forms:["efficient","efficiently","inefficiency","inefficient"]},{root:"pack",forms:["package","packaging","unpack","packed"]},{root:"track",forms:["tracking","tracked","tracker","trackable"]}],
+conf2:[["lie (tell lies)","lie (recline)","lay (put)","lain"],["machine","machinery","mechanics"],["sophisticated","complicated","complex","compound"],["automated","automatic","automatically"],["appliance","application"],["in charge of","be charged with"],["medical","medicine","medication","treatment"]],
+
+/* ─ UNIT 3 ─ */
+pv3:["address a challenge","bear the brunt","be left to suffer","convince the reader","contribute to","create change","demonstrate recognition","document an increase","drive change","face risks/problems","face the music","give a voice to","global warming","implement solutions","indicate trends","look forward to","make a difference","predict displacement","project sea level rise","share your opinion","show up","slow sea level rise","take action","take meaningful steps","take part in","take stronger action","take urgent precautions","trap in","uphold rights","according to","at its core","extreme weather events"],
+idioms3:["advocating for fair policies","amphibious architecture","collective action","emotional appeals","ethical businesses","flood-prone regions","for instance","individual commitment","low-lying zones","persistence leads to change","rather than","small but meaningful","strong reasons and evidence"],
+verbprep3:["advocate for","be situated in","begin with","build on","compare ... to","driven by","hear about","lead to + ing","protect from","reside in","slow down","support ... with"],
+cards3:[["agreement","n"],["aimed","adj"],["announcement","n"],["approximately","adv"],["architecture","n"],["atmosphere","n"],["average","n/adj"],["avoid","v"],["belief","n"],["climate migration","n"],["climate change","n"],["climate justice","n"],["climate-related","adj"],["climate resilience","n"],["collected","adj"],["collective","adj"],["collectively","adv"],["combined","adj"],["consequently","adv"],["contributor","n"],["cooperation","n"],["core","n"],["critical","adj"],["current","adj"],["debate","n"],["decade","n"],["decision-making","n"],["deadly","adj"],["defense","n"],["defend","v"],["deliver","v"],["demand","v/n"],["demonstrate","v"],["destructive","adj"],["development","n"],["distribution","n"],["dramatically","adv"],["drought","n"],["effort","n"],["essential","adj"],["estimated","adj"],["ethical","adj"],["fair","adj"],["flooded","adj"],["flooding","n"],["flood-prone","adj"],["foggy","adj"],["fossil fuel","n"],["frequent","adj"],["global","adj"],["greenhouse gases","n"],["growing","adj"],["hunger","n"],["hurricane","n"],["humid","adj"],["honestly","adv"],["ignored","adj"],["immediate","adj"],["impact","n/v"],["inclusive","adj"],["industrialized","adj"],["insecurity","n"],["insight","n"],["intensify","v"],["interrelated","adj"],["investment","n"],["justice","n"],["large-scale","adj"],["livelihoods","n"],["low-income","adj"],["low-lying","adj"],["majority","n"],["meaningful","adj"],["measures","n"],["mechanisms","n"],["melting","adj"],["minor","adj"],["modification","n"],["notably","adv"],["numerous","adj"],["opportunity","n"],["overnight","adv"],["participation","n"],["potential","adj/n"],["poverty","n"],["powerless","adj"],["pressing","adj"],["primarily","adv"],["process","n"],["progression","n"],["recognition","n"],["reduced","adj"],["region","n"],["remain","v"],["reside","v"],["resource","n"],["reversed","adj"],["risk","n"],["ruined","adj"],["sandstorm","n"],["scenario","n"],["severe","adj"],["sheets","n"],["shift","n"],["significant","adj"],["situated","adj"],["slowed","adj"],["societal","adj"],["strategy","n"],["suffer","v"],["sunscreen","n"],["supported","adj"],["tax","n/v"],["thunderstorm","n"],["trapped","adj"],["trend","n"],["urban","adj"],["wave","n"],["weather","n"],["youth-led","adj"],["zone","n"]],
+syn3:[{word:"accelerated",syn:["quickened","boosted","rushed"],ant:["slowed","delayed","decelerated"]},{word:"accompanied",syn:["followed by","associated with","attended"],ant:["alone","unaccompanied","solo"]},{word:"adaptation",syn:["adjustment","modification"],ant:["resistance","maladaptation"]},{word:"commitment",syn:["dedication","devotion"],ant:["indifference","irresponsibility"]},{word:"documented",syn:["recorded","written","verified"],ant:["undocumented","unrecorded","unverified"]},{word:"expansion",syn:["growth","increase","enlargement"],ant:["reduction","contraction"]},{word:"implement(ed)",syn:["applied","executed","carried out"],ant:["unexecuted"]},{word:"implications",syn:["consequences","outcomes","effects"]},{word:"indicate",syn:["show","point out","signal"],ant:["hide","obscure","deny"]},{word:"inundation",syn:["flooding","overflow"],ant:["drought","dryness"]},{word:"mitigate",syn:["reduce","lessen","ease"],ant:["worsen","intensify","aggravate"]},{word:"persistence",syn:["determination","perseverance"],ant:["inconsistency","weakness","surrender"]},{word:"projections",syn:["predictions","forecasts","estimates"]},{word:"substantial",syn:["significant","considerable","large"],ant:["minor","small","insignificant"]},{word:"transformative",syn:["revolutionary","life-changing","reformative"],ant:["static","unchanging","traditional"]},{word:"displacement",syn:["migration","emigration"],ant:["settlement","stability","return"]},{word:"persistent",syn:["lasting","continuing"],ant:["occasional","temporary","inconsistent"]},{word:"activism",syn:["campaigners","advocates","reformers"]},{word:"crisis",syn:["emergency","disaster","critical situation"]},{word:"emphasize",syn:["highlight","stress","underline"]},{word:"equity",syn:["fairness","justice","impartiality"]},{word:"extreme",syn:["intense","severe","excessive"]},{word:"marginalized",syn:["excluded","disadvantaged","oppressed"]},{word:"optimistic",syn:["hopeful","positive","confident"],ant:["pessimistic","doubtful"]},{word:"profound",syn:["deep","meaningful","intense"],ant:["superficial","trivial"]},{word:"prolonged",syn:["extended","lengthy"],ant:["brief","short-lived"]},{word:"resilience",syn:["adaptability"],ant:["fragility","weakness"]},{word:"scorching",syn:["burning","boiling","extremely hot"],ant:["freezing","chilly"]},{word:"sustainable",syn:["eco-friendly","long-lasting","environmentally friendly"],ant:["wasteful","harmful","short-term"]},{word:"vulnerable",syn:["at risk","exposed","defenseless","endangered"],ant:["protected","secure","strong"]}],
+deriv3:[{root:"adapt",forms:["adaptation","adaptable"]},{root:"commit",forms:["commitment","committed"]},{root:"displace",forms:["displacement"]},{root:"document",forms:["documented","documentation"]},{root:"emphasize",forms:["emphasis","emphatic"]},{root:"emit",forms:["emissions"]},{root:"expand",forms:["expansion","expansive"]},{root:"equity",forms:["equitable"]},{root:"extreme",forms:["extremely","extremism","extremist"]},{root:"implement",forms:["implemented","implementation"]},{root:"imply",forms:["implication"]},{root:"indicate",forms:["indication","indicative"]},{root:"inundate",forms:["inundation"]},{root:"marginal",forms:["marginalized","marginalize","marginally","marginalization"]},{root:"migrate",forms:["migration","migratory"]},{root:"optimistic",forms:["optimism","optimist","optimistically"]},{root:"persist",forms:["persistence","persistent"]},{root:"phenomenon",forms:["phenomena"]},{root:"prolong",forms:["prolonged","prolongation"]},{root:"profound",forms:["profoundly"]},{root:"project",forms:["projection"]},{root:"scorch",forms:["scorching","scorched"]},{root:"substantial",forms:["substance","substantially"]},{root:"sustain",forms:["sustained","sustainability","sustainable"]},{root:"transform",forms:["transformation","transformative"]},{root:"vulnerable",forms:["vulnerability","vulnerably"]}],
+
+/* ─ UNIT 4 ─ */
+pv4:["add tension or surprise","attract prey","call for action","cause coral bleaching","connect to everything","create awareness about","deal with","encourage conservation","engage in","face a hard-to-survive journey","find oneself in deep water","focus on","look after","leap through the waves","pass on","play a vital role","pose a threat","prevent damage","promote eco-friendly tourism","reduce waste","refer to ... as","result in","sail away","set the time and place","support marine life","turn a blind eye","underestimate the value","in contrast","in real life","in the context of","every little action makes a difference"],
+idioms4:["a colorful underwater city","a matter of time","a stitch in time saves nine","a thing of the past","as the saying goes","before it's too late","full of secrets","glow-producing organs","hard-to-survive","heart-stoppingly beautiful","in complete darkness","in deep water","in the end","life-saving","make it survive","over the moon","the sea is angry tonight","storm slowly fade"],
+verbprep4:["believe in","care for","connect to","hear of","leap through","look for","make up","refer to (as)","sail away","turn around"],
+cards4:[["biodiversity","n"],["calm","adj/v"],["clear","adj/v"],["coral polyps","n"],["coral reef","n"],["creature","n"],["crash","v/n"],["damage","n/v"],["darkness","n"],["destination","n"],["endangered","adj"],["eco-friendly","adj"],["fade","v"],["fast-changing","adj"],["figure","n"],["gather","v"],["habitat","n"],["human-made","adj"],["legend","n"],["long-distance","adj"],["memorable","adj"],["non-invasive","adj"],["organ","n"],["overfishing","n"],["powerful","adj"],["prey","n"],["practice","n"],["preserve","v"],["protection","n"],["quotation marks","n"],["rainforests","n"],["recover","v"],["refer","v"],["reputation","n"],["resolution","n"],["respectful","adj"],["roaring","adj"],["sadly","adv"],["sail","v"],["secret","n/adj"],["sense","n"],["silver","adj/n"],["social","adj"],["soft","adj"],["species","n"],["stare","v"],["storms","n"],["stormy","adj"],["strange","adj"],["tension","n"],["thunder","n"],["tiny","adj"],["turtles","n"],["unable","adj"],["unbelievable","adj"],["value","n/v"],["variety","n"],["waste","n"],["whisper","v/n"],["wise","adj"],["wildlife","n"],["shelter","n"],["threat","n"]],
+syn4:[{word:"awe-inspiring",syn:["breathtaking","magnificent","stunning","impressive","extraordinary"],ant:["unimpressive","ordinary","dull","plain"]},{word:"coordinated",syn:["organized","arranged","systematic","unified"],ant:["disorganized","chaotic","messy","unplanned"]},{word:"detected",syn:["discover","notice","observe","identify","recognize"],ant:["miss","overlook","ignore","lose"]},{word:"diverse",syn:["varied","different","assorted"],ant:["similar","identical"]},{word:"entangled",syn:["twisted","tangled","caught"],ant:["free","clear","untangled"]},{word:"erosion",syn:["wearing away","deterioration"],ant:["buildup","strengthening","growth"]},{word:"fragile",syn:["delicate","weak","breakable"],ant:["strong","sturdy","durable"]},{word:"glowing",syn:["radiant","shining","luminous","brilliant","gleaming"],ant:["dull","dim","faded"]},{word:"figuratively",syn:["metaphorically","symbolically","not literally"],ant:["literally","factually","exactly"]},{word:"literally",syn:["exactly","precisely","word-for-word"]},{word:"mind-blowing",syn:["astonishing","amazing","incredible","phenomenal","stunning"],ant:["boring","dull","tedious","ordinary"]},{word:"non-invasive",syn:["external","surface-level","non-intrusive"],ant:["invasive","penetrating","intrusive"]},{word:"struggle",syn:["fight","battle","effort"],ant:["rest","ease","relax"]},{word:"thrive",syn:["prosper","flourish","succeed"],ant:["fail","decline","wither"]},{word:"underestimate",syn:["undervalue","underrate","belittle"],ant:["overestimate","exaggerate","overvalue"]},{word:"vivid",syn:["bright","intense","brilliant"],ant:["pale","faint","dull"]},{word:"breathtaking",syn:["stunning","spectacular","amazing"]},{word:"dedicated",syn:["committed","devoted","loyal"],ant:["uncommitted","indifferent","careless"]},{word:"disrupt",syn:["interrupt","disturb","interfere with"]},{word:"hazardous",syn:["dangerous","risky","unsafe"],ant:["safe","secure","harmless"]},{word:"magnificent",syn:["glorious","splendid","grand"],ant:["awful","poor","unimpressive"]},{word:"bleach",syn:["whiten","fade","discolor"],ant:["darken","stain","dye"]}],
+deriv4:[{root:"awe",forms:["awe-inspiring","awe-inspiringly"]},{root:"bleach",forms:["bleached","bleaching","bleachable"]},{root:"coordinate",forms:["coordinated","coordination","coordinator"]},{root:"dedicate",forms:["dedicated","dedication"]},{root:"detect",forms:["detection","detector","detectable","undetectable"]},{root:"disrupt",forms:["disrupted","disruption","disruptive"]},{root:"diverse",forms:["diversified","diversify","diversity"]},{root:"entangle",forms:["entangled","entanglement"]},{root:"erode",forms:["eroded","erosion"]},{root:"figurative",forms:["figuratively"]},{root:"glow",forms:["glowing","glowingly","glow-producing"]},{root:"hatch",forms:["hatched","hatching","hatchery"]},{root:"hazard",forms:["hazardous","hazardously"]},{root:"inspire",forms:["inspiring","inspired","inspiration","inspirational","inspirationally"]},{root:"literal",forms:["literally"]},{root:"magnificence",forms:["magnificent","magnificently"]},{root:"struggle",forms:["struggled"]},{root:"thrive",forms:["thriving"]},{root:"underestimate",forms:["underestimated","underestimation"]},{root:"vivid",forms:["vividly","vividness"]}],
+conf4:[["alive","live","lively"],["breathtaking","breathless"],["colored","colorful"],["fragile","weak"],["haunting","hunted"],["known for","known as","known to"],["pose","pause"],["vivid","vibrant"]],
+
+/* ─ UNIT 5 ─ */
+pv5:["climb the career ladder","stay ahead of the curve","think outside the box","spill the beans","arrange for","focus on","participate in","prepare for","invest in","keep up with","deal with","get along with","work with","on my own","of my own"],
+cards5:[["adaptable","adj"],["communication","n"],["competitive","adj"],["continuous","adj"],["copy","v/n"],["creativity","n"],["critical thinking","n"],["digital","adj"],["emotional","adj"],["employee","n"],["employer","n"],["farming","n"],["frequently","adv"],["government","n"],["growth","n"],["handle","v"],["institution","n"],["learning","n"],["mental","adj"],["no longer","phrase"],["open(ed)","adj/v"],["organization","n"],["perform","v"],["persuade","v"],["physical","adj"],["prepare","v"],["problem-solving","n"],["program","n"],["remote","adj"],["renew","v"],["repetitive","adj"],["reveal","v"],["role","n"],["staff","n"],["strength","n"],["training","n"]],
+syn5:[{word:"background",syn:["history","past"],ant:["foreground"]},{word:"collaboration",syn:["teamwork","partnership","cooperation"],ant:["conflict","competition"]},{word:"flexibility",syn:["adaptability","adjustability"],ant:["rigidity","inflexibility"]},{word:"green energy",syn:["renewable energy","sustainable energy"]},{word:"industry",syn:["business","trade"]},{word:"insight",syn:["understanding","awareness"],ant:["ignorance","blindness"]},{word:"judgment",syn:["decision","opinion","evaluation"],ant:["misjudgment","indecision"]},{word:"literacy",syn:["literacy"],ant:["illiteracy"]},{word:"manufacturing",syn:["fabrication","processing"]},{word:"mindset",syn:["attitude","outlook","approach"]},{word:"soft skills",syn:["personal skills"]},{word:"spill the beans",syn:["reveal","disclose","tell"],ant:["keep quiet","conceal"]},{word:"stay ahead of the curve",syn:["lead","outpace","stay in front"],ant:["fall behind","lag"]},{word:"think outside the box",syn:["innovate","create"],ant:["follow convention","conform"]},{word:"transformation",syn:["change","shift"]},{word:"workforce",syn:["staff","employees","personnel"]},{word:"advance",syn:["progress","improve"],ant:["retreat","regress","decline"]},{word:"capture",syn:["seize","catch","grab"],ant:["release","free"]},{word:"creation",syn:["invention","production","design"],ant:["destruction","ruin"]},{word:"curious",syn:["inquisitive","eager","interested","nosy"],ant:["indifferent","uninterested"]},{word:"emotion",syn:["feeling","sentiment","passion","affection"],ant:["indifference","detachment"]},{word:"imitate",syn:["copy","mimic","emulate","replicate"],ant:["innovate","originate","differ"]},{word:"leading",syn:["chief","main","top","principal"],ant:["minor","secondary"]},{word:"lonely",syn:["isolated","alone","solitary","lonesome"],ant:["accompanied","sociable"]},{word:"magic",syn:["supernatural","mystical","magical"],ant:["ordinary","natural"]},{word:"recreate",syn:["remake","rebuild","reconstruct","restore"],ant:["destroy","ruin","demolish"]},{word:"soul",syn:["spirit","essence","heart","inner self"],ant:["body","matter"]},{word:"warmth",syn:["heat","affection","kindness"],ant:["coldness","frigidity","aloofness"]},{word:"whisper",syn:["murmur","mutter","breathe","hiss"],ant:["shout","yell","scream","proclaim"]}],
+deriv5:[{root:"background",forms:["backgrounds","backgrounder"]},{root:"collaborate",forms:["collaboration","collaborative","collaborator"]},{root:"manage",forms:["management","manager","managerial"]},{root:"flexibility",forms:["flexible","flexibly","inflexibility"]},{root:"industry",forms:["industrial","industrialization"]},{root:"insight",forms:["insightful","insightfully","insights"]},{root:"judge/judgment",forms:["judgmental"]},{root:"literacy",forms:["literate","illiteracy","illiterate"]},{root:"manufacture",forms:["manufacturing","manufacturer","manufactured"]},{root:"mind",forms:["mindset","mindful","mindfully"]},{root:"advance",forms:["advancement","advanced"]},{root:"capture",forms:["captured","capturing"]},{root:"create",forms:["creation","creative"]},{root:"curious",forms:["curiosity","curiously"]},{root:"diagnose",forms:["diagnosis","diagnosed"]},{root:"emotion",forms:["emotional","emotionally"]},{root:"imitate",forms:["imitation","imitative"]},{root:"lead",forms:["leading","leader"]},{root:"lonely",forms:["loneliness"]},{root:"magic",forms:["magical","magically"]},{root:"plot",forms:["plotting"]},{root:"recreate",forms:["recreation","recreational"]},{root:"soul",forms:["soulful","soulless"]},{root:"warm",forms:["warmth","warmly"]},{root:"whisper",forms:["whispered"]}],
+conf5:[["construction","structure"],["digital literacy","computer skills"],["innovation","invention"],["institution","organization"],["soft skills","hard skills"],["create","recreate"],["alone","lonely"],["on my own","of my own"],["lose","miss","mess"],["quite","quiet"],["remind","remember"]],
+
+/* ─ UNIT 6 ─ */
+pv6:["hit the town","keep my hands to myself","maintain friendships","boost mood","create memories","develop skills","do revision","catch up on old times","face-to-face interaction","go beyond","hang out (with)","invest in well-being","make plans","share experiences","strengthen friendships"],
+cards6:[["accept","v"],["admit","v"],["apologize","v"],["ashamed","adj"],["atmosphere","n"],["awkward","adj"],["beneficial","adj"],["benefit","n/v"],["bite","v"],["boost","v/n"],["brand-new","adj"],["cancel","v"],["celebrate","v"],["cheerful","adj"],["close","adj"],["convince","v"],["embarrassing","adj"],["immune","adj"],["incredibly","adv"],["insist","v"],["interaction","n"],["invest","v"],["jokingly","adv"],["kindness","n"],["lasting","adj"],["lively","adj"],["mood","n"],["particularly","adv"],["promotion","n"],["quality","n"],["quantity","n"],["rate","n"],["release","v/n"],["research","n/v"],["silence","n"],["sociable","adj"],["splash","v/n"],["sprinkle","v"],["support","v/n"],["supportive","adj"],["tend","v"],["unaware","adj"],["unbearable","adj"],["warn","v"],["weeknight","n"],["gathering","n"],["grab","v"],["helpless","adj"],["hiking","n"],["decline","v/n"],["deny","v"],["downtown","n/adv"],["dull","adj"],["forgiveness","n"]],
+syn6:[{word:"affection",syn:["love","fondness","attachment","warmth"],ant:["hatred","dislike","animosity"]},{word:"anxiety",syn:["worry","concern","unease"],ant:["calmness","ease","relaxation"]},{word:"clumsy/clumsiness",syn:["awkward","ungraceful","heavy-handed"],ant:["graceful","skillful","nimble"]},{word:"cruelty",syn:["brutality","harshness","savagery","ruthlessness"],ant:["kindness","compassion","mercy"]},{word:"depression",syn:["sadness","gloom","despair","misery"],ant:["happiness","joy","cheerfulness"]},{word:"disaster",syn:["catastrophe","calamity","tragedy","misfortune"],ant:["success","blessing","triumph"]},{word:"glamorous",syn:["charming","stylish","elegant","attractive"],ant:["plain","dull","unattractive"]},{word:"hang out",syn:["spend time","relax","gather"],ant:["work","study","be busy"]},{word:"maintain",syn:["preserve","sustain","continue","uphold"],ant:["neglect","abandon","ignore"]},{word:"mortify",syn:["humiliate","embarrass","shame","degrade"],ant:["praise","honor","flatter"]},{word:"reassure",syn:["comfort","encourage","soothe","support"],ant:["alarm","worry","unsettle"]},{word:"socialize",syn:["mingle","interact","communicate","mix"],ant:["isolate","avoid","desert"]},{word:"strengthen",syn:["fortify","reinforce","build up","boost"],ant:["weaken","reduce","damage"]},{word:"superficially",syn:["shallowly","lightly","externally","outwardly"],ant:["deeply","thoroughly","profoundly"]},{word:"well-being",syn:["welfare","health","happiness","comfort"],ant:["suffering","misery","hardship"]}],
+deriv6:[{root:"affection",forms:["affectionate","affectionately"]},{root:"anxiety",forms:["anxious","anxiously"]},{root:"clumsy",forms:["clumsiness","clumsily"]},{root:"cruel",forms:["cruelty","cruelly"]},{root:"depress",forms:["depression","depressed","depressing"]},{root:"disaster",forms:["disastrous"]},{root:"glamour",forms:["glamorous","glamorously"]},{root:"maintain",forms:["maintenance","maintained"]},{root:"mortify",forms:["mortified","mortifying"]},{root:"reassure",forms:["reassurance","reassured"]},{root:"socialize",forms:["socialization","socialized"]},{root:"strengthen",forms:["strength","strengthened"]},{root:"superficial",forms:["superficially"]}],
+
+/* ─ UNIT 7 ─ */
+pv7:["catch a flight","miss a flight","collect luggage","prove valuable","handle a situation","check in","check out","sign in","sign out","board the plane","take off","strike up a conversation","go with the flow","in hot water","have a safe trip","make it through","as well / as well as","arrive in / arrive at / get to / reach","deal with","fill in","look for","look forward to","respond to","work with","agree to","share ... with","think of","get lost in"],
+cards7:[["announcement","n"],["baggage claim","n"],["carry-on","n/adj"],["confusion","n"],["luggage","n"],["navigate","v"],["phrase","n"],["ramen","n"],["rush","v/n"],["valid","adj"],["accident","n"],["basic","adj"],["benefit","n"],["busy","adj"],["conclusion","n"],["contrast","n/v"],["cultural","adj"],["essential","adj"],["experience","n/v"],["expert","n/adj"],["explore","v"],["facility","n"],["forgive","v"],["hygiene","n"],["illness","n"],["imagine","v"],["notice","v/n"],["observation","n"],["organized","adj"],["overall","adj/adv"],["overwhelming","adj"],["polite","adj"],["politely","adv"],["practice","n/v"],["preparation","n"],["prevent","v"],["procedure","n"],["public","adj/n"],["purchase","v/n"],["realize","v"],["relax","v"],["reveal","v"],["sequencing","n"],["sign","n/v"],["staff","n"],["stranger","n"],["toiletries","n"]],
+syn7:[{word:"boarding pass",syn:["flight pass","entry pass"]},{word:"bustling",syn:["lively","busy","crowded"],ant:["quiet","calm","still"]},{word:"carry-on",syn:["cabin bag","personal bag"]},{word:"checkpoint",syn:["inspection point","control point","barrier"]},{word:"departure",syn:["leaving","exit","withdrawal"],ant:["arrival","coming","return"]},{word:"departure lounge",syn:["waiting area","terminal lounge","gate area"],ant:["arrival hall"]},{word:"gate",syn:["entrance","doorway"]},{word:"go with the flow",syn:["adapt","conform","follow along"],ant:["resist","oppose","stand out"]},{word:"in hot water",syn:["in trouble","in difficulty"],ant:["safe","at ease","comfortable"]},{word:"luxury",syn:["deluxe","elegant"],ant:["poverty","plainness"]},{word:"restrictions",syn:["limitations","constraints"],ant:["freedom","allowance","openness"]},{word:"heart sinks",syn:["feel discouraged","feel disappointed"],ant:["be thrilled","be uplifted","cheer up"]},{word:"strike up",syn:["initiate","begin","start"],ant:["end","finish"]},{word:"terminal",syn:["station","stop","stopover"]}],
+deriv7:[{root:"board",forms:["boarded","boarding","boarder"]},{root:"bustle",forms:["bustling"]},{root:"depart",forms:["departure","departed","departing"]},{root:"flow",forms:["flowed","flowing"]},{root:"lounge",forms:["lounging"]},{root:"restrict",forms:["restriction","restricted","restricting"]},{root:"strike",forms:["striking","striker"]},{root:"terminal",forms:["terminally"]}],
+
+/* ─ UNIT 8 ─ */
+pv8:["control access","make a presentation","take critical steps","keep calm","stay positive","offer advantages","eliminate the need for","handle a situation","re-route luggage","take a look","give ... access to","shape the world","stand as a symbol of","paint a picture with words","believe in","connect to","guard against / protect against","originate from","rule over","ask for","provide access to","speak with/to","deal with","prepare for","have a safe trip","timing is critical","enough time for","that sounds perfect","you're welcome","direct water route","fertile Nile Delta","crossroads of civilizations"],
+cards8:[["peninsula","n"],["archaeological","adj"],["aspect","n"],["birthplace","n"],["ceramic","n/adj"],["chewy","adj"],["civilization","n"],["clarity","n"],["clay","n"],["compass","n"],["course","n"],["craftsmanship","n"],["discovery","n"],["economics","n"],["emperor","n"],["exchange","n/v"],["faraway","adj"],["fascinating","adj"],["generation","n"],["growing","adj"],["guard","v/n"],["guide","v/n"],["gunpowder","n"],["harmony","n"],["influence","n/v"],["invasion","n"],["kingdom","n"],["lasting","adj"],["life-sized","adj"],["loyalty","n"],["merchant","n"],["metaphor","n"],["originate","v"],["population","n"],["pottery","n"],["power","n"],["religion","n"],["remarkable","adj"],["respect","n/v"],["simile","n"],["territory","n"],["thrive","v"],["tomb","n"],["transition","n"],["truly","adv"],["twinkle","v/n"],["vast","adj"],["vivid","adj"],["warrior","n"]],
+syn8:[{word:"confluence",syn:["junction","meeting point","merging"],ant:["divergence","separation"]},{word:"fertile",syn:["productive","rich","fruitful"],ant:["barren","sterile","infertile"]},{word:"foundation",syn:["base","groundwork","footing"],ant:["destruction","ruin","collapse"]},{word:"irrigation system",syn:["watering system","water supply","canal network"]},{word:"legal code",syn:["body of law","legislation","rulebook"],ant:["lawlessness","chaos","disorder"]},{word:"maritime",syn:["seafaring","naval","marine"],ant:["terrestrial","inland"]},{word:"scribe",syn:["clerk","copyist","recorder","registrar"]},{word:"soil",syn:["earth","ground","land"]},{word:"strategically",syn:["tactically","advantageously","with foresight"],ant:["randomly","haphazardly","carelessly"]},{word:"dynasty",syn:["royal bloodline","royal family"]},{word:"innovation",syn:["creation","invention","novelty"],ant:["tradition","imitation","stagnation"]},{word:"terracotta",syn:["earthenware","pottery","baked clay"]}],
+deriv8:[{root:"fertile",forms:["fertility","fertilize","fertilization","fertilizer"]},{root:"foundation",forms:["founded","founder","foundational"]},{root:"geography",forms:["geographical","geographer"]},{root:"irrigation",forms:["irrigate","irrigated"]},{root:"system",forms:["systematic","systematically","systematize","systemization"]},{root:"legal",forms:["legality","legally","legalize","illegal","illegally"]},{root:"code",forms:["coded","coding"]},{root:"dynasty",forms:["dynastic"]},{root:"innovate",forms:["innovation","innovative","innovator"]},{root:"scholar",forms:["scholarship","scholarly"]},{root:"silk",forms:["silky","silken"]}],
+conf8:[["diary","dairy"],["fee","salary","wage"],["historic","historical"],["mighty","strong","powerful"],["migration","emigration","immigration"],["people","a people","peoples"],["policy","politics"]],
+
+/* ─ UNIT 9 ─ */
+pv9:["discover mysteries","make discoveries","make progress","escape gravity","face danger / fear","stay in orbit","no way back","guardian of secrets","cosmic vacuum cleaner","look up at","think about / of","wonder about","work on","stay away from","step into","listen to","listen for","slow down"],
+cards9:[["astronomer","n"],["astronomy","n"],["black hole","n"],["cosmos","n"],["cosmic","adj"],["galaxy","n"],["gravity","n"],["universe","n"],["singularity","n"],["event horizon","n"],["shadow","n"],["dark matter","n"],["mass","n"],["massive","adj"],["matter","n"],["orbit","n/v"],["theory","n"],["fuel","n/v"],["dust","n"],["pull","v/n"],["chaos","n"],["orderly","adj"],["specific","adj"],["nearby","adj"],["prove","v"],["cross","v"],["evolve","v"],["contain","v"],["capture","v"],["attract","v"],["compress","v"],["bend","v"],["fake","adj"],["fearsome","adj"],["fundamental","adj"],["stellar","adj"],["supermassive","adj"],["infinite","adj"],["amazing","adj"],["incredible","adj"],["hazy","adj"],["visible","adj"],["hidden","adj"],["mysterious","adj"],["opportunity","n"],["discovery","n"],["progress","n"],["support","v/n"],["verify","v"],["present","adj/v"],["face","v"],["discover","v"],["escape","v"]],
+syn9:[{word:"boundary",syn:["border","edge","limit"],ant:["center","core","interior"]},{word:"detect",syn:["discover","notice","observe","identify"],ant:["miss","overlook","ignore"]},{word:"escape",syn:["flee","get away","run away"],ant:["stay","remain","surrender"]},{word:"hidden",syn:["concealed","secret","unseen","covered"],ant:["visible","open","clear"]},{word:"invisible",syn:["unseen","hidden","unnoticed","undetectable"],ant:["visible","apparent","noticeable"]},{word:"mystery",syn:["secret","puzzle","riddle"],ant:["clarity","explanation","solution"]},{word:"opportunity",syn:["chance","possibility","prospect"],ant:["misfortune","disadvantage","loss"]}],
+deriv9:[{root:"astronomer",forms:["astronomical","astronomy"]},{root:"bend",forms:["bent","bending"]},{root:"compress",forms:["compressed"]},{root:"discover",forms:["discovery"]},{root:"escape",forms:["escapable","escapist"]},{root:"fear",forms:["fearful","fearless","fearsome"]},{root:"horizon",forms:["horizontal","horizontality"]},{root:"hidden",forms:["hide","hiding","hideout"]},{root:"mystery",forms:["mystify","mysterious","mysteriously"]},{root:"opportunity",forms:["opportune","opportunistic"]},{root:"visible",forms:["visibly","visibility","invisible","invisibility"]}],
+conf9:[["affect","effect"],["boundary","limit","border"],["discover","invent","find out","explore"],["guardian","guard"],["space","the space"]],
+
+/* ─ UNIT 10 ─ */
+pv10:["warm welcome","one-on-one act of kindness","be seen as","be aware of","for instance","in contrast","stay for the night","connect with others","show kindness","show politeness","feel welcome","offer comfort","return the kindness","honor a guest","value hospitality","express warmth","make a diary entry","keep a diary","start a diary","spin a wheel","offer mint tea","enjoy a meal","feel touched"],
+cards10:[["backpacking","n/v"],["budget","n/adj"],["charity","n"],["comfort","n/v"],["comprehension","n"],["custom","n"],["deserve","v"],["elderly","adj/n"],["gift","n"],["gratitude","n"],["kindness","n"],["owner","n"],["payment","n"],["respect","n/v"],["shelter","n"],["stranger","n"],["strength","n"],["tiny","adj"],["unexpected","adj"],["touch","v/n"],["curious","adj"],["detailed","adj"],["genuine","adj"],["overnight","adj/adv"],["pleasant","adj"],["shiver","v/n"],["strongly","adv"],["warmly","adv"],["welcome","v/adj/n"],["warm","adj"],["thankfulness","n"]],
+syn10:[{word:"backpacking",syn:["budget travel","hiking trip","low-cost journey"]},{word:"compliment",syn:["admiration","commendation","praise"],ant:["blame","criticism","disapproval","insult"]},{word:"generosity",syn:["kindness","charitableness","unselfishness"],ant:["greed","meanness","miserliness","selfishness","stinginess"]},{word:"gesture",syn:["signal","motion","sign"]},{word:"hospitality",syn:["generosity","kindness","warm welcome"],ant:["coldness","harshness","hostility"]},{word:"politeness",syn:["civility","gentility","good manners"],ant:["disrespect","impoliteness","rudeness"]},{word:"thoughtful",syn:["attentive","considerate","mindful"],ant:["careless","inconsiderate","thoughtless"]},{word:"unhesitating",syn:["decisive","determined","firm"]},{word:"collectivist",syn:["communal","cooperative","group-oriented"],ant:["individualistic","self-centered"]},{word:"individualistic",syn:["independent","self-reliant","self-sufficient"],ant:["collectivist","communal","cooperative"]},{word:"patronize",syn:["look down on","talk down to"],ant:["admire","respect","value"]},{word:"spontaneous",syn:["automatic","impulsive","unplanned"],ant:["deliberate","planned","premeditated","intentional"]}],
+deriv10:[{root:"compliment",forms:["complimentary"]},{root:"generous",forms:["generously"]},{root:"hospitable",forms:["hospitably"]},{root:"hesitate",forms:["hesitation","unhesitating","unhesitatingly"]},{root:"individualistic",forms:["individualism"]},{root:"patronize",forms:["patronizing","patronization"]},{root:"polite",forms:["politely","politeness"]},{root:"spontaneous",forms:["spontaneously","spontaneity"]},{root:"thoughtful",forms:["thoughtfulness","thoughtfully","thoughtless"]}],
+
+/* ─ UNIT 11 ─ */
+pv11:["a chance to learn","a different window into","inspiration to write","a work of fiction","make sense of","bring stories to life","our cultural roots","far beyond","see a subject in a new light","human condition","take ... on a journey","be based on","express ... through","capture emotions / feelings","keep daily practice","carry lessons","preserve culture","gain wisdom","at the end of","for this reason","based on personal interest","take their time","different from / to","well-known for","belong to","prepare for","benefit from","rely on"],
+cards11:[["ancestor","n"],["audience","n"],["beauty","n"],["bravery","n"],["classical","adj"],["classics","n"],["complex","adj"],["condition","n"],["draft","n/v"],["drama","n"],["emotion","n"],["entertainment","n"],["experience","n/v"],["folktale","n"],["generation","n"],["honesty","n"],["literature","n"],["loneliness","n"],["novelist","n"],["play","n"],["playwright","n"],["poetry","n"],["purpose","n"],["quest","n"],["rhyme","n/v"],["style","n"],["talent","n"],["theme","n"],["thought","n"],["dialogue","n"],["fiction","n"],["moral","n/adj"],["non-fiction","n"],["prose","n"],["root","n"],["struggle","n/v"],["wisdom","n"]],
+syn11:[{word:"discipline",syn:["control","order","regulation"],ant:["disorder","chaos","indiscipline"]},{word:"escape",syn:["outlet","refuge","release"]},{word:"feedback",syn:["evaluation","review"]},{word:"fiction",syn:["imaginative writing","narrative"],ant:["non-fiction","fact","reality"]},{word:"imagery",syn:["figurative language","symbolism","visual images"]},{word:"isolating",syn:["alienating","separating"],ant:["connecting","inclusive","social"]},{word:"moral",syn:["lesson","ethic","principle"],ant:["immorality","wickedness","evil"]},{word:"non-fiction",syn:["factual writing","fact-based writing"],ant:["fiction","fantasy","myth"]},{word:"rejection",syn:["refusal","denial","dismissal"],ant:["acceptance"]},{word:"root",syn:["origin","source","base","foundation"]},{word:"struggle",syn:["battle","fight","conflict"]},{word:"wisdom",syn:["insight","prudence","good judgment"]},{word:"prose",syn:["non-poetry","verse-free writing"],ant:["poetry","verse","lyric"]}],
+deriv11:[{root:"compare",forms:["comparison","comparable"]},{root:"flow",forms:["flowing"]},{root:"fiction",forms:["fictional","fictionalize"]},{root:"isolate",forms:["isolated","isolating","isolation"]},{root:"preserve",forms:["preserved","preservation"]},{root:"poetry",forms:["poetic"]},{root:"rhythm",forms:["rhythmic","rhythmically"]},{root:"memory",forms:["memorable","memorize","memorial"]},{root:"human",forms:["humane"]},{root:"study",forms:["studied","studying"]}],
+conf11:[["be based on","be based in"],["fiction","imagination"],["human","humane"],["isolated","insulated"],["while","even","alone"]],
+
+/* ─ UNIT 12 ─ */
+pv12:["take your time","for this reason","at the end of","at the top of their game","stay close to","based on personal interest","strong reputation","career counselor","well-known for","different from / to","belong to","prepare for","benefit from","provide ... with","choose between","rely on","decide on","graduate from","graduate in","graduate as","a graduate of","take a course","make a choice","make a decision","gain independence","land a job","beat other applicants","spend time on","start with","work on","look for","work as","specialize in","get along with","click right away"],
+cards12:[["agreement","n"],["applicant","n"],["architecture","n"],["awareness","n"],["business studies","n"],["choice","n"],["college","n"],["confidence","n"],["cultural awareness","n"],["degree","n"],["dentistry","n"],["engineering","n"],["essential","adj"],["experience","n/v"],["field","n"],["financial","adj"],["interactive","adj"],["internship","n"],["law","n"],["lecture","n"],["lifestyle","n"],["nursing","n"],["part-time","adj"],["passion","n"],["performance","n"],["practical","adj"],["professor","n"],["professional","adj/n"],["psychology","n"],["ranking","n"],["responsible","adj"],["rewarding","adj"],["solid","adj"],["style","n"],["tailoring","n"],["terrified","adj"],["university","n"],["challenge","n"],["benefit","n/v"],["facility","n"],["factor","n"],["first-class","adj"],["include","v"],["motivate","v"],["manage","v"],["guarantee","v/n"],["influence","n/v"]],
+syn12:[{word:"apprenticeship",syn:["training","internship","practical course"]},{word:"awareness",syn:["understanding","perception"],ant:["ignorance","unawareness"]},{word:"career",syn:["profession","occupation","vocation"]},{word:"counselor",syn:["adviser","guide","mentor","consultant"],ant:["misleader","deceiver","opponent"]},{word:"independence",syn:["freedom","autonomy","self-reliance"],ant:["dependence","reliance","weakness"]},{word:"inspiring",syn:["motivating","encouraging","uplifting"],ant:["discouraging","depressing","uninspiring"]},{word:"reputation",syn:["fame","character","credit"],ant:["disgrace","shame","dishonor"]},{word:"terrified",syn:["scared","frightened","horrified"],ant:["calm","fearless","brave"]}],
+deriv12:[{root:"apprentice",forms:["apprenticed","apprenticeship"]},{root:"aware",forms:["awareness"]},{root:"counsel",forms:["counselor"]},{root:"graduate",forms:["graduated","graduation"]},{root:"independent",forms:["independently","independence"]},{root:"inspire",forms:["inspired","inspiring","inspiration"]},{root:"repute",forms:["reputed","reputation"]},{root:"rehearse",forms:["rehearsal"]},{root:"terrify",forms:["terrified","terrifying","terror"]},{root:"motivate",forms:["motivated","motivating","motivation"]}],
+conf12:[["graduate from","graduate in","graduate as","a graduate of"],["despite","in spite of","although"],["counselor","councillor"],["applicant","volunteer"],["career","degree","field"]]
+};
+
+/* ══════════════════════ QUIZ DATA ══════════════════════ */
+const quizData=[
+{s:"Unit 1 — Care",q:"After working a 14-hour shift in the emergency room, the paramedic still managed to remain calm during the ______.",opts:["a) satisfaction","b) chaos","c) pleasure","d) patience"],ans:1},
+{q:"The experience was emotionally __________, but it reminded her why she became a doctor.",opts:["a) rewarded","b) rewarding","c) reward","d) rewardingly"],ans:1},
+{q:"When the patient suddenly collapsed, the nurses immediately __________ and started CPR.",opts:["a) moved away","b) sprang into action","c) reflected on","d) kicked off"],ans:1},
+{q:"Which word is CLOSEST in meaning to 'heartbreaking'?",opts:["a) uplifting","b) painful","c) ordinary","d) satisfying"],ans:1},
+{q:"'The emergency operator remained calm and guided him step by step.' Which sentence expresses the SAME meaning BEST?",opts:["a) The operator ignored the situation completely.","b) The operator paid careful attention while guiding him calmly.","c) The operator became confused during the call.","d) The operator delayed helping the patient."],ans:1},
+{s:"Unit 2 — Machines",q:"Many factories now rely on full ______ to reduce costs and increase productivity.",opts:["a) dynasty","b) urgency","c) automation","d) groundwork"],ans:2},
+{q:"The engineers struggled to understand the complex ______ of the damaged engine.",opts:["a) machinery","b) machine","c) mechanics","d) mechanic"],ans:2},
+{q:"The museum used highly __________ technology to preserve ancient artifacts.",opts:["a) sophistication","b) sophisticated","c) sophisticate","d) sophisticatedly"],ans:1},
+{q:"Ancient irrigation systems helped ______ for future agricultural development.",opts:["a) charge full steam ahead","b) lay the groundwork","c) take over","d) drive forward"],ans:1},
+{q:"Which sentence is grammatically CORRECT?",opts:["a) AI will replace all human labors.","b) AI will replacing human labor.","c) AI will completely replace human labor.","d) AI completely replacing human labors."],ans:2},
+{s:"Unit 3 — Nature & Climate",q:"Poor countries often ______ the brunt of climate-related disasters despite contributing the least to greenhouse gas emissions.",opts:["a) analyze","b) deliver","c) bear","d) forecast"],ans:2},
+{q:"Many environmental activists are fighting for greater climate __________.",opts:["a) justify","b) justice","c) justified","d) justly"],ans:1},
+{q:"Which word is CLOSEST in meaning to 'vulnerable'?",opts:["a) protected","b) exposed","c) advanced","d) optimistic"],ans:1},
+{q:"Youth-led organizations are demanding immediate action to ______ human rights and protect future generations.",opts:["a) uphold","b) ignore","c) prolong","d) forecast"],ans:0},
+{q:"Which sentence BEST uses the expression 'bear the brunt'?",opts:["a) Wealthy countries bear the brunt of cheap products.","b) Marginalized communities bear the brunt of climate change.","c) Scientists bear the brunt of accurate forecasts.","d) Forests bear the brunt of sustainable energy."],ans:1},
+{q:"Many low-income countries contribute the least to emissions but still suffer the most severe climate ______.",opts:["a) privileges","b) impacts","c) innovations","d) transitions"],ans:1},
+{q:"Governments were urged to take more __________ action against climate change.",opts:["a) ambitious","b) ambition","c) ambitiously","d) ambivalence"],ans:0},
+{q:"Which word is CLOSEST in meaning to 'inclusive'?",opts:["a) limited","b) welcoming","c) destructive","d) isolated"],ans:1},
+{q:"The scientist used satellite data to ______ future weather conditions.",opts:["a) ignore","b) forecast","c) prolong","d) uphold"],ans:1},
+{q:"Which sentence BEST expresses the idea of 'climate resilience'?",opts:["a) Communities becoming more dependent on fossil fuels.","b) Communities preparing to recover from climate-related disasters.","c) Governments ignoring environmental damage.","d) Factories increasing greenhouse gas emissions."],ans:1},
+{s:"Mixed Practice — Set 1",q:"The committee finally decided to ______ the controversial proposal after months of public criticism.",opts:["A) carry out","B) call off","C) put up with","D) make up for"],ans:1},
+{q:"Although the twins look identical, their personalities are completely ______.",opts:["A) alike","B) similar","C) distinct","D) equal"],ans:2},
+{q:"The new policy was introduced to improve efficiency and reduce ______ spending.",opts:["A) economic","B) economical","C) extravagant","D) historic"],ans:2},
+{q:"No sooner had the CEO announced the decision than investors began to ______.",opts:["A) pull out","B) turn up","C) break into","D) show off"],ans:0},
+{q:"The witness gave two completely contradictory statements, which seriously damaged his ______.",opts:["A) credibility","B) sensitivity","C) flexibility","D) visibility"],ans:0},
+{q:"The scientist's theory was initially rejected because it seemed too ______ to be realistic.",opts:["A) conventional","B) radical","C) sensible","D) effective"],ans:1},
+{q:"Many species are on the verge of ______ because of habitat destruction.",opts:["A) extinction","B) expansion","C) explosion","D) exhaustion"],ans:0},
+{q:"The manager warned the staff not to ______ confidential information to competitors.",opts:["A) give away","B) bring about","C) look into","D) take over"],ans:0},
+{q:"Despite his calm appearance, he was secretly ______ with anxiety before the interview.",opts:["A) trembling","B) wandering","C) emerging","D) recovering"],ans:0},
+{q:"The charity campaign managed to ______ thousands of dollars within a single week.",opts:["A) raise","B) rise","C) arise","D) arouse"],ans:0},
+{q:"The diplomat tried to ______ the tension between the two countries before the situation escalated.",opts:["A) ease","B) burst","C) launch","D) scatter"],ans:0},
+{q:"His explanation sounded convincing at first, but it quickly fell ______ under careful examination.",opts:["A) apart","B) out","C) through","D) over"],ans:0},
+{q:"The company's sudden collapse came as a complete ______ to financial analysts.",opts:["A) forecast","B) breakthrough","C) shock","D) achievement"],ans:2},
+{q:"The criminal attempted to disguise his identity in order to avoid being ______.",opts:["A) recognized","B) promoted","C) persuaded","D) rewarded"],ans:0},
+{q:"Her remarks were so ______ that several people felt personally offended.",opts:["A) sensitive","B) sensible","C) tactless","D) historic"],ans:2},
+{q:"The athlete's remarkable recovery was largely ______ to months of disciplined training.",opts:["A) attributed","B) attached","C) devoted","D) adapted"],ans:0},
+{q:"The lawyer advised his client not to ______ any details during the investigation.",opts:["A) hold back","B) give in","C) take after","D) break down"],ans:0},
+{q:"The documentary revealed the ______ conditions in which many workers were forced to live.",opts:["A) luxurious","B) miserable","C) sufficient","D) efficient"],ans:1},
+{q:"The professor's lecture was so ______ that even advanced students struggled to follow it.",opts:["A) straightforward","B) complicated","C) economical","D) flexible"],ans:1},
+{q:"By the time the firefighters arrived, the entire building had been ______ by flames.",opts:["A) consumed","B) restored","C) repaired","D) recovered"],ans:0},
+{s:"Mixed Practice — Set 2 (Advanced)",q:"The committee refused to ______ the proposal because several financial details were deliberately concealed.",opts:["A) carry out","B) back out of","C) sign off on","D) brush aside"],ans:2},
+{q:"The witness's statement was internally contradictory; it simply did not ______ with the available evidence.",opts:["A) break down","B) add up","C) put through","D) take over"],ans:1},
+{q:"Although the twins look identical, their attitudes are completely different. The underlined meaning is closest to:",opts:["A) alike","B) compatible","C) distinct","D) sensitive"],ans:2},
+{q:"The company adopted several cost-cutting measures to remain economically stable. 'Economically' is closest in meaning to:",opts:["A) wastefully","B) financially","C) historically","D) emotionally"],ans:1},
+{q:"Choose the correct pair:",opts:["A) historic event / economical car","B) historical event / economic car","C) historic event / economic car","D) historical event / economical crisis"],ans:0},
+{q:"The manager warned the employees that any attempt to ______ responsibility would result in immediate dismissal.",opts:["A) pass the buck","B) call off","C) bring about","D) show up"],ans:0},
+{q:"The scientist's theory initially seemed absurd, but recent discoveries have begun to ______ it.",opts:["A) rule out","B) back up","C) turn down","D) put off"],ans:1},
+{q:"Despite being extremely intelligent, he lacked the practical skills necessary to handle real-life situations. The underlined phrase is closest to:",opts:["A) theoretical abilities","B) emotional reactions","C) common-sense competence","D) physical strength"],ans:2},
+{q:"Choose the sentence with the correct usage:",opts:["A) The medicine had an efficient effect on patients.","B) The engineer designed an effective machine.","C) The new law was very effectual economically.","D) She is efficient in convincing people emotionally."],ans:1},
+{q:"The negotiations nearly collapsed because neither side was willing to ______ its demands.",opts:["A) give in on","B) put up with","C) look down on","D) cut back on"],ans:0},
+{q:"After years of research, the team finally managed to ______ a solution to the energy problem.",opts:["A) come up with","B) take after","C) break into","D) run over"],ans:0},
+{q:"The author's argument is persuasive because it is supported by solid evidence. The opposite of 'solid' in this context is:",opts:["A) weak","B) stable","C) historic","D) accurate"],ans:0},
+{q:"Many species are now at risk of extinction. 'Extinction' is closest in meaning to:",opts:["A) migration","B) disappearance","C) adaptation","D) expansion"],ans:1},
+{q:"Choose the correct sentence:",opts:["A) The sensitive machine consumes little energy.","B) The sensible machine reacted emotionally.","C) She gave a sensible response to the crisis.","D) He was too sensible to loud noises."],ans:2},
+{q:"The minister attempted to ______ the scandal by denying all accusations publicly.",opts:["A) cover up","B) hand over","C) set off","D) draw back"],ans:0},
+{q:"The company's rapid expansion eventually ______ serious management problems.",opts:["A) brought about","B) carried on","C) looked after","D) turned up"],ans:0},
+{q:"The pilot remained remarkably calm even when the aircraft began to lose altitude. 'Remarkably' is closest in meaning to:",opts:["A) slightly","B) unusually","C) accidentally","D) cautiously"],ans:1},
+{q:"The lawyer's argument was so ______ that the jury reached a verdict within minutes.",opts:["A) convincing","B) conventional","C) temporary","D) sensitive"],ans:0},
+{q:"Choose the correct pair: emerge/economy/history",opts:["A) emerge → emergency","B) economy → economical","C) history → historic","D) all of the above"],ans:3},
+{q:"By the time investigators discovered the fraud, the criminals had already ______ with millions of dollars.",opts:["A) got away","B) broken down","C) taken after","D) put through"],ans:0}
+];
+
+/* ══════════════════════ RENDER FUNCTIONS ══════════════════════ */
+
+function renderChips(id, items) {
+  const el = document.getElementById(id);
+  if (!el || !items) return;
+  el.innerHTML = items.map(w => `<span class="chip">${w}</span>`).join('');
+}
+
+function renderCards(id, items) {
+  const el = document.getElementById(id);
+  if (!el || !items) return;
+  el.innerHTML = items.map(([word, pos, hint]) => {
+    const back = hint || pos;
+    return `<div class="vocab-card" onclick="this.classList.toggle('flipped')">
+      <div class="card-inner">
+        <div class="card-front"><div><span class="word">${word}</span><span class="pos">${pos}</span></div></div>
+        <div class="card-back">${back}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderSynonyms(id, items) {
+  const el = document.getElementById(id);
+  if (!el || !items) return;
+  el.innerHTML = items.map((item, i) => {
+    const synPills = (item.syn || []).map(s => `<span class="syn-pill">${s}</span>`).join('');
+    const antPills = (item.ant || []).map(a => `<span class="ant-pill">${a}</span>`).join('');
+    return `<tr>
+      <td><span class="syn-word">${item.word}</span></td>
+      <td>${synPills ? `<div class="syn-hidden" id="ss-${id}-${i}">${synPills}</div><button class="syn-toggle" onclick="toggleBlock('ss-${id}-${i}',this)">synonyms ▸</button>` : ''}</td>
+      <td>${antPills ? `<div class="syn-hidden" id="sa-${id}-${i}">${antPills}</div><button class="syn-toggle" onclick="toggleBlock('sa-${id}-${i}',this)">antonyms ▸</button>` : ''}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderDerivatives(id, items) {
+  const el = document.getElementById(id);
+  if (!el || !items) return;
+  el.innerHTML = items.map(({root, forms}) =>
+    `<div class="deriv-row"><span class="deriv-root">${root}</span>${forms.map(f => `<span class="deriv-chip">${f}</span>`).join('')}</div>`
+  ).join('');
+}
+
+function renderConfusions(id, items) {
+  const el = document.getElementById(id);
+  if (!el || !items) return;
+  el.innerHTML = items.map(group =>
+    `<div class="confusion-card">${group.map((w,i) => `<span class="conf-word">${w}</span>${i<group.length-1?'<span class="conf-sep">vs</span>':''}`).join('')}</div>`
+  ).join('');
+}
+
+/* ══════════════════════ QUIZ RENDER ══════════════════════ */
+
+function renderQuiz() {
+  const grid = document.getElementById('quizGrid');
+  if (!grid) return;
+  let html = '';
+  let qNum = 0;
+  quizData.forEach((item, idx) => {
+    if (item.s) html += `<div class="quiz-section-title">${item.s}</div>`;
+    qNum++;
+    html += `<div class="quiz-card" id="qc-${idx}">
+      <div class="quiz-num">Q${qNum}</div>
+      <div class="quiz-q">${item.q}</div>
+      <div class="quiz-opts">
+        ${item.opts.map((o,oi) => `<button class="quiz-opt" onclick="answerQuiz(${idx},${oi})">${o}</button>`).join('')}
+      </div>
+    </div>`;
+  });
+  grid.innerHTML = html;
+}
+
+function answerQuiz(idx, chosen) {
+  const card = document.getElementById('qc-'+idx);
+  if (!card) return;
+  const btns = card.querySelectorAll('.quiz-opt');
+  if (btns[0].disabled) return;
+  const correct = quizData[idx].ans;
+  btns.forEach((b,i) => {
+    b.disabled = true;
+    if (i === correct) b.classList.add('correct');
+    else if (i === chosen && i !== correct) b.classList.add('wrong');
+    else b.classList.add('faded');
+  });
+}
+
+/* ══════════════════════ INTERACTIONS ══════════════════════ */
+
+function toggleBlock(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const hidden = el.classList.contains('syn-hidden');
+  el.classList.toggle('syn-hidden');
+  btn.textContent = hidden ? (btn.textContent.includes('syn') ? 'synonyms ▾' : 'antonyms ▾') : (btn.textContent.includes('syn') ? 'synonyms ▸' : 'antonyms ▸');
+}
+
+function flipAll(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const cards = el.querySelectorAll('.vocab-card');
+  const anyFlipped = el.querySelector('.vocab-card.flipped');
+  cards.forEach(c => anyFlipped ? c.classList.remove('flipped') : c.classList.add('flipped'));
+}
+
+function switchUnit(n) {
+  document.querySelectorAll('.unit-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.unit-tab').forEach(t => t.classList.remove('active'));
+  const panel = document.getElementById(`unit-${n}`);
+  const tab = document.querySelector(`.unit-tab[data-unit="${n}"]`);
+  if (panel) panel.classList.add('active');
+  if (tab) tab.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+window.addEventListener('scroll', () => {
+  const s = window.scrollY, t = document.body.scrollHeight - window.innerHeight;
+  document.getElementById('progressBar').style.width = (t > 0 ? s/t*100 : 0) + '%';
+  const st = document.getElementById('scrollTop');
+  if (st) st.classList.toggle('visible', s > 300);
+});
+
+/* ══════════════════════ INIT ══════════════════════ */
+
+// Unit 1
+renderChips('pv1', data.pv1); renderCards('cards1', data.cards1); renderSynonyms('syn1', data.syn1); renderDerivatives('deriv1', data.deriv1);
+// Unit 2
+renderChips('pv2', data.pv2); renderCards('cards2', data.cards2); renderSynonyms('syn2', data.syn2); renderDerivatives('deriv2', data.deriv2); renderConfusions('conf2', data.conf2);
+// Unit 3
+renderChips('pv3', data.pv3); renderChips('idioms3', data.idioms3); renderChips('verbprep3', data.verbprep3); renderCards('cards3', data.cards3); renderSynonyms('syn3', data.syn3); renderDerivatives('deriv3', data.deriv3);
+// Unit 4
+renderChips('pv4', data.pv4); renderChips('idioms4', data.idioms4); renderChips('verbprep4', data.verbprep4); renderCards('cards4', data.cards4); renderSynonyms('syn4', data.syn4); renderDerivatives('deriv4', data.deriv4); renderConfusions('conf4', data.conf4);
+// Unit 5
+renderChips('pv5', data.pv5); renderCards('cards5', data.cards5); renderSynonyms('syn5', data.syn5); renderDerivatives('deriv5', data.deriv5); renderConfusions('conf5', data.conf5);
+// Unit 6
+renderChips('pv6', data.pv6); renderCards('cards6', data.cards6); renderSynonyms('syn6', data.syn6); renderDerivatives('deriv6', data.deriv6);
+// Unit 7
+renderChips('pv7', data.pv7); renderCards('cards7', data.cards7); renderSynonyms('syn7', data.syn7); renderDerivatives('deriv7', data.deriv7);
+// Unit 8
+renderChips('pv8', data.pv8); renderCards('cards8', data.cards8); renderSynonyms('syn8', data.syn8); renderDerivatives('deriv8', data.deriv8); renderConfusions('conf8', data.conf8);
+// Unit 9
+renderChips('pv9', data.pv9); renderCards('cards9', data.cards9); renderSynonyms('syn9', data.syn9); renderDerivatives('deriv9', data.deriv9); renderConfusions('conf9', data.conf9);
+// Unit 10
+renderChips('pv10', data.pv10); renderCards('cards10', data.cards10); renderSynonyms('syn10', data.syn10); renderDerivatives('deriv10', data.deriv10);
+// Unit 11
+renderChips('pv11', data.pv11); renderCards('cards11', data.cards11); renderSynonyms('syn11', data.syn11); renderDerivatives('deriv11', data.deriv11); renderConfusions('conf11', data.conf11);
+// Unit 12
+renderChips('pv12', data.pv12); renderCards('cards12', data.cards12); renderSynonyms('syn12', data.syn12); renderDerivatives('deriv12', data.deriv12); renderConfusions('conf12', data.conf12);
+// Practice quiz
+renderQuiz();
+
+</script>
+</body>
+</html>

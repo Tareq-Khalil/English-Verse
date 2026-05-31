@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM English Exams: Grammar & Vocabulary</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #27ae60;
+            --background: #f4f7f6;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --border: #e1e8ed;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-title h1 {
+            margin: 0 0 10px 0;
+            font-size: 1.8em;
+        }
+
+        .nav-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .live-score-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+        }
+
+        .live-score-container h3 {
+            margin: 0;
+            font-size: 1.2em;
+            color: #f1c40f;
+        }
+
+        .live-score-container p {
+            margin: 5px 0 0 0;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 10px;
+            margin: 50px 0 30px 0;
+            font-size: 1.8em;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .year-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 15px;
+            white-space: nowrap;
+        }
+
+        .question-text {
+            font-size: 1.15em;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .option-item {
+            margin-bottom: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover:not(.disabled-label) {
+            background: #eef2f5;
+            border-color: #d1d8dd;
+        }
+
+        .option-input {
+            margin-right: 15px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        .option-input:disabled {
+            cursor: not-allowed;
+        }
+
+        .disabled-label {
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
+
+        /* Result Styles */
+        .correct-answer {
+            background: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724;
+            font-weight: bold;
+        }
+
+        .wrong-answer {
+            background: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24;
+        }
+
+        .feedback-text {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+            display: none; 
+        }
+        
+        .feedback-correct {
+            color: #27ae60;
+        }
+        
+        .feedback-wrong {
+            color: #c0392b;
+        }
+
+        .completion-message {
+            display: none;
+            text-align: center;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--accent);
+        }
+
+        .completion-message h2 {
+            margin: 0 0 15px 0;
+            color: var(--primary);
+            font-size: 2.5em;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-title">
+            <h1>STEM English Exams Practice</h1>
+            <div class="nav-links">
+                <a href="#grammar-section">Grammar</a>
+                <a href="#vocab-section">Vocabulary</a>
+            </div>
+        </div>
+        <div class="live-score-container">
+            <h3>Live Score</h3>
+            <p><span id="score-correct">0</span> / <span id="score-total">0</span> (<span id="score-percent">0</span>%)</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="quiz-container"></div>
+        
+        <div id="completion-message" class="completion-message">
+            <h2>Test Completed!</h2>
+            <p>You have answered all questions. Check your final score in the header.</p>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA PAYLOADS ---
+        const rawGrammar = `
+**1. (2014)** Wind turbines along the Red Sea ... large amounts of electricity.
+a) generate 
+b) is generated 
+c) are generated 
+d) generating
+**Answer:** a)
+
+**2. (2014)** The ozone layer is depleting and there is no easy solution ... this problem.
+a) towards 
+b) with 
+c) to 
+d) about
+**Answer:** c)
+
+**3. (2014)** You are not the only one who didn't hear the news. I didn't ...
+a) neither 
+b) also 
+c) too 
+d) either
+**Answer:** d)
+
+**4. (2014)** There is a big store in town. There is ... a huge choice for everyone.
+a) so 
+b) very 
+c) such 
+d) too
+**Answer:** c)
+
+**5. (2014)** He will catch the train. ... coming in time.
+a) If 
+b) In case of 
+c) unless 
+d) in spite of
+**Answer:** b)
+
+**6. (2014)** She asked me whether ... there before.
+a) I had been 
+b) I went 
+c) I go 
+d) had I been
+**Answer:** a)
+
+**7. (2014)** ... December 3, 1926, Ali left home without telling anyone.
+a) In 
+b) At 
+c) On 
+d) With
+**Answer:** c)
+
+**8. (2014)** They left two hours ago, so they ... arrived by now. It is not far.
+a) just 
+b) must have 
+c) have 
+d) can't have
+**Answer:** b)
+
+**9. (2014)** Sham El-Nessim is a day ... marks the beginning of spring.
+a) when 
+b) whose 
+c) who 
+d) which
+**Answer:** d)
+
+**10. (2014)** Thanks ... information technology, the world is becoming smaller.
+a) for 
+b) to 
+c) too 
+d) so
+**Answer:** b)
+
+**11. (2014)** At her first school, she ... to wear a blue uniform.
+a) had 
+b) must 
+c) could 
+d) has
+**Answer:** a)
+
+**12. (2014)** ... you study hard, you will succeed.
+a) If 
+b) Should 
+c) Will 
+d) Can
+**Answer:** a)
+
+**13. (2014)** By 2020, we ... a new car.
+a) buy 
+b) will be buying 
+c) will have bought 
+d) Can
+**Answer:** c)
+
+**14. (2016)** She ... an archaeologist when she leaves university.
+a) is going to become 
+b) is becoming 
+c) will become 
+d) becomes
+**Answer:** a)
+
+**15. (2016)** Six months ... half a year.
+a) are 
+b) is 
+c) be 
+d) were
+**Answer:** b)
+
+**16. (2016)** I am writing ... that my teacher asked for.
+a) essay 
+b) an essay 
+c) the essay 
+d) that essay
+**Answer:** c)
+
+**17. (2016)** When I was younger, I ... go swimming every day.
+a) am used to 
+b) used 
+c) use 
+d) used to
+**Answer:** d)
+
+**18. (2016)** It ... that air travel will become more popular in the future.
+a) is thought 
+b) was thought 
+c) thought 
+d) thinks
+**Answer:** a)
+
+**19. (2016)** She didn't see her brother this morning. He ... the flat very early.
+a) must have left 
+b) can't have left 
+c) must leave 
+d) can't leave
+**Answer:** a)
+
+**20. (2016)** Ahmed's mother asked him where ...
+a) he had been 
+b) had he been 
+c) has he been 
+d) he has been
+**Answer:** a)
+
+**21. (2016)** Ali was very tired yesterday evening because he ... for a school test all day.
+a) has revised 
+b) had been revising 
+c) revised 
+d) revising
+**Answer:** b)
+
+**22. (2016)** I really ... to very loud music in public places.
+a) disagree 
+b) argue 
+c) can't stand 
+d) object
+**Answer:** d)
+
+**23. (2016)** Five pounds ... a lot for a cup of coffee.
+a) are 
+b) cost 
+c) pay 
+d) is
+**Answer:** d)
+
+**24. (2016)** My sister promised ... me after school this afternoon.
+a) meeting 
+b) to meet 
+c) met 
+d) meet
+**Answer:** b)
+
+**25. (2016)** I've just finished a novel ... the main character is an 80-year-old man.
+a) which 
+b) in which 
+c) who 
+d) whose
+**Answer:** b)
+
+**26. (2016)** On ... that he had passed his driving test, Taha was very happy.
+a) heard 
+b) hear 
+c) to hear 
+d) hearing
+**Answer:** d)
+
+**27. (2016)** He wasn't getting enough exercise, ... he joined a sports club.
+a) because 
+b) although 
+c) and 
+d) so
+**Answer:** d)
+
+**28. (2016)** By this time next week, the exam results will ...
+a) have been published 
+b) have published 
+c) be publishing 
+d) publish
+**Answer:** a)
+
+**1. (2017)** Ali and his wife had invited them both over for a family cookout but Ahmed didn't want to be around someone ... comfortable world when his was a tossed salad.
+a) elses 
+b) else 
+c) elses' 
+d) else's
+**Answer:** d)
+
+**2. (2017)** Do you expect ... to be possible that more and more students from poor families will be able to go to college?
+a) it 
+b) this 
+c) which 
+d) that
+**Answer:** a)
+
+**3. (2017)** He finally won the general election because many of his promises were quite popular ... the voters.
+a) in 
+b) for 
+c) with 
+d) to
+**Answer:** c)
+
+**4. (2017)** When I go out in the evening, I use the bike ... the car if I can.
+a) regardless of 
+b) in spite of 
+c) other than 
+d) rather than
+**Answer:** d)
+
+**5. (2017)** Dr. Perkins is a brilliant and dedicated scientist who had expected to be selected as the director of the institute. She was very surprised not ... the position.
+a) having offered 
+b) having been offered 
+c) to have offered 
+d) to have been offered
+**Answer:** d)
+
+**6. (2017)** Why does she always ask you for help? - Because there is no one else ...
+a) for whom to turn 
+b) she can turn to 
+c) for her to turn 
+d) who to turn to
+**Answer:** b)
+
+**7. (2017)** Americans consume ... vegetables per person today as they did in 1910.
+a) twice as many 
+b) as twice as many 
+c) more than twice 
+d) more than twice many
+**Answer:** a)
+
+**8. (2017)** Near the table ... a poor dog, who desired to satisfy his hunger with what fell from the table.
+a) lied 
+b) lay 
+c) lain 
+d) laid
+**Answer:** b)
+
+**9. (2017)** Whether you believe it or not, it is ... that causes your illness.
+a) because the overweight 
+b) because you overweight 
+c) you are so overweight 
+d) your being overweight
+**Answer:** d)
+
+**10. (2017)** More and more people try to avoid public transportation delays by using their own cars, and this ... creates further problems.
+a) in case 
+b) in turn 
+c) after all 
+d) once again
+**Answer:** b)
+
+**11. (2017)** The free enterprise system is established ... markets reward those who devise solutions for, say, pollution abatement or alternative energy creation.
+a) even if 
+b) if only 
+c) as soon as 
+d) as long as
+**Answer:** d)
+
+**12. (2017)** The space underneath the roof, where they stood, permitted them to see on all sides of the tall building, and they looked with ... curiosity at the city spread out beneath them.
+a) few 
+b) a few 
+c) many 
+d) much
+**Answer:** d)
+
+**13. (2017)** Tom had a bad headache yesterday, so he asked his twin brother Tim ... to class for him. The teacher didn't know the difference between them.
+a) is going 
+b) to go 
+c) goes 
+d) has gone
+**Answer:** b)
+
+**14. (2017)** Despite the excellent qualifications and experience of several candidates, we couldn't find ... who we thought would be the right man for the job.
+a) sometime 
+b) something 
+c) anywhere 
+d) anyone
+**Answer:** d)
+
+**15. (2017)** He's one of ... people I've ever met. He never stops talking and never says anything interesting.
+a) the most boring 
+b) the more boring 
+c) the least bored 
+d) the more bored
+**Answer:** a)
+
+**16. (2017)** The crisis we are facing now is ... than any of the previous ones.
+a) the most serious 
+b) seriously 
+c) more serious 
+d) as serious
+**Answer:** c)
+
+**17. (2019)** She ... the train to university for the time being, but will go in the car with classmate as soon as she can.
+a) is taking 
+b) takes 
+c) has taken 
+d) had taken
+**Answer:** a)
+
+**18. (2019)** The service at the new restaurant is exceptional and it ... reasonably inexpensive.
+a) was 
+b) is 
+c) has been 
+d) is being
+**Answer:** b)
+
+**19. (2019)** I had a feeling that the vacation ... a disaster.
+a) was going to be 
+b) is going to be 
+c) will be 
+d) is being
+**Answer:** a)
+
+**20. (2019)** How long ... when he enters Tokyo 2020 Paralympic Games?
+a) will he have been training 
+b) will he train 
+c) will he be training 
+d) has he trained
+**Answer:** a)
+
+**21. (2019)** There was no trace of cancer, ... was there any indication that she had ever had any!
+a) no 
+b) and 
+c) either 
+d) nor
+**Answer:** d)
+
+**22. (2019)** These measures have been taken ... increasing the company's profits.
+a) in order that 
+b) so that 
+c) with a view to 
+d) so as to
+**Answer:** c)
+
+**23. (2019)** Giraffes, which are graceful and mostly gentle, ... on by lions but an adult giraffe can be extremely dangerous to lions as well.
+a) are preyed 
+b) preyed 
+c) preys 
+d) 'd been preyed
+**Answer:** a)
+
+**24. (2019)** We've tried ... the most likely problems, but it's impossible to be prepared for all eventualities.
+a) anticipate 
+b) to anticipate 
+c) anticipating 
+d) being anticipated
+**Answer:** b)
+
+**25. (2020)** My friend had to quit smoking because the doctor advised ... so.
+a) to do 
+b) doing 
+c) to doing 
+d) do
+**Answer:** b)
+
+**26. (2020)** Most asthma patients have mild disease, ... the burden of mild asthma is not well understood nor studied.
+a) while 
+b) due to 
+c) although 
+d) despite
+**Answer:** a)
+
+**27. (2020)** If you suffer from reflux, it is more important to avoid eating and drinking right before bed since this can make your symptoms ...
+a) the worst 
+b) further 
+c) worse 
+d) worst
+**Answer:** c)
+
+**28. (2020)** Regular exercise can improve sleep quality and duration; ... exercising immediately before bedtime can have a stimulant effect on the body.
+a) consequently 
+b) furthermore 
+c) nonetheless 
+d) nevertheless
+**Answer:** d)
+
+**29. (2020)** I tried on two of the trousers but ... of them fitted me.
+a) both 
+b) neither 
+c) either 
+d) all
+**Answer:** b)
+
+**30. (2020)** It is still uncertain whether or not the place ... The decision must be made in May.
+a) will be rebuilt 
+b) has been rebuilt 
+c) is rebuilt 
+d) was rebuilt
+**Answer:** a)
+
+**31. (2020)** We hope doctors may someday be able to diagnose lung cancer with ... more than a quick swab of the mouth.
+a) everything 
+b) nothing 
+c) something 
+d) anything
+**Answer:** b)
+
+**32. (2020)** Throughout history, there have been some books which had an extraordinary impact, ... this was nothing compared to the influence the new media have.
+a) yet 
+b) because 
+c) otherwise 
+d) in spite of
+**Answer:** a)
+
+**33. (2020)** ... she wanted to stay at the party, she had to leave.
+a) Otherwise 
+b) Much as 
+c) In contrast 
+d) However
+**Answer:** b)
+
+**34. (2020)** The engineer referred the workers ... the information in the vehicle operation manual.
+a) of 
+b) on 
+c) for 
+d) to
+**Answer:** d)
+
+**35. (2020)** ... attempt to explain why humans think and behave in the way that they do will inevitably be linked to one or another branch of psychology.
+a) Some 
+b) None 
+c) All 
+d) Any
+**Answer:** d)
+
+**36. (2020)** Jewellery was important in ... nomadic societies and settled.
+a) just as / when 
+b) either / or 
+c) neither / nor 
+d) both / and
+**Answer:** d)
+
+**1. (2021)** My teacher said I must work harder, but I can't work any harder. I'm ........... my best.
+a) doing 
+b) making 
+c) trying 
+d) showing
+**Answer:** a)
+
+**2. (2021)** Rain ....... in winter more frequent than in other seasons.
+a) fills 
+b) feels 
+c) falls 
+d) flies
+**Answer:** c)
+
+**3. (2021)** In the vegetable gardens, they found strawberries and melons, and several .......... unknown but delicious fruits.
+a) other 
+b) another 
+c) others 
+d) the other
+**Answer:** a)
+
+**4. (2021)** Students commonly believe that ........ ranked and recognized universities would be like to provide a better place of education.
+a) national 
+b) internationally 
+c) international 
+d) internationalist
+**Answer:** b)
+
+**5. (2021)** She pointed out that it would be encouraging to see young people getting involved and perhaps a .......... association could be formed.
+a) senior 
+b) pensioner 
+c) toddler 
+d) junior
+**Answer:** d)
+
+**6. (2022)** By the end of the next year, the government ......... a lot of projects.
+a) will achieve 
+b) will be achieving 
+c) will have achieved 
+d) will have been achieved
+**Answer:** c)
+
+**7. (2022)** His health has been declined gradually .. the accident.
+a) since 
+b) at 
+c) for 
+d) from
+**Answer:** a)
+
+**8. (2022)** I spent my holidays in Alex, ......... all my relatives.
+a) as did 
+b) so spent 
+c) like did 
+d) the same as
+**Answer:** a)
+
+**9. (2022)** We should be grateful for our ancestors who ......... a great history to be proud of.
+a) make 
+b) made 
+c) have made 
+d) had made
+**Answer:** b)
+
+**10. (2022)** He is a ....... clever player that no one can compete him in chess.
+a) so 
+b) such 
+c) to 
+d) very
+**Answer:** b)
+
+**11. (2022)** Because of his continuous achievements, he ....... to the Board of Directors several times.
+a) elected 
+b) has elected 
+c) will be elected 
+d) was elected
+**Answer:** d)
+
+**12. (2022)** Although there were a lot of things to do, I stopped ......... lunch.
+a) eat 
+b) to eat 
+c) have eaten 
+d) eating
+**Answer:** b)
+
+**13. (2022)** He knew that they ....... school in 1985 and his father was the donor.
+a) were building 
+b) have built 
+c) had been built 
+d) had built
+**Answer:** d)
+
+**14. (2022)** They are going to have lunch as soon as their father .......... home.
+a) gets 
+b) got 
+c) will go 
+d) had gone
+**Answer:** a)
+
+**15. (2022)** The more carefully you read, ....... you will understand this passage.
+a) more 
+b) much 
+c) the better 
+d) the best
+**Answer:** c)
+
+**16. (2022)** They didn't want any interruption because they ............. a new project plan.
+a) developed 
+b) had developed 
+c) were developing 
+d) were developed
+**Answer:** c)
+
+**17. (2022)** In my deep sorrow time, my friend is able to make me .......
+a) laughs 
+b) laugh 
+c) laughing 
+d) laughed
+**Answer:** b)
+
+**18. (2022)** She wouldn't have been tired if she ........ to bed earlier.
+a) had gone 
+b) went 
+c) have gone 
+d) was going
+**Answer:** a)
+
+**19. (2022)** Not only ....... me a job but he also gave me a good salary.
+a) he offers 
+b) he offered 
+c) did he offer 
+d) had he offered
+**Answer:** c)
+
+**20. (2022)** How did you know the man ....... house you bought?
+a) what 
+b) whose 
+c) his 
+d) which
+**Answer:** b)
+
+**21. (2022)** In order .......... stressed, you should have a schedule for all tasks.
+a) not to be 
+b) to not be 
+c) as not to be 
+d) so not to be
+**Answer:** a)
+
+**22. (2024)** If they found a house with a good price, they ......... it.
+a) will buy 
+b) would have bought 
+c) might buy 
+d) had bought
+**Answer:** c)
+
+**23. (2024)** It's almost eight. It's time you ......... to work.
+a) go 
+b) went 
+c) to go 
+d) will go
+**Answer:** b)
+
+**24. (2024)** I always order strong coffee. I believe that the .........
+a) strongest is better 
+b) stronger is the better 
+c) stronger, the better 
+d) strong, better
+**Answer:** c)
+
+**25. (2024)** Our manager relies on only two of us, he never ask ......... employees to do anything.
+a) another 
+b) other 
+c) the others 
+d) others
+**Answer:** b)
+
+**26. (2024)** The monster in the film was a ......... man. It was really scary.
+a) two heads 
+b) two head 
+c) two-heads 
+d) two-headed
+**Answer:** d)
+
+**27. (2024)** It was a pity to know that his house ......... the day before.
+a) robs 
+b) has been robbed 
+c) robbed 
+d) had been robbed
+**Answer:** d)
+
+**28. (2024)** We are going to ......... before summer.
+a) get the house painted 
+b) get the house paint 
+c) have the house to paint 
+d) have nointed the house
+**Answer:** a)
+
+**29. (2024)** I ......... a complain when I received a broken device.
+a) make 
+b) made 
+c) do 
+d) did
+**Answer:** b)
+
+**30. (2024)** It's not so easy ....... a good job nowadays. We are obligated to improve our skills.
+a) get 
+b) to get 
+c) got 
+d) will get
+**Answer:** b)
+
+**31. (2024)** ......... were surprised when she won the competition.
+a) We all 
+b) All us 
+c) All we 
+d) All of us
+**Answer:** d)
+
+**32. (2024)** It is important to me not to sleep until I ....... my presentation.
+a) finish 
+b) finished 
+c) have finished 
+d) had finished
+**Answer:** a)
+
+**33. (2024)** The teacher is sure that some students ....... pass the examination.
+a) won't probably 
+b) won't definitely 
+c) will definitely not 
+d) will probably not
+**Answer:** d)
+
+**34. (2024)** He is multilingual so ......... you prefer to speak it will be fine with him.
+a) whenever 
+b) wherever 
+c) whichever 
+d) however
+**Answer:** c)
+
+**1. (2025-2026 Model 1)** I wish I …………..my car with a newer one when I had money.
+a) changed 
+b) had changed 
+c) have changed 
+d) change
+**Answer:** b)
+
+**2. (2025-2026 Model 1)** Projects , ………….. out in Egypt recently , change it to a better place to live in .
+a) that carried 
+b) carrying 
+c) which carried 
+d) carried
+**Answer:** d)
+
+**3. (2025-2026 Model 1)** I was lucky yesterday. The accident ……………….have been worse.
+a) might 
+b) can’t 
+c) must 
+d) could
+**Answer:** d)
+
+**4. (2025-2026 Model 1)** ………….. Nader concentrate, he will solve this problem easily .
+a) Should 
+b) If 
+c) Were 
+d) Had
+**Answer:** a)
+
+**5. (2025-2026 Model 1)** Never ……………. to work late; she is very punctual.
+a) she came 
+b) she does come 
+c) does she come 
+d) she comes
+**Answer:** c)
+
+**6. (2025-2026 Model 1)** Our company’s profit is more than ………….
+a) their company 
+b) their company’s 
+c) them 
+d) their
+**Answer:** b)
+
+**7. (2025-2026 Model 1)** Taking revenge ……….. those who have hurt you will never relieve your heart.
+a) on 
+b) for 
+c) at 
+d) with
+**Answer:** a)
+
+**8. (2025-2026 Model 1)** She ……………… me whenever I need help, I can call her .
+a) asked 
+b) told 
+c) said to 
+d) said
+**Answer:** b)
+
+**9. (2025-2026 Model 1)** …………the fact that it was raining heavily, they continued their hike up the mountain.
+a) Although 
+b) Due to 
+c) Despite 
+d) Because
+**Answer:** c)
+
+**10. (2025-2026 Model 1)** Not only …………. a great civilization but we are also one of the leading countries.
+a) we had 
+b) we have 
+c) have we had 
+d) do we have
+**Answer:** d)
+
+**11. (2025-2026 Model 1)** As soon as I arrived at home, I realized that I ………….. my phone at the office .
+a) forget 
+b) have forgotten 
+c) forgotten 
+d) had forgotten
+**Answer:** d)
+
+**12. (2025-2026 Model 2)** ……such as dogs and cats can teach children lessons in responsibility.
+a) Taking care of pets 
+b) If they take care of pets 
+c) Take care of pets 
+d) Only when they take care of
+**Answer:** a)
+
+**13. (2025-2026 Model 2)** Randa hoped ……….. to Reham’s party.
+a) to be invited 
+b) to have invitation 
+c) for being invited 
+d) she will be invited
+**Answer:** a)
+
+**14. (2025-2026 Model 2)** Since………to London, we haven't had time to go to the theatre.
+a) has he moved 
+b) has moved 
+c) moved 
+d) moving
+**Answer:** d)
+
+**15. (2025-2026 Model 2)** I’m quite happy to walk. You…………drive me home.
+a) don’t 
+b) haven’t 
+c) needn’t 
+d) mustn’t
+**Answer:** c)
+
+**16. (2025-2026 Model 2)** There’s……..use in complaining. They probably won’t do anything about it.
+a) few 
+b) a few 
+c) little 
+d) a little
+**Answer:** c)
+
+**17. (2025-2026 Model 2)** I wonder………………the tickets are on sale yet.
+a) what 
+b) when 
+c) whether 
+d) where
+**Answer:** c)
+
+**18. (2025-2026 Model 2)** My friend hasn’t visited me………….week.
+a) for 
+b) since 
+c) this 
+d) last
+**Answer:** c)
+
+**19. (2025-2026 Model 2)** Adel has two brothers, but he doesn’t speak to …………of them.
+a) any 
+b) both 
+c) either 
+d) neither
+**Answer:** c)
+
+**20. (2025-2026 Model 2)** She …………….from flu when she was interviewed.
+a) has been suffering 
+b) has suffered 
+c) had been suffered 
+d) had been suffering
+**Answer:** d)
+
+**21. (2025-2026 Model 2)** I remember…………… the money in the top drawer, but it's not there now.
+a) putting 
+b) put 
+c) to put 
+d) to putting
+**Answer:** a)
+
+**22. (2025-2026 Model 2)** The weapon …………in the murder has now been found.
+a) used 
+b) using 
+c) has used 
+d) which used
+**Answer:** a)
+
+**23. (2025-2026 Model 2)** I ……………the barbecue than it started to rain.
+a) no sooner had lit 
+b) had no sooner lit 
+c) had no lit sooner 
+d) no had sooner lit
+**Answer:** b)
+
+**24. (2025-2026 Model 2)** A ……………. man is being sought by the police.
+a) dark hair 
+b) dark-haired 
+c) darkening-haired 
+d) hair darkening
+**Answer:** b)
+
+**25. (2025-2026 Model 2)** I went to the airport ………….. to meet her, but she didn’t arrive.
+a) to have expected 
+b) expecting 
+c) to expect 
+d) to be expected
+**Answer:** b)
+
+**26. (2025-2026 Model 2)** To spend summer at the seaside is ………… pleasant than in the town.
+a) so 
+b) the most 
+c) more 
+d) such
+**Answer:** c)
+`;
+
+        const rawVocab = `
+**1. (2014)** Below the earth's surface, rocks are in liquid form. They are ...
+a) water 
+b) cold 
+c) molten 
+d) hard
+**Answer:** c)
+
+**2. (2014)** There is a ... in this pipe. That's why there's water all over the place.
+a) spoke 
+b) leak 
+c) system 
+d) waste
+**Answer:** b)
+
+**3. (2014)** Not all twins look exactly ...
+a) apart 
+b) alike 
+c) different 
+d) same
+**Answer:** b)
+
+**4. (2014)** You have to read the latest magazines to ... what is happening.
+a) keep on with 
+b) keep up with 
+c) keep at 
+d) keep into
+**Answer:** b)
+
+**5. (2014)** This experiment shows how to separate a ... of salt and sand.
+a) mixed 
+b) mixing 
+c) mixture 
+d) measure
+**Answer:** c)
+
+**6. (2014)** ... is the study of the language, literature and history of ancient Greece and Rome.
+a) Astronomy 
+b) Astrology 
+c) Classics 
+d) Physics
+**Answer:** c)
+
+**7. (2014)** ... is making books or magazines available to people in printed form.
+a) Pollution 
+b) Publication 
+c) Civilization 
+d) Imagination
+**Answer:** b)
+
+**8. (2014)** Babies usually suffer when they ...
+a) toothing 
+b) teeth 
+c) teethe 
+d) tooth
+**Answer:** c)
+
+**9. (2014)** ... is when a spacecraft is sent into space.
+a) Pressure 
+b) Treasure 
+c) Launch 
+d) Measure
+**Answer:** c)
+
+**10. (2014)** ... means using water power to produce electricity.
+a) Hecticness 
+b) Chronic 
+c) Cyclicality 
+d) Hydroelectricity
+**Answer:** d)
+
+**11. (2014)** A ... is an area of a city.
+a) district 
+b) distinction 
+c) version 
+d) tradition
+**Answer:** a)
+
+**12. (2014)** ... means someone's character, especially the way they behave towards other people.
+a) Ability 
+b) Personality 
+c) Capability 
+d) Durability
+**Answer:** b)
+
+**13. (2014)** ... rays means light which can make people's skin become darker.
+a) Infrared 
+b) Lunar 
+c) Ultraviolet 
+d) Solar
+**Answer:** c)
+
+**14. (2014)** A company or an organization that has been in existence for a long time is described as ...
+a) Funded 
+b) Invested 
+c) Established 
+d) Finished
+**Answer:** c)
+
+**15. (2014)** There was a rat in the house, so Dad set up a ...
+a) criminal 
+b) murder 
+c) mousetrap 
+d) poison
+**Answer:** c)
+
+**16. (2014)** There is a big ... where engineers are building the new metro line.
+a) mine 
+b) invasion 
+c) excavation 
+d) district
+**Answer:** c)
+
+**17. (2014)** Some people's teeth are highly ... to cold.
+a) sensitive 
+b) tense 
+c) sensible 
+d) sense
+**Answer:** a)
+
+**18. (2016)** The ... between Cairo and my town is 650 kilometres.
+a) district 
+b) area 
+c) distance 
+d) space
+**Answer:** c)
+
+**19. (2016)** It is hard to walk in space because there is no ...
+a) gravity 
+b) waiting 
+c) spin 
+d) air
+**Answer:** a)
+
+**20. (2016)** After the accident, the doctor ... her to check if she was not injured.
+a) examined 
+b) looked at 
+c) tested 
+d) studied
+**Answer:** a)
+
+**21. (2016)** Wind and wave power are ... types of energy.
+a) new 
+b) waste 
+c) renewable 
+d) cheap
+**Answer:** c)
+
+**22. (2016)** Her uncle can't remember his accident. The doctor thinks he may have ...
+a) headache 
+b) phobia 
+c) amnesia 
+d) injury
+**Answer:** c)
+
+**23. (2016)** Wanting friends is part of human ...
+a) conflict 
+b) nature 
+c) will 
+d) life
+**Answer:** b)
+
+**24. (2016)** That plant has been ... so that it gets lots of light.
+a) explored 
+b) purchased 
+c) positioned 
+d) sold
+**Answer:** c)
+
+**25. (2016)** Accidents ... more frequently when the roads are busy.
+a) take part 
+b) come in 
+c) cause 
+d) occur
+**Answer:** d)
+
+**26. (2016)** That tower is one of the town's most famous ...
+a) marks 
+b) landmarks 
+c) events 
+d) products
+**Answer:** b)
+
+**27. (2016)** My brother ... his ambition when he became a doctor.
+a) achieved 
+b) won 
+c) got 
+d) made
+**Answer:** a)
+
+**28. (2016)** Whose ... is it to make sure children arrive safely at school?
+a) responsible 
+b) responsibility 
+c) response 
+d) respond
+**Answer:** b)
+
+**29. (2016)** In some countries, people use a passport instead of a/an ... card.
+a) identity 
+b) personal 
+c) national 
+d) individual
+**Answer:** a)
+
+**30. (2016)** Did they ever discover the ... of the fire?
+a) reason 
+b) purpose 
+c) explanation 
+d) cause
+**Answer:** d)
+
+**31. (2016)** I've heard that a new ... treatment for flu has been discovered.
+a) effective 
+b) useless 
+c) real 
+d) cruel
+**Answer:** a)
+
+**32. (2016)** There was great ... when our team won the football match.
+a) procession 
+b) depression 
+c) excitement 
+d) attachment
+**Answer:** c)
+
+**1. (2017)** During our stay in London, we paid a visit to the hospital founded ... Florence Nightingale.
+a) in honour of 
+b) in favour of 
+c) in case of 
+d) in place of
+**Answer:** a)
+
+**2. (2017)** The others picked themselves up from the ground one by one and quickly rejoined their fellows, so for a/an ... the fighter thought he had won the fight with ease.
+a) time 
+b) moment 
+c) suddenly 
+d) once
+**Answer:** b)
+
+**3. (2017)** By the mid-20th century, America's dreamers were preoccupied with their great and glorious future which seemed ...
+a) avoidable 
+b) capable 
+c) inevitable 
+d) invisible
+**Answer:** c)
+
+**4. (2017)** Persons found guilty of bringing false charges of ... were liable to criminal prosecution by the state and a fine on conviction.
+a) commitment 
+b) blackmail 
+c) admit 
+d) recuperate
+**Answer:** b)
+
+**5. (2017)** ... stretched as far as she could see in either direction with uneven stone and shale between her and the rest of the island.
+a) Rays 
+b) Stones 
+c) Cliffs 
+d) Stairs
+**Answer:** c)
+
+**6. (2017)** Being an/a ... character, he immigrated to America when he was seventeen years old.
+a) conventional 
+b) suitable 
+c) adventurous 
+d) timid
+**Answer:** c)
+
+**7. (2017)** This fuel, he believes, will be vastly better than anything we ... produce.
+a) luckily 
+b) completely 
+c) currently 
+d) probably
+**Answer:** c)
+
+**8. (2017)** The earth has an enormous ... core that contains vast amounts of energy.
+a) water 
+b) cold 
+c) molten 
+d) hard
+**Answer:** c)
+
+**9. (2017)** The early inhabitants, whose race is unknown, were ... extirpated or in the subsequent migrations.
+a) illuminated 
+b) illustrated 
+c) occurred 
+d) absorbed
+**Answer:** d)
+
+**10. (2017)** Most businessmen are more interested in the ... success of their products than their educational values.
+a) criminal 
+b) classical 
+c) cultural 
+d) commercial
+**Answer:** d)
+
+**11. (2017)** His idea of having weekly family meals together, which seemed difficult at first, has ... many good changes in their lives.
+a) turned into 
+b) got through 
+c) brought about 
+d) resulted from
+**Answer:** c)
+
+**12. (2017)** Distance learning is being ... in some countries to help children in remote rural schools obtain higher education.
+a) adept 
+b) adopted 
+c) adopting 
+d) adapting
+**Answer:** b)
+
+**13. (2017)** He had pulled through so many sharp attacks of his "vile disorders" that he began to be seriously alarmed only three days before his ... and other lung death.
+a) influenza 
+b) amnesia 
+c) diabetes 
+d) fever
+**Answer:** a)
+
+**14. (2019)** How can we get all the employees to arrive on time? "Get" here means...
+a) permit something to happen 
+b) force or require someone to take an action 
+c) give someone else the responsibility to do something 
+d) convince/encourage someone to do something
+**Answer:** d)
+
+**15. (2019)** These legal documents are really complicated. I can't ... heads or tails of them.
+a) do 
+b) cause 
+c) let 
+d) make
+**Answer:** d)
+
+**16. (2019)** Presidential Candidate Hillary Clinton broke ... during the speech.
+a) up 
+b) down 
+c) into 
+d) of
+**Answer:** b)
+
+**17. (2019)** Many wild animals are ... teetering extinction due to pollution and loss of habitat.
+a) on second thoughts 
+b) on the verge of 
+c) on the off-chance 
+d) on a whim
+**Answer:** b)
+
+**18. (2019)** It was his fault and he felt it necessary to own up and face the ...
+a) solitude 
+b) realm 
+c) crime 
+d) music
+**Answer:** d)
+
+**19. (2019)** He has taken some painkillers but when the effects ... his leg will hurt quite badly.
+a) wear away 
+b) wear down 
+c) wear off 
+d) wear out
+**Answer:** c)
+
+**20. (2019)** He had to put ... his dental appointment until the next day because of a business meeting.
+a) off 
+b) on 
+c) up with 
+d) aside
+**Answer:** a)
+
+**21. (2019)** He says that he doesn't feel very well, but I expect he will ... if I suggest going out for ice cream.
+a) mark off 
+b) ride on 
+c) live out 
+d) perk up
+**Answer:** d)
+
+**22. (2019)** The good home workers are independent, self-motivated and self-...
+a) hood 
+b) esteem 
+c) identity 
+d) disciplined
+**Answer:** d)
+
+**23. (2019)** After a ... in the Civil Service, he became a Justice of the Peace and presided over minor cases in court.
+a) career 
+b) work 
+c) profession 
+d) place
+**Answer:** a)
+
+**24. (2019)** Jeff has quite a/an ... position at this firm; after all, he's got the manager's ear.
+a) impact 
+b) influential 
+c) influence 
+d) informative
+**Answer:** b)
+
+**25. (2019)** In ... attempt to lose some weight, I have taken to reading the labels on the food I buy.
+a) a vain 
+b) vain 
+c) vanity 
+d) vine
+**Answer:** a)
+
+**26. (2019)** In the case of ... support given from children to parents, showing affection and love may be the major demand of the older generation.
+a) morale 
+b) morality 
+c) moral 
+d) immoral
+**Answer:** c)
+
+**27. (2019)** The company is ... a new range of scented soaps.
+a) casting 
+b) launching 
+c) glistering 
+d) dispatching
+**Answer:** b)
+
+**28. (2019)** The film follows one man's ... to find the mother from whom he was separated at birth.
+a) pony-trekking 
+b) package tour 
+c) backpacking 
+d) odyssey
+**Answer:** d)
+
+**29. (2019)** The frightened woman increased her pace; she had a gut ... that she was about to be robbed.
+a) instinct 
+b) fulfilment 
+c) spirit 
+d) spur
+**Answer:** a)
+
+**30. (2019)** With great ... and soothing words he persuaded the delegate to resume his place at the bargaining table.
+a) diplomacy 
+b) underestimation 
+c) imagery 
+d) breakthrough
+**Answer:** a)
+
+**31. (2019)** Many of Charles Dickens' works reflect his own early ... life.
+a) blasted 
+b) smirked 
+c) wretched 
+d) grinned
+**Answer:** c)
+
+**32. (2019)** An ... is defined as the ability to understand something, without the need for conscious reasoning.
+a) inspiration 
+b) intellect 
+c) incivility 
+d) intuition
+**Answer:** d)
+
+**33. (2019)** I'm absolutely exhausted, that was such a(n) ... workout.
+a) strenuous 
+b) harrowing 
+c) daunting 
+d) absorbing
+**Answer:** a)
+
+**34. (2019)** Charles Babbage was an early ... of computer science; he invented the first successful automatic calculator.
+a) ally 
+b) pioneer 
+c) penultimate 
+d) terminal
+**Answer:** b)
+
+**35. (2019)** The page of the book had become ... through continuous use.
+a) dog-eared 
+b) dog-eat-dog 
+c) top dog 
+d) a dog's life
+**Answer:** a)
+
+**36. (2020)** At a horserace, even the most detached and indifferent spectator can be ... away by enthusiasm.
+a) excited 
+b) moved 
+c) stirred 
+d) carried
+**Answer:** d)
+
+**37. (2020)** An ... boat was found miles away from the shore; the police never found out who had been on it.
+a) abandoned 
+b) outworn 
+c) austere 
+d) outmoded
+**Answer:** a)
+
+**38. (2020)** Some say that success in today's competitive workplace calls for toughness and ...
+a) ruthlessness 
+b) rudeness 
+c) cruelness 
+d) callousness
+**Answer:** a)
+
+**39. (2020)** After a long training session, the coach allowed his players to let their ... down for an hour.
+a) hair 
+b) heads 
+c) hearts 
+d) hands
+**Answer:** a)
+
+**40. (2020)** -You're working so hard. Why don't you ... some of your work to your assistant?
+a) delegate 
+b) design 
+c) resign 
+d) consolidate
+**Answer:** a)
+
+**41. (2020)** Had the weather forecast been predicted ... , we would have a perfect picnic tomorrow.
+a) carefully 
+b) acutely 
+c) astutely 
+d) accurately
+**Answer:** d)
+
+**42. (2020)** He never shows his emotions ; no matter what happens, he always keeps a stiff upper ...
+a) hand 
+b) eye 
+c) head 
+d) lip
+**Answer:** d)
+
+**43. (2020)** Whatever candidates may think about examiners, they are not in fact ...
+a) Insensitive 
+b) responsive 
+c) inaccurate 
+d) insensible
+**Answer:** a)
+
+**44. (2020)** The tailor was wondering whether Omar is not holding his stomach ... in as his waist was two centimetres more than the last time he measured it.
+a) away 
+b) for 
+c) in 
+d) off
+**Answer:** c)
+
+**45. (2020)** Parents tend to overlook the rates of their children's intelligence and usually make overly ... predictions about their future.
+a) optimistic 
+b) pessimistic 
+c) intrinsic 
+d) extrinsic
+**Answer:** a)
+
+**46. (2020)** It is observed that nobody becomes great without self-doubt. But you can't let it ... you.
+a) consume 
+b) decay 
+c) support 
+d) uphold
+**Answer:** a)
+
+**47. (2020)** A cave is a natural opening in the ground extending beyond the ... of light, and large enough to permit the entry of man.
+a) district 
+b) hamlet 
+c) glow 
+d) zone
+**Answer:** d)
+
+**48. (2020)** Far- ... actions have a very wide range of influence that affects a great number of things.
+a) fetched 
+b) stretching 
+c) sighted 
+d) reaching
+**Answer:** d)
+
+**49. (2020)** The architect's idea recommended modernising various ... of the house without changing its essential character.
+a) ways 
+b) sides 
+c) aspects 
+d) paths
+**Answer:** c)
+
+**1. (2021)** The first .... to see the Earth from space said it was a beautiful blue and white ball.
+a) astronomer 
+b) astrologer 
+c) astronautics 
+d) astronaut
+**Answer:** d)
+
+**2. (2021)** Germany failed to win the competition. It ....... to Argentina in the latest league.
+a) gained 
+b) lost 
+c) beat 
+d) scored
+**Answer:** b)
+
+**3. (2021)** Australian ... designers Nicole Winkler and Lyn Tony are at the forefront of the growing trend for natural beauty.
+a) jeweler 
+b) jewfish 
+c) jewellery 
+d) jewish
+**Answer:** c)
+
+**4. (2021)** Aroused curiosity for nature encouraged me to make practical experiments, penetrate the working of physical forces, and invent ........ experiments.
+a) fictional 
+b) fiction 
+c) scientist 
+d) scientific
+**Answer:** d)
+
+**5. (2021)** A spokesman said there would be a programme of public .......... on a site in historic remains.
+a) anthropology 
+b) geology 
+c) archaeology 
+d) zoology
+**Answer:** c)
+
+**6. (2021)** The poet ....... is expected to provide poems for great national occasions.
+a) laurel 
+b) laureate 
+c) lavatory 
+d) laurel wreath
+**Answer:** b)
+
+**7. (2021)** ......... strive for gender equality, using various ways to approach this.
+a) Famine 
+b) Feminine 
+c) Famished 
+d) Feminists
+**Answer:** d)
+
+**8. (2021)** ......... rights are rules that protect individuals from infringement by governments or social organizations and ensure their participation in the political rights.
+a) Civil 
+b) Civilian 
+c) Civilization 
+d) Civilized
+**Answer:** a)
+
+**9. (2021)** Before satellite based .......... sensing emerged, aerial platforms were used as aerial photographic data, but with limited view ability.
+a) away 
+b) recall 
+c) remote 
+d) removal
+**Answer:** c)
+
+**10. (2021)** They can get advice on a range of business subjects and can test their knowledge with ..........
+a) experts 
+b) experiments 
+c) exploitations 
+d) experiences
+**Answer:** a)
+
+**11. (2021)** Bill Boomer is considered a creative ........ in the development of aquatic theory.
+a) pointer 
+b) descendant 
+c) pioneer 
+d) pious
+**Answer:** c)
+
+**12. (2021)** The lawyer said Kurtz is a .......... person who uses his art and writings to raise vital questions about the government's actions.
+a) violent 
+b) nonviolent 
+c) protester 
+d) revolution
+**Answer:** b)
+
+**13. (2022)** She was so angry but she didn't ........... any reasons.
+a) remind 
+b) calibrate 
+c) elaborate 
+d) recap
+**Answer:** c)
+
+**14. (2022)** They are ....... that helps a lot to overcome all the obstacles they face.
+a) reactive 
+b) overactive 
+c) proactive 
+d) inactive
+**Answer:** c)
+
+**15. (2022)** .... is the most spread crimes in an open retail.
+a) Fraud 
+b) Hacking 
+c) Scam 
+d) Shoplifting
+**Answer:** d)
+
+**16. (2022)** It was ......... for us when our host was arrested in front of us.
+a) disorder 
+b) inconvenient 
+c) indolent 
+d) dishonest
+**Answer:** b)
+
+**17. (2022)** People hope that if they live in ........... country, there won't be any bias.
+a) multilingual 
+b) multispecies 
+c) multilateral 
+d) multicultural
+**Answer:** d)
+
+**18. (2022)** You cannot rely on social media as it is an unreliable source as it ......... everything.
+a) proclaims 
+b) exaggerates 
+c) assures 
+d) declares
+**Answer:** b)
+
+**19. (2022)** During the light storm, all the plane passengers were .......
+a) agitated 
+b) contented 
+c) gratified 
+d) satisfied
+**Answer:** a)
+
+**20. (2022)** Their father as a role model and great ....... helps them to build their career.
+a) inspiration 
+b) invasion 
+c) intrusion 
+d) interference
+**Answer:** a)
+
+**21. (2022)** It was a great shock to him and he was completely ....... unable to react.
+a) bewildered 
+b) organized 
+c) focused 
+d) systematized
+**Answer:** a)
+
+**22. (2022)** Teacher should ....... the task instructions before students start doing it.
+a) mumble 
+b) intone 
+c) whisper 
+d) articulate
+**Answer:** d)
+
+**23. (2022)** He ........... a promotion due to his excellent performance, I am happy for him.
+a) won 
+b) earned 
+c) grew 
+d) raised
+**Answer:** b)
+
+**24. (2022)** London is a ......... town where you can see magnificent old fortresses.
+a) picturesque 
+b) immature 
+c) contemporary 
+d) pastoral
+**Answer:** a)
+
+**25. (2022)** Parents should be aware of their children's ..... to reinforce them.
+a) potential 
+b) preliminary 
+c) initial 
+d) original
+**Answer:** a)
+
+**26. (2022)** As a/an ............. person, he could achieve all his goals.
+a) contemptible 
+b) affluent 
+c) deprived 
+d) pitiable
+**Answer:** b)
+
+**27. (2024)** She nearly ... when she saw her curtain moved without reason.
+a) wore her heart on her sleeve 
+b) like a dog with two tails 
+c) got her breath back 
+d) jumped out of her skin
+**Answer:** d)
+
+**28. (2024)** My black shoes are ......... out as I use them regularly.
+a) turning 
+b) wearing 
+c) putting 
+d) taking
+**Answer:** b)
+
+**29. (2024)** The children's laughter filled the room with a ......... energy.
+a) subdued 
+b) raucous 
+c) monotonous 
+d) tranquil
+**Answer:** b)
+
+**30. (2024)** An insurance company offered me a good personal ......... scheme.
+a) pension 
+b) pensive 
+c) pensioner 
+d) penstemon
+**Answer:** a)
+
+**31. (2024)** His ambition to become a manager is causing him to experience .........
+a) relaxation 
+b) indolence 
+c) redundancy 
+d) burnout
+**Answer:** d)
+
+**32. (2024)** When I disagreed with him in the board of directors, he turned ......... and said he didn't allow me to speak.
+a) gratified 
+b) grumpy 
+c) applauded 
+d) commended
+**Answer:** b)
+
+**33. (2024)** The grandfather patted his toddler granddaughter ......... because she was wailing.
+a) rudely 
+b) horribly 
+c) affectionately 
+d) humbly
+**Answer:** c)
+
+**34. (2024)** Youth need a/an ......... to endure and overcome all obstacles they face to make their future.
+a) aspiration 
+b) inspiration 
+c) separation 
+d) respiration
+**Answer:** b)
+
+**35. (2024)** Father's success has a/an ......... in shaping his daughter's decision to pursue studies in the faculty of science.
+a) influence 
+b) maltreatment 
+c) detriment 
+d) destruction
+**Answer:** a)
+
+**36. (2024)** Freshly graduated people need to have experience, which they can acquire through ......... during their studies.
+a) interns 
+b) scholarships 
+c) internships 
+d) researches
+**Answer:** c)
+
+**37. (2024)** The publicity for the new product cost a ......... amount of money as it was widely spread.
+a) miniature 
+b) colossal 
+c) diminutive 
+d) many
+**Answer:** b)
+
+**38. (2024)** After his father's death, he became ......... and had to rely on charity.
+a) extraordinary 
+b) extrovert 
+c) extraterrestrial 
+d) extravagant
+**Answer:** d)
+
+**39. (2024)** It was funny to see him ......... instead of kneeling while asking her to marry him.
+a) creeping 
+b) crawling 
+c) crouching 
+d) sneaking
+**Answer:** c)
+
+**40. (2024)** He was ......... of the neglect that caused last month's catastrophe as there was no evidence.
+a) defendant 
+b) acquitted 
+c) blamed 
+d) accused
+**Answer:** b)
+
+**41. (2024)** As soon as she started writing, she couldn't stop ... with ideas. She was able to complete the story in a month.
+a) declining 
+b) fading 
+c) flooding 
+d) failing
+**Answer:** c)
+
+**1. (2025-2026 Model 1)** I was thinking of going out tonight, but on………….thoughts, it might be better to stay in.
+a) first 
+b) better 
+c) deeper 
+d) second
+**Answer:** d)
+
+**2. (2025-2026 Model 1)** The number …………..you can get out of these figures is in the million.
+a) complication 
+b) permutations 
+c) transformation 
+d) incarnation
+**Answer:** b)
+
+**3. (2025-2026 Model 1)** Adel never shows his emotions whatever happens; he always keeps a stiff upper …..
+a) lip 
+b) eye 
+c) head 
+d) mouth
+**Answer:** a)
+
+**4. (2025-2026 Model 1)** The ceiling-high bookcase swayed for a few seconds, then crashed to the floor with a…………..noise.
+a) vociferous 
+b) raucous 
+c) boisterous 
+d) deafening
+**Answer:** d)
+
+**5. (2025-2026 Model 1)** The painting’s value goes……… …economic measurement; it also has sentimental value.
+a) far from 
+b) ahead of 
+c) beyond 
+d) outside
+**Answer:** c)
+
+**6. (2025-2026 Model 1)** I’ve agreed to work at the dog shelter twice a week on a/an…………..basis.
+a) voluntary 
+b) optional 
+c) free 
+d) unpaid
+**Answer:** a)
+
+**7. (2025-2026 Model 1)** …………….swimming requires very high levels of fitness, as well as ability to move gracefully.
+a) Simultaneous 
+b) Synchronized 
+c) Timely 
+d) Coordinated
+**Answer:** b)
+
+**8. (2025-2026 Model 1)** His testing positive for drugs did nothing to…… ………the notion that most world-class athletes are taking illegal substances.
+a) dispel 
+b) dissolve 
+c) disclose 
+d) disband
+**Answer:** a)
+
+**9. (2025-2026 Model 1)** The road is said to be……………….due to flooding.
+a) stoppable 
+b) impassable 
+c) remarkable 
+d) bearable
+**Answer:** b)
+
+**10. (2025-2026 Model 1)** The state of emotional, physical and mental exhaustion caused by excessive and prolonged stress is called …………………… .
+a) attendance 
+b) burnout 
+c) tolerance 
+d) knockout
+**Answer:** b)
+
+**11. (2025-2026 Model 1)** The artist believed that true beauty has an eternal quality that time cannot erase. The synonym of the underlined word is ……………. .
+a) external 
+b) temporary 
+c) permanent 
+d) proper
+**Answer:** c)
+
+**12. (2025-2026 Model 1)** These crops require fertile lands. The antonym of the underlined word is ……….
+a) inventive 
+b) rich 
+c) sterile 
+d) good
+**Answer:** c)
+
+**13. (2025-2026 Model 1)** The teacher questioned the …………. of the comment to the topic being discussed.
+a) reference 
+b) guidance 
+c) preference 
+d) relevance
+**Answer:** d)
+
+**14. (2025-2026 Model 1)** Starting her own online business turned out to be a ………….decision, earning her more than her previous job ever did.
+a) lucrative 
+b) unprofitable 
+c) worthless 
+d) frustrating
+**Answer:** a)
+
+**15. (2025-2026 Model 1)** ………………. are usually about real-life people and their achievements .
+a) Fables 
+b) Legends 
+c) Poems 
+d) Myths
+**Answer:** b)
+
+**16. (2025-2026 Model 1)** By and ………… she was the cause of all troubles that happened in the company.
+a) the law 
+b) the way 
+c) large 
+d) by
+**Answer:** c)
+
+**17. (2025-2026 Model 1)** To be a successful person, you should have …….goals.
+a) widely-spoken 
+b) clear-cut 
+c) well-known 
+d) deep-seated
+**Answer:** b)
+
+**18. (2025-2026 Model 1)** She always dreams of being a ……………… who is admired by all people .
+a) celebrity 
+b) celebrated 
+c) celebrate 
+d) celebration
+**Answer:** a)
+
+**19. (2025-2026 Model 1)** Randa is quite arrogant. She always …….us the impression that she is the most important one in the group.
+a) attracts 
+b) distracts 
+c) gives 
+d) holds
+**Answer:** c)
+
+**20. (2025-2026 Model 2)** Scientists…….some fundamental discoveries in the 18th century.
+a) made 
+b) gave 
+c) took 
+d) did
+**Answer:** a)
+
+**21. (2025-2026 Model 2)** The doctor has told him that he must not go back to work so soon after such a long ……….. .
+a) disease 
+b) weakness 
+c) illness 
+d) pain
+**Answer:** c)
+
+**22. (2025-2026 Model 2)** He was…….. from the competition because he had not followed the rules.
+a) banished 
+b) forbidden 
+c) outlawed 
+d) disqualified
+**Answer:** d)
+
+**23. (2025-2026 Model 2)** I'm not making any progress in this task; I am really ............. up with it.
+a) fed 
+b) fainted 
+c) failed 
+d) faded
+**Answer:** a)
+
+**24. (2025-2026 Model 2)** Some teachers are very ............., they treat their students very seriously.
+a) flexible 
+b) tolerant 
+c) strict 
+d) kind
+**Answer:** c)
+
+**25. (2025-2026 Model 2)** Baher says he doesn’t need to study because he’s awfully good at……….. .
+a) jamming 
+b) cramming 
+c) cramping 
+d) ramming
+**Answer:** b)
+
+**26. (2025-2026 Model 2)** The suspect claims he was………………..into leaking the information.
+a) coerced 
+b) pressed 
+c) convinced 
+d) made
+**Answer:** a)
+
+**27. (2025-2026 Model 2)** The resort boasts a…………..beach and crystal-clear sea.
+a) pristine 
+b) pure 
+c) faultless 
+d) untouched
+**Answer:** a)
+
+**28. (2025-2026 Model 2)** The brother and sister were at…………… .
+a) large 
+b) odds 
+c) a standstill 
+d) a loose end
+**Answer:** b)
+
+**29. (2025-2026 Model 2)** The discovery of penicillin was a significant medical………….. .
+a) revolution 
+b) innovation 
+c) novelty 
+d) breakthrough
+**Answer:** d)
+
+**30. (2025-2026 Model 2)** I found his acting to be completely .......... .
+a) contrived 
+b) absurd 
+c) fanciful 
+d) action-packed
+**Answer:** a)
+
+**31. (2025-2026 Model 2)** Competitive……………is an essential requirement for success in the entertainment industry.
+a) mind 
+b) thought 
+c) spirit 
+d) soul
+**Answer:** c)
+
+**32. (2025-2026 Model 2)** His sister’s success acted as a(n) .......... to him and made him work hard in order to keep up with her.
+a) javelin 
+b) obstacle 
+c) hurdle 
+d) spur
+**Answer:** d)
+
+**33. (2025-2026 Model 2)** I never liked Bill; I realise now that I should have trusted my .......... .
+a) intellect 
+b) incivility 
+c) inspiration 
+d) intuition
+**Answer:** d)
+
+**34. (2025-2026 Model 2)** We were .......... from going to parts of the country where lawlessness and banditry had been reported.
+a) deterred 
+b) avoided 
+c) deferred 
+d) averted
+**Answer:** a)
+`;
+
+        // Parse logic dynamically builds the UI.
+        function parseQuestions(rawText, sectionName) {
+            const regex = /\*\*\d+\.\s+\((.*?)\)\*\*\s+([\s\S]*?)\n[ \t]*a\)\s*(.*?)\n[ \t]*b\)\s*(.*?)\n[ \t]*c\)\s*(.*?)\n[ \t]*d\)\s*(.*?)\n[ \t]*\*\*Answer:\*\*\s*([a-d])/g;
+            let match;
+            const parsed = [];
+            const letterToIndex = { 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+            
+            while ((match = regex.exec(rawText)) !== null) {
+                parsed.push({
+                    section: sectionName,
+                    year: match[1].trim(),
+                    qText: match[2].trim(),
+                    options: [match[3].trim(), match[4].trim(), match[5].trim(), match[6].trim()],
+                    correctIndex: letterToIndex[match[7].toLowerCase()]
+                });
+            }
+            return parsed;
+        }
+
+        const allQuestions = [
+            ...parseQuestions(rawGrammar, "Grammar"),
+            ...parseQuestions(rawVocab, "Vocabulary")
+        ];
+
+        let correctAnswersCount = 0;
+        let answeredQuestionsCount = 0;
+
+        function updateScoreboard() {
+            const total = allQuestions.length;
+            let percentage = 0;
+            if (answeredQuestionsCount > 0) {
+                percentage = ((correctAnswersCount / answeredQuestionsCount) * 100).toFixed(1);
+            }
+
+            document.getElementById("score-correct").innerText = correctAnswersCount;
+            document.getElementById("score-total").innerText = total;
+            document.getElementById("score-percent").innerText = percentage;
+
+            // Check if test is done
+            if(answeredQuestionsCount === total && total > 0) {
+                document.getElementById("completion-message").style.display = "block";
+            }
+        }
+
+        // Global function to validate a single question upon clicking
+        window.checkAnswer = function(qIndex, selectedOptionIndex) {
+            const q = allQuestions[qIndex];
+            const correctIndex = q.correctIndex;
+
+            // Find all input elements for this specific question
+            const inputs = document.querySelectorAll('input[name="q' + qIndex + '"]');
+            
+            // Mark labels with appropriate colors
+            const correctLabel = document.getElementById('label-' + qIndex + '-' + correctIndex);
+            const selectedLabel = document.getElementById('label-' + qIndex + '-' + selectedOptionIndex);
+            const feedbackText = document.getElementById('feedback-' + qIndex);
+
+            if (selectedOptionIndex === correctIndex) {
+                correctLabel.classList.add('correct-answer');
+                feedbackText.innerText = "✓ Correct!";
+                feedbackText.className = "feedback-text feedback-correct";
+                correctAnswersCount++;
+            } else {
+                selectedLabel.classList.add('wrong-answer');
+                correctLabel.classList.add('correct-answer'); // Show them the correct one too
+                feedbackText.innerText = "✗ Incorrect.";
+                feedbackText.className = "feedback-text feedback-wrong";
+            }
+            
+            feedbackText.style.display = "block";
+
+            // Disable all radio buttons for this question so it can't be re-answered
+            inputs.forEach(input => {
+                input.disabled = true;
+                // Dim other labels
+                const parentLabel = document.getElementById('label-' + qIndex + '-' + input.value);
+                parentLabel.classList.add('disabled-label');
+            });
+
+            answeredQuestionsCount++;
+            updateScoreboard();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById("quiz-container");
+            let html = "";
+            let currentSection = "";
+
+            allQuestions.forEach((q, i) => {
+                if (q.section !== currentSection) {
+                    currentSection = q.section;
+                    const anchor = currentSection.toLowerCase() === 'grammar' ? 'grammar-section' : 'vocab-section';
+                    html += '<h2 class="section-title" id="' + anchor + '">' + currentSection + ' Questions</h2>';
+                }
+
+                html += '<div class="question-card" id="card-' + i + '">';
+                html += '    <div class="question-header">';
+                html += '        <span class="year-badge">' + q.year + '</span>';
+                html += '        <div class="question-text">' + q.qText + '</div>';
+                html += '    </div>';
+                html += '    <ul class="options-list">';
+                
+                q.options.forEach((opt, optIdx) => {
+                    html += '        <li class="option-item">';
+                    html += '            <label class="option-label" id="label-' + i + '-' + optIdx + '">';
+                    html += '                <input type="radio" name="q' + i + '" value="' + optIdx + '" class="option-input" onchange="checkAnswer(' + i + ', ' + optIdx + ')">';
+                    html += '                ' + opt;
+                    html += '            </label>';
+                    html += '        </li>';
+                });
+
+                html += '    </ul>';
+                html += '    <div id="feedback-' + i + '" class="feedback-text"></div>';
+                html += '</div>';
+            });
+            container.innerHTML = html;
+            updateScoreboard(); // initialize scoreboard values
+        }
+
+        // Initialize quiz on load
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>

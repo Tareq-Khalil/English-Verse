@@ -1,0 +1,1777 @@
+bash
+
+cat > /mnt/user-data/outputs/monte_cristo_term1_study_guide.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Term 1 Ultimate Study Guide – The Count of Monte Cristo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ============================================================
+   ROOT VARIABLES – LIGHT & DARK
+   ============================================================ */
+:root {
+  --bg:          #fdfbf7;
+  --bg2:         #f5f0e8;
+  --bg3:         #ede5d5;
+  --text:        #1e293b;
+  --text2:       #4a5568;
+  --accent:      #8b0000;
+  --accent2:     #a52828;
+  --accent3:     #c0392b;
+  --gold:        #8b0000;
+  --border:      rgba(139,0,0,0.18);
+  --card-bg:     rgba(255,255,255,0.72);
+  --card-shadow: 0 8px 32px rgba(139,0,0,0.10);
+  --glass:       rgba(253,251,247,0.82);
+  --sidebar-bg:  #1e0505;
+  --sidebar-text:#e8d5c4;
+  --sidebar-acc: #d4af37;
+  --nav-h:       64px;
+  --radius:      14px;
+  --transition:  0.32s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"] {
+  --bg:          #0f172a;
+  --bg2:         #1a2340;
+  --bg3:         #151f35;
+  --text:        #e2e8f0;
+  --text2:       #94a3b8;
+  --accent:      #d4af37;
+  --accent2:     #f0c040;
+  --accent3:     #e8b830;
+  --gold:        #d4af37;
+  --border:      rgba(212,175,55,0.22);
+  --card-bg:     rgba(26,35,64,0.82);
+  --card-shadow: 0 8px 40px rgba(0,0,0,0.45);
+  --glass:       rgba(15,23,42,0.85);
+  --sidebar-bg:  #070e1f;
+  --sidebar-text:#c8d5e8;
+  --sidebar-acc: #d4af37;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background var(--transition), color var(--transition);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #0d0000 0%, #1a0505 40%, #0f172a 100%);
+  padding: 56px 40px 48px;
+  text-align: center;
+  overflow: hidden;
+  border-bottom: 2px solid var(--border);
+}
+[data-theme="dark"] .hero {
+  background: linear-gradient(135deg, #060c18 0%, #0f172a 50%, #1a0505 100%);
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(139,0,0,0.8);
+  color: #f5e6c8;
+  font-family: 'Lato', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(212,175,55,0.4);
+}
+[data-theme="dark"] .hero-badge {
+  background: rgba(212,175,55,0.18);
+  border-color: rgba(212,175,55,0.5);
+  color: #d4af37;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  color: #f5e6c8;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+.hero h1 span {
+  color: #d4af37;
+  font-style: italic;
+}
+.hero-sub {
+  font-family: 'Lato', sans-serif;
+  color: rgba(245,230,200,0.65);
+  font-size: 1rem;
+  margin-top: 12px;
+  letter-spacing: 1px;
+}
+.hero-ornament {
+  font-size: 28px;
+  color: rgba(212,175,55,0.5);
+  margin: 16px 0 0;
+  letter-spacing: 10px;
+}
+
+/* Theme toggle */
+#theme-toggle {
+  position: fixed;
+  top: 18px; right: 20px; z-index: 1000;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(30,5,5,0.9);
+  border: 1px solid rgba(212,175,55,0.4);
+  color: #d4af37;
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all var(--transition);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+#theme-toggle:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(0,0,0,0.5); }
+[data-theme="dark"] #theme-toggle {
+  background: rgba(212,175,55,0.15);
+  border-color: rgba(212,175,55,0.5);
+}
+
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+.main-layout {
+  display: flex;
+  min-height: calc(100vh - 220px);
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sticky-sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: var(--sidebar-bg);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 28px 0;
+  border-right: 1px solid rgba(212,175,55,0.15);
+  transition: background var(--transition);
+  z-index: 100;
+}
+.sidebar-logo {
+  padding: 0 22px 22px;
+  border-bottom: 1px solid rgba(212,175,55,0.12);
+  margin-bottom: 16px;
+}
+.sidebar-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sidebar-acc);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.sidebar-logo-sub {
+  font-size: 11px;
+  color: rgba(200,180,160,0.5);
+  margin-top: 3px;
+}
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(212,175,55,0.45);
+  padding: 14px 22px 6px;
+}
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--sidebar-text);
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+  color: var(--sidebar-acc);
+  border-left-color: var(--sidebar-acc);
+  background: rgba(212,175,55,0.08);
+}
+.sidebar-nav a i { font-size: 11px; opacity: 0.6; }
+.sidebar-divider {
+  border: none;
+  border-top: 1px solid rgba(212,175,55,0.1);
+  margin: 12px 22px;
+}
+
+/* ============================================================
+   CONTENT AREA
+   ============================================================ */
+.content-area {
+  flex: 1;
+  padding: 48px 44px;
+  max-width: 960px;
+}
+@media(max-width:900px){
+  .sticky-sidebar { display: none; }
+  .content-area { padding: 28px 20px; }
+}
+
+/* ============================================================
+   CHAPTER SECTION
+   ============================================================ */
+.chapter-section {
+  margin-bottom: 72px;
+  scroll-margin-top: 24px;
+}
+.chapter-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--border);
+}
+.chapter-num {
+  width: 56px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 900;
+  border-radius: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(139,0,0,0.35);
+}
+[data-theme="dark"] .chapter-num {
+  background: var(--accent);
+  box-shadow: 0 4px 20px rgba(212,175,55,0.3);
+}
+.chapter-title-wrap h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+.chapter-title-wrap .chapter-subtitle {
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   SUMMARY CARDS
+   ============================================================ */
+.summary-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(8px);
+  transition: background var(--transition), border var(--transition);
+}
+.summary-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.summary-card h3 .icon {
+  width: 28px; height: 28px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.bullet-list { padding-left: 0; }
+.bullet-list li {
+  position: relative;
+  padding: 7px 0 7px 22px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text2);
+  border-bottom: 1px solid rgba(139,0,0,0.05);
+}
+[data-theme="dark"] .bullet-list li {
+  border-bottom-color: rgba(212,175,55,0.05);
+}
+.bullet-list li:last-child { border-bottom: none; }
+.bullet-list li::before {
+  content: '◆';
+  position: absolute; left: 0; top: 9px;
+  font-size: 7px;
+  color: var(--accent);
+  opacity: 0.8;
+}
+.bullet-list li strong { color: var(--text); font-weight: 700; }
+
+/* highlight spans */
+.hl { background: rgba(139,0,0,0.1); color: var(--accent); padding: 1px 5px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+[data-theme="dark"] .hl { background: rgba(212,175,55,0.15); color: var(--accent2); }
+
+/* ============================================================
+   QUESTIONS BOX
+   ============================================================ */
+.questions-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(8px);
+}
+.questions-box h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.question-item {
+  margin-bottom: 16px;
+}
+.question-item p {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.55;
+  margin-bottom: 8px;
+  padding-left: 36px;
+  position: relative;
+}
+.question-item p::before {
+  content: attr(data-n);
+  position: absolute; left: 0; top: 0;
+  width: 26px; height: 26px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  font-family: 'Playfair Display', serif;
+}
+details {
+  border-radius: 8px;
+  overflow: hidden;
+  margin-left: 36px;
+}
+details summary {
+  background: rgba(139,0,0,0.07);
+  color: var(--accent);
+  padding: 9px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+  border: 1px solid var(--border);
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: '+';
+  font-size: 16px;
+  font-weight: 900;
+  transition: transform 0.25s;
+  display: inline-block;
+  width: 16px; text-align: center;
+}
+details[open] summary::before { content: '−'; }
+details[open] summary {
+  background: rgba(139,0,0,0.12);
+  border-radius: 8px 8px 0 0;
+}
+[data-theme="dark"] details summary {
+  background: rgba(212,175,55,0.07);
+  border-color: rgba(212,175,55,0.18);
+}
+[data-theme="dark"] details[open] summary {
+  background: rgba(212,175,55,0.12);
+}
+.answer-body {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  padding: 14px 18px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text2);
+}
+.answer-body strong { color: var(--accent); font-weight: 700; }
+.answer-body ul { padding-left: 18px; list-style: disc; }
+.answer-body ul li { margin-bottom: 4px; font-size: 13px; }
+
+/* ============================================================
+   CHARACTER ENCYCLOPEDIA
+   ============================================================ */
+.char-section { margin-bottom: 72px; scroll-margin-top: 24px; }
+.tier-label {
+  display: inline-block;
+  padding: 5px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.tier-1 { background: rgba(139,0,0,0.12); color: var(--accent); border: 1px solid var(--border); }
+.tier-2 { background: rgba(212,140,55,0.1); color: #b8720a; border: 1px solid rgba(212,140,55,0.25); }
+[data-theme="dark"] .tier-2 { color: #f0a030; border-color: rgba(240,160,48,0.3); }
+.tier-3 { background: rgba(100,116,139,0.1); color: #64748b; border: 1px solid rgba(100,116,139,0.2); }
+[data-theme="dark"] .tier-3 { color: #94a3b8; border-color: rgba(148,163,184,0.2); }
+
+.char-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+.char-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.char-card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.15); }
+.char-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.char-role {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  opacity: 0.85;
+}
+.char-card .bullet-list li { font-size: 13px; padding-left: 18px; }
+
+/* ============================================================
+   SECTION DIVIDER
+   ============================================================ */
+.section-divider {
+  text-align: center;
+  margin: 60px 0 48px;
+  position: relative;
+}
+.section-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 1px;
+  background: var(--border);
+}
+.section-divider span {
+  position: relative;
+  background: var(--bg);
+  padding: 0 20px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--accent);
+  transition: background var(--transition);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  text-align: center;
+  padding: 32px;
+  font-size: 12px;
+  color: var(--text2);
+  border-top: 1px solid var(--border);
+  opacity: 0.7;
+}
+
+/* ============================================================
+   OVERVIEW STATS BAR
+   ============================================================ */
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+.stat-chip {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  box-shadow: var(--card-shadow);
+}
+.stat-chip i { color: var(--accent); font-size: 14px; }
+</style>
+</head>
+<body data-theme="light">
+
+<!-- Theme Toggle -->
+<button id="theme-toggle" onclick="toggleTheme()">
+  <i class="fas fa-moon" id="theme-icon"></i>
+  <span id="theme-label">Dark Mode</span>
+</button>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Term 1 — Ultimate Master Study Guide</div>
+  <h1>The Count of <span>Monte Cristo</span></h1>
+  <p class="hero-sub">Chapters 1 – 6 &nbsp;·&nbsp; By Alexandre Dumas &nbsp;·&nbsp; Exam-Ready Edition</p>
+  <div class="hero-ornament">⚜ ✦ ⚜</div>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+<!-- SIDEBAR -->
+<aside class="sticky-sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-text">Monte Cristo</div>
+    <div class="sidebar-logo-sub">Term 1 · Chapters 1–6</div>
+  </div>
+  <div class="sidebar-section-label">Chapters</div>
+  <nav class="sidebar-nav">
+    <a href="#chapter-1"><i class="fas fa-anchor"></i> Ch.1 – Arrival at Marseilles</a>
+    <a href="#chapter-2"><i class="fas fa-scroll"></i> Ch.2 – Treacherous Plot</a>
+    <a href="#chapter-3"><i class="fas fa-handcuffs"></i> Ch.3 – Betrayal & Arrest</a>
+    <a href="#chapter-4"><i class="fas fa-dungeon"></i> Ch.4 – Prison of Château d'If</a>
+    <a href="#chapter-5"><i class="fas fa-book-open"></i> Ch.5 – A Ray of Hope</a>
+    <a href="#chapter-6"><i class="fas fa-gem"></i> Ch.6 – Secret of the Treasure</a>
+  </nav>
+  <hr class="sidebar-divider">
+  <div class="sidebar-section-label">Reference</div>
+  <nav class="sidebar-nav">
+    <a href="#characters"><i class="fas fa-users"></i> Character Encyclopedia</a>
+  </nav>
+</aside>
+
+<!-- CONTENT -->
+<main class="content-area">
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-chip"><i class="fas fa-book"></i> 6 Chapters Covered</div>
+  <div class="stat-chip"><i class="fas fa-question-circle"></i> 30 Critical Questions</div>
+  <div class="stat-chip"><i class="fas fa-users"></i> Full Character Analysis</div>
+  <div class="stat-chip"><i class="fas fa-graduation-cap"></i> 100% Exam-Ready</div>
+</div>
+
+<!-- ============================================================
+     CHAPTER 1
+     ============================================================ -->
+<section id="chapter-1" class="chapter-section">
+  <div class="chapter-header">
+    <div class="chapter-num">1</div>
+    <div class="chapter-title-wrap">
+      <h2>The Arrival at Marseilles</h2>
+      <div class="chapter-subtitle">A Young Sailor's Fortune &amp; the Seeds of Betrayal</div>
+    </div>
+  </div>
+
+  <!-- Chronological Events -->
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-list-ol"></i></span> Chronological Event Breakdown</h3>
+    <ul class="bullet-list">
+      <li><strong>Ship Pharaon Returns:</strong> Edmond Dantès, 19 years old, stands proudly at the front of the ship Pharaon as it enters the port of Marseille after a successful voyage from Smyrna, stopping in Naples.</li>
+      <li><strong>Captain's Death at Sea:</strong> During the voyage, the captain fell gravely ill and died. Edmond took command skillfully, navigating storms, negotiating with traders, and bringing the cargo home untouched.</li>
+      <li><strong>Morrel's Praise:</strong> Monsieur Morrel (the ship's wealthy owner) greets Edmond warmly and publicly confirms the promise: <em>"The Pharaon is yours to command, Edmond."</em> He praises his courage and wisdom beyond his years.</li>
+      <li><strong>Joyful Reunion:</strong> Edmond's father (an elderly, poor man) and his fiancée Mercédès both wait on the dock. Edmond's father weeps with pride; Mercédès glows with joy and love.</li>
+      <li><strong>Key Quote:</strong> Edmond says: <em>"I am safe, and more than that — I bring good news. At nineteen, I shall have my own command!"</em></li>
+      <li><strong>Discovery of Father's Poverty:</strong> Visiting his father's home, Edmond discovers a painful truth — his father had lived in poverty while repaying a debt on his behalf, leaving himself almost nothing to eat.</li>
+      <li><strong>Edmond Gives His Wages:</strong> He gives his father all the wages he earned, promising: <em>"From now on, you will want for nothing."</em></li>
+      <li><strong>Betrothal Plans:</strong> Edmond and Mercédès walk along the shore, planning to marry as soon as possible. Mercédès whispers: <em>"I wish this happiness could last forever."</em> Edmond replies: <em>"It will. Nothing can take it from us."</em></li>
+      <li><strong>Fernand's Jealousy:</strong> Hidden in the crowd is Fernand Mondego, a Catalan fisherman who loves Mercédès. He watches with clenched fists and burning eyes as she chooses Edmond.</li>
+      <li><strong>Danglars's Resentment:</strong> Danglars, the ship's purser, is bitterly envious. He was passed over for promotion. He mutters: <em>"Captain Dantès … we shall see how long that lasts."</em></li>
+      <li><strong>The Secret Meeting:</strong> That evening, Danglars and Fernand meet secretly in a dark tavern. Danglars proposes: <em>"What if Edmond were accused of being a traitor — of carrying messages from Napoleon's supporters?"</em></li>
+      <li><strong>Fernand's Motive:</strong> Fernand's eyes light with cruel hope: <em>"If he is arrested, he will lose Mercédès. She will be mine."</em></li>
+      <li><strong>The False Letter:</strong> That night, Danglars writes the letter with careful handwriting, accusing Edmond Dantès of carrying a secret letter from Napoleon Bonaparte to his followers in Paris. Fernand delivers it to the local prosecutor.</li>
+      <li><strong>The Betrothal Feast:</strong> The next day, friends gather. Music plays, tables are heavy with food. Mercédès wears a simple white dress, glowing with happiness.</li>
+      <li><strong>The Arrest:</strong> Soldiers appear at the height of the celebration. An officer enters: <em>"Edmond Dantès? You are under arrest by order of the king's prosecutor."</em> The room falls silent. Mercédès gasps. The feast ends in sorrow.</li>
+    </ul>
+  </div>
+
+  <!-- Hidden Motives -->
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-eye-slash"></i></span> Hidden Motives &amp; Psychological Shifts</h3>
+    <ul class="bullet-list">
+      <li><strong>Danglars's Calculating Envy:</strong> He is not merely jealous — he is strategically humiliated. Having a 19-year-old boy placed above him insults his professional identity. He views Edmond's arrest as both revenge and career opportunity.</li>
+      <li><strong>Fernand's Obsessive Love:</strong> Fernand does not truly love Mercédès — he is obsessed with possessing her. He cannot accept her free choice. His jealousy is a form of ownership-thinking disguised as romance.</li>
+      <li><strong>Edmond's Fatal Innocence:</strong> Edmond's greatest vulnerability is his transparent goodness. He does not see enemies because he projects his own honesty onto others. His happiness blinds him to the hatred around him.</li>
+      <li><strong>Morrel's Genuine Loyalty:</strong> Monsieur Morrel represents the moral compass of the early story — a man who rewards merit and will later fight to free Edmond, showing that honor still exists in Marseille.</li>
+      <li><strong>The Collaboration of Opposites:</strong> Danglars (cold, calculating, driven by ambition) and Fernand (hot, emotional, driven by desire) form an alliance of convenience. They have opposite personalities but a shared target.</li>
+      <li><strong>Mercédès as Symbol:</strong> She represents the life Edmond is about to lose — love, domesticity, the future. Her white dress at the feast becomes a garment of mourning by chapter's end.</li>
+    </ul>
+  </div>
+
+  <!-- Micro Details -->
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-magnifying-glass"></i></span> Exam-Ready Micro-Details</h3>
+    <ul class="bullet-list">
+      <li>Edmond is <span class="hl">19 years old</span> when the story begins.</li>
+      <li>The ship's name is <span class="hl">The Pharaon</span>.</li>
+      <li>The route: Smyrna → Naples → <span class="hl">Marseille</span>.</li>
+      <li>Fernand is described as a <span class="hl">Catalan fisherman</span> from Catalonia.</li>
+      <li>Danglars's role on the ship: <span class="hl">Purser</span> (financial officer).</li>
+      <li>Morrel's role: <span class="hl">Ship owner / Edmond's employer</span>.</li>
+      <li>The letter falsely accuses Edmond of carrying messages for <span class="hl">Napoleon Bonaparte</span>.</li>
+      <li>The letter was written by <span class="hl">Danglars</span> and delivered by <span class="hl">Fernand</span>.</li>
+      <li>Mercédès wore a <span class="hl">simple white dress</span> at the betrothal feast.</li>
+      <li>The arrest took place during Edmond's <span class="hl">betrothal (engagement) feast</span>.</li>
+      <li>Edmond's father had repaid a debt on Edmond's behalf, leaving himself <span class="hl">almost nothing to eat</span>.</li>
+      <li>Key quote by Danglars: <em>"Captain Dantès … we shall see how long that lasts."</em></li>
+    </ul>
+  </div>
+
+  <!-- Questions -->
+  <div class="questions-box">
+    <h3><i class="fas fa-brain" style="color:var(--accent)"></i> Top 5 Critical Thinking Questions</h3>
+
+    <div class="question-item">
+      <p data-n="1">Edmond Dantès is described as innocent, capable, and genuinely kind — yet these very qualities lead to his downfall. Analyze how Edmond's virtues are weaponized against him by Danglars and Fernand.</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>Edmond's <strong>transparency and trust</strong> — he never suspects betrayal because he himself would never betray. This makes him an easy target.</li>
+            <li>His <strong>professional excellence</strong> (taking command of the Pharaon) is the direct trigger for Danglars's resentment — virtue produces envy in lesser men.</li>
+            <li>His <strong>happiness and visible success</strong> (Morrel's promise, Mercédès, the feast) amplifies the enemies' pain, making them act urgently.</li>
+            <li>His <strong>public celebration</strong> at the feast gives enemies a precise moment to strike, turning his joy into a trap.</li>
+            <li>Thematic conclusion: <strong>Innocence without vigilance is dangerous</strong>. The novel argues that the world punishes those who are too good to imagine evil.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="2">Compare the motivations of Danglars and Fernand in conspiring against Edmond. Which man poses the greater long-term threat, and why?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li><strong>Danglars:</strong> Driven by professional envy and cold ambition. He plans the letter with calculated precision — he writes it "with careful handwriting." His motivation is power, not passion.</li>
+            <li><strong>Fernand:</strong> Driven by romantic obsession and emotional rage. He delivers the letter impulsively, driven by his desire to possess Mercédès.</li>
+            <li><strong>Greater threat — Danglars:</strong> Cold calculation is more dangerous than hot passion. Danglars thinks strategically and can adapt. Fernand acts on emotion, which makes him predictable. Note: the novel later proves this — Danglars becomes a powerful banker, the more enduring enemy.</li>
+            <li>Both use the political climate (fear of Napoleon) as a weapon, showing how personal grievances exploit public fear.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="3">Evaluate the role of Monsieur Morrel in Chapter 1. What does his character represent thematically, and how does his promise to Edmond create dramatic irony?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>Morrel represents <strong>legitimate authority and just reward</strong> — a world where merit is recognized and virtue is honored.</li>
+            <li>His promise to make Edmond captain at 19 is the <strong>peak of Edmond's fortune</strong> — the highest point before the fall.</li>
+            <li><strong>Dramatic irony:</strong> The audience understands that Morrel's promise will never be fulfilled (at least not in the expected way), while Edmond celebrates.</li>
+            <li>Morrel's presence shows that not everyone is corrupt — the world contains both good and evil men, making the betrayal more tragic rather than inevitable.</li>
+            <li>He is also a <strong>bridge to Term 2</strong> — Edmond later saves Morrel's family as part of his revenge/justice plan.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="4">Why does Dumas choose to have Edmond arrested during his betrothal feast specifically? What literary purpose does this timing serve?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li><strong>Maximum contrast:</strong> The feast is the happiest possible setting — love, music, food, laughter. The arrest destroys all of it simultaneously. This amplifies the tragedy.</li>
+            <li><strong>Symbolic destruction:</strong> The betrothal feast represents Edmond's future (marriage, family, career). Destroying it at this moment destroys not just his present but his entire imagined future.</li>
+            <li><strong>Public humiliation:</strong> Being arrested in front of family and friends maximizes Edmond's shame and powerlessness, deepening his psychological wound.</li>
+            <li><strong>Mercédès's white dress</strong> transforms from a symbol of purity and joy to "a garment of mourning" — powerful visual symbolism.</li>
+            <li>The enemies' timing was deliberate — they waited for peak happiness to strike, making the wound deepest.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="5">Assess the political context (fear of Napoleon) as a factor in Edmond's arrest. Could he have been saved if the political climate were different?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>France under King Louis XVIII was in a state of <strong>royalist paranoia</strong>. Any connection to Napoleon — even rumored — was treated as treason punishable by death.</li>
+            <li>Edmond truly did carry a letter from Elba (Napoleon's exile island) for his dying captain — this <strong>true fact</strong> is what makes the false accusation dangerous. The conspiracy needed only a kernel of truth.</li>
+            <li><strong>Without the political climate:</strong> The accusation would have been laughable — a sailor delivering a letter for his dying captain is hardly a conspirator. The political fear transforms an innocent act into a crime.</li>
+            <li>Dumas's point: <strong>systems of justice can be corrupted by fear</strong>. Edmond's innocence is irrelevant when the government is afraid — power overrides truth.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span>⚜ Chapter Two ⚜</span></div>
+
+<!-- ============================================================
+     CHAPTER 2
+     ============================================================ -->
+<section id="chapter-2" class="chapter-section">
+  <div class="chapter-header">
+    <div class="chapter-num">2</div>
+    <div class="chapter-title-wrap">
+      <h2>A Treacherous Plot</h2>
+      <div class="chapter-subtitle">The Interrogation, the Letter, and the Chains of Injustice</div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-list-ol"></i></span> Chronological Event Breakdown</h3>
+    <ul class="bullet-list">
+      <li><strong>Aftermath of the Feast:</strong> The betrothal celebration ends in shock and silence. Music stops, food turns bitter. Mercédès clings to Edmond's father, her white dress now a symbol of mourning.</li>
+      <li><strong>Mercédès's Reaction:</strong> She weeps and cries: <em>"They cannot keep him. Edmond is innocent. Everyone knows it."</em> Edmond's father trembles, barely able to stand.</li>
+      <li><strong>Danglars and Fernand Celebrate:</strong> Outside the walls of the home, the two men congratulate themselves quietly. They know their scheme has succeeded.</li>
+      <li><strong>False Letter Reaches Villefort:</strong> The letter, written by Danglars and delivered by Fernand, lands in the hands of Gérard de Villefort — young deputy prosecutor of Marseille, ambitious and eager to rise in government.</li>
+      <li><strong>Villefort Reads the Accusation:</strong> He reads carefully: Edmond Dantès, sailor of the Pharaon, carries a letter from Napoleon Bonaparte to his supporters in Paris. The country feared Napoleon's return — Bonapartist activity was treated as treason.</li>
+      <li><strong>Edmond Brought Before Villefort:</strong> Edmond is taken into a cold stone room, hands bound. He stands tall before Villefort — confused but not afraid, his spirit still unbroken.</li>
+      <li><strong>The Interrogation:</strong> Villefort asks: <em>"You are accused of carrying a letter from the exiled Emperor Napoleon to his supporters in Paris. What say you?"</em></li>
+      <li><strong>Edmond's Honest Defense:</strong> <em>"A letter? Yes, I was given a letter on the island of Elba by the dying captain of my ship. He begged me to deliver it. I did not even read it. It was an act of duty, nothing more."</em></li>
+      <li><strong>Villefort's Discovery:</strong> Villefort breaks the seal and reads — the letter is addressed to a Bonapartist leader in Paris. That leader is <strong>his own father</strong>. If revealed, his career would collapse, his family name ruined.</li>
+      <li><strong>Villefort's Betrayal:</strong> Torn between justice and ambition, he chooses ambition. He sees Edmond's honesty and innocence — but burns the letter in the fireplace anyway, whispering: <em>"Farewell, Edmond Dantès. You are sacrificed for my future."</em></li>
+      <li><strong>Edmond Condemned:</strong> Villefort declares: <em>"You have confessed to carrying a letter from the enemy of the king. For this, you are guilty of treason. Guards, take him to the Château d'If."</em></li>
+      <li><strong>Edmond's Protest:</strong> <em>"No! I am innocent! Please, listen to me—"</em> But his words are drowned by the clanging of prison doors.</li>
+      <li><strong>Reactions in Marseille:</strong> News spreads. Mercédès goes door to door pleading for officials to listen. Morrel goes personally to the authorities to vouch for Edmond's loyalty. But all fail.</li>
+      <li><strong>Edmond Transported to Château d'If:</strong> At dawn, soldiers drag Edmond from his cell. Shackled and pale, he is pushed into a boat. He sees the port, his father's house, the streets of Mercédès — every sight pierces his heart.</li>
+      <li><strong>The Iron Doors Close:</strong> As the boat approaches the dark stone walls of Château d'If rising from the sea, Edmond stretches out his hands shouting: <em>"Mercédès! Father! Help me!"</em> No voice answers. Only waves against rocks.</li>
+      <li><strong>Enemies Rejoice:</strong> Fernand: <em>"Yes, gone. And now she will be mine."</em> Danglars smiles, imagining control of the Pharaon.</li>
+    </ul>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-eye-slash"></i></span> Hidden Motives &amp; Psychological Shifts</h3>
+    <ul class="bullet-list">
+      <li><strong>Villefort's Critical Moral Collapse:</strong> He sees clearly that Edmond is innocent — <em>"the sincerity in Edmond's voice would have touched any fair-hearted judge."</em> This makes his choice a conscious act of evil, not ignorance.</li>
+      <li><strong>Self-Preservation Over Justice:</strong> Villefort's decision is the most consequential act of moral cowardice in the novel. He is not stupid or deceived — he is ambitious and scared. The distinction matters.</li>
+      <li><strong>Villefort's Double Guilt:</strong> He destroys evidence of both Edmond's innocence and his own father's treason. This makes him complicit in two crimes simultaneously.</li>
+      <li><strong>Mercédès's Fierce Loyalty:</strong> She goes door to door, demanding justice, crying that Edmond is no traitor. Her dedication stands in contrast to the cold indifference of officialdom.</li>
+      <li><strong>The Political Machine as Villain:</strong> The government's fear of Napoleon is weaponized by private actors (Danglars, Fernand) and institutional actors (Villefort) simultaneously. The system fails Edmond at every level.</li>
+      <li><strong>Edmond's Psychological Shift Begins:</strong> He enters the boat still protesting his innocence, still believing justice will come. This is the last moment of his naïveté — the iron doors of Château d'If will begin transforming him.</li>
+    </ul>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-magnifying-glass"></i></span> Exam-Ready Micro-Details</h3>
+    <ul class="bullet-list">
+      <li>Villefort's full name: <span class="hl">Gérard de Villefort</span>, deputy prosecutor of Marseille.</li>
+      <li>The letter was addressed to a <span class="hl">Bonapartist leader in Paris — Villefort's own father</span>.</li>
+      <li>Edmond received the letter on the <span class="hl">island of Elba</span> from his dying captain.</li>
+      <li>Edmond states he never read the letter — he carried it purely as <span class="hl">an act of duty to his captain</span>.</li>
+      <li>Villefort burns the letter in <span class="hl">a fireplace</span>, saying: <em>"Farewell, Edmond Dantès. You are sacrificed for my future."</em></li>
+      <li>The prison: <span class="hl">Château d'If</span> — a fortress-prison on a rocky island, infamous for housing traitors. Few who entered ever returned.</li>
+      <li>Mercédès goes <span class="hl">door to door</span> pleading Edmond's innocence.</li>
+      <li>Morrel personally went to the authorities to <span class="hl">vouch for Edmond's loyalty</span>, but his respected voice carried no weight against the written accusation.</li>
+      <li>Key quote — Villefort's silent verdict: <em>"Perhaps. But the law does not ask for innocence. It asks for proof. And the proof condemns you."</em></li>
+    </ul>
+  </div>
+
+  <div class="questions-box">
+    <h3><i class="fas fa-brain" style="color:var(--accent)"></i> Top 5 Critical Thinking Questions</h3>
+
+    <div class="question-item">
+      <p data-n="1">Villefort sees Edmond's innocence clearly yet chooses to condemn him. How does this conscious choice of injustice make Villefort more morally culpable than Danglars and Fernand?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>Danglars and Fernand act from <strong>passion and envy</strong> — emotionally understandable motives (though evil). Villefort acts from <strong>cold calculation</strong> with full knowledge of innocence.</li>
+            <li>Villefort is an <strong>officer of justice</strong> — he has a legal and moral duty to protect the innocent. His betrayal is a double crime: personal and institutional.</li>
+            <li>He <strong>destroys evidence</strong> (the letter) — an active cover-up, not mere indifference. This elevates his guilt beyond passive failure.</li>
+            <li>He literally sacrifices an innocent man to protect his career and his family name — the coldest possible trade: <strong>a man's life for professional advancement</strong>.</li>
+            <li>Dumas argues that <strong>institutional evil</strong> is more dangerous than individual passion, because it is systematic and harder to fight.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="2">The letter Edmond carried was real, and it truly was addressed to a Bonapartist — Villefort's father. How does this detail complicate our judgment of the conspiracy?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>The letter's existence means Edmond did technically commit the <strong>letter of the law</strong> (carrying a message connected to a political conspiracy), even if unknowingly.</li>
+            <li>This creates a legal grey area: <strong>the accusation is technically correct but morally wrong</strong> — Edmond had no knowledge of the content and acted from duty.</li>
+            <li>The revelation that the addressee is <strong>Villefort's own father</strong> transforms a political case into a deeply personal one, adding layers of corruption.</li>
+            <li>It reveals that the corruption goes all the way to the <strong>top of the judicial system</strong> — Villefort's family is the very Bonapartist network the government fears.</li>
+            <li>Edmond becomes collateral damage in a much larger political game he didn't even know existed.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="3">Analyze Edmond's statement: "I am a sailor, not a politician." What does this self-definition reveal about his character and why is it both his defense and his weakness?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>As a <strong>defense</strong>: It is completely accurate — Edmond is motivated by duty and loyalty, not political ideology. He truly had no political agenda.</li>
+            <li>As a <strong>weakness</strong>: His apolitical nature means he cannot navigate the political system that is destroying him. He does not know how to play the game.</li>
+            <li>The statement shows <strong>moral clarity but strategic blindness</strong>. He understands what is right but not how power actually works.</li>
+            <li>It also marks him as <strong>easy prey</strong> — politicians like Villefort understand that innocent men who don't know how power works are the easiest to sacrifice.</li>
+            <li>This self-definition will change completely by Term 2, when Edmond becomes the ultimate political strategist as the Count of Monte Cristo.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="4">How does the Château d'If function as a symbol beyond simply being a prison? What does it represent in the broader thematic architecture of the novel?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>Château d'If represents <strong>the ultimate silencing of innocence</strong> — a place where the truth cannot escape, where voices are swallowed by stone.</li>
+            <li>It is built on a <strong>rocky island in the sea</strong> — isolated, unreachable, a physical metaphor for Edmond's complete disconnection from the life he had.</li>
+            <li>Its name translates as "Castle of the Yew Tree" — yew trees symbolize <strong>death and rebirth</strong> in European tradition, foreshadowing Edmond's transformation.</li>
+            <li>It is the threshold between <strong>Edmond Dantès the innocent sailor</strong> and the Count of Monte Cristo the avenger — the crucible of his transformation.</li>
+            <li>Those who enter rarely leave — it is <strong>society's way of disappearing inconvenient people</strong>, reflecting Dumas's critique of the French justice system.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="5">Why does Dumas show us Fernand's final thought — "Yes, gone. And now she will be mine" — immediately after Edmond is taken to prison? What is the author's literary purpose?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>It exposes the <strong>true and only motive</strong> Fernand had — not ideology, not principle, but the desire to possess Mercédès. His betrayal is entirely selfish.</li>
+            <li>It creates a devastating <strong>dramatic irony</strong>: while Edmond suffers, Fernand fantasizes about the reward. The contrast of suffering and calculation is morally shocking.</li>
+            <li>It foreshadows that <strong>Fernand will fail</strong> — Mercédès does not become "his" willingly. Her loyalty to Edmond persists, making Fernand's prize hollow even when he eventually gets it.</li>
+            <li>Dumas uses it to show that <strong>the beneficiaries of injustice are never truly satisfied</strong> — a theme central to the entire novel.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span>⚜ Chapter Three ⚜</span></div>
+
+<!-- ============================================================
+     CHAPTER 3
+     ============================================================ -->
+<section id="chapter-3" class="chapter-section">
+  <div class="chapter-header">
+    <div class="chapter-num">3</div>
+    <div class="chapter-title-wrap">
+      <h2>Betrayal and Arrest</h2>
+      <div class="chapter-subtitle">Life Behind Bars — The Slow Death of Hope</div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-list-ol"></i></span> Chronological Event Breakdown</h3>
+    <ul class="bullet-list">
+      <li><strong>Edmond in Château d'If:</strong> He is locked in a dark, cold cell — a narrow stone room with a straw bed, a broken jug for water, walls damp with cold. Guards mock: <em>"This is your palace, captain."</em></li>
+      <li><strong>First Reactions:</strong> Edmond begs for mercy: <em>"There is a mistake. I am innocent!"</em> The jailer laughs cruelly: <em>"All here say the same, young man. Yet they remain."</em></li>
+      <li><strong>Dragged Through Corridors:</strong> Long corridors lit only by torches. The smell of salt and mildew. Guards push him into his cell and mock him. He collapses on the straw, covering his face with his hands.</li>
+      <li><strong>Days Become Weeks, Weeks Become Months:</strong> Time loses meaning. Day and night blend together. Edmond counts stones in his cell, traces patterns in the wall cracks, listens to the sea pounding the rocks outside.</li>
+      <li><strong>Dreams of Rescue:</strong> At first, he dreams Morrel will save him, that Mercédès will plead for him, that Villefort will confess his mistake. Weeks turn to months, and no one comes.</li>
+      <li><strong>Collapse into Despair:</strong> He shouts his innocence into the darkness. Guards only laugh: <em>"Yes, yes, everyone here is innocent!"</em> Hunger gnaws at him. Loneliness consumes him. He begins considering ending his pain.</li>
+      <li><strong>Edmond's Father Dies:</strong> Back in Marseille, Edmond's father grows weaker each day without his son's support, falling into poverty and despair. He refuses food; his only comfort is the memory of Edmond's voice. His frail heart gives out and he dies alone, whispering his son's name.</li>
+      <li><strong>Morrel's Final Attempt:</strong> Morrel goes to the authorities one last time, saying: <em>"Your son is innocent. I swear to you, I will not abandon him."</em> But he fails to secure Edmond's release.</li>
+      <li><strong>Mercédès's Vigil:</strong> She waits at the shore daily, gazing at the island prison across the water. She prays constantly, refusing every suggestion that she forget Edmond. She declares: <em>"I belong to Edmond. Until the day he returns, I will not listen to another."</em></li>
+      <li><strong>Fernand's Strategy:</strong> He visits Mercédès often, pretending to comfort her: <em>"Edmond is gone. You must not waste your youth in waiting."</em> Her loyalty stabs him with pain but also feeds his anger.</li>
+      <li><strong>Fernand's Dark Promise:</strong> He mutters to himself: <em>"Then let him rot in the Château d'If. One day you will have no choice but to turn to me."</em></li>
+      <li><strong>Danglars's Ambitions:</strong> Danglars, relieved to have Edmond gone, imagines increasing power over the Pharaon: <em>"With Dantès gone, I can shape the future of the Pharaon as I please."</em></li>
+      <li><strong>Villefort's Rewards:</strong> Gérard de Villefort enjoys the fruits of his betrayal. By sending Edmond to prison and destroying the letter, he has secured his position with the royalists — praised for vigilance, promoted for loyalty, prepared for marriage into a powerful family.</li>
+      <li><strong>Villefort's Nightmares:</strong> Yet late at night, he dreams of Edmond's face — honest, confused, and pleading.</li>
+    </ul>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-eye-slash"></i></span> Hidden Motives &amp; Psychological Shifts</h3>
+    <ul class="bullet-list">
+      <li><strong>Edmond's Suicidal Ideation:</strong> The text shows Edmond genuinely contemplating starvation as escape — <em>"perhaps it is better to die."</em> This is the lowest point of his psychological state, and shows the prison is succeeding in breaking him.</li>
+      <li><strong>Mercédès's Love as Resistance:</strong> Her daily vigil at the shore is an act of emotional defiance against a system that has erased Edmond legally. She refuses to let him be erased personally.</li>
+      <li><strong>Fernand's Self-Deception:</strong> He believes Mercédès will eventually come to him out of desperation. He does not understand that she would rather wait forever than settle for a man she doesn't love.</li>
+      <li><strong>Danglars's Pragmatism:</strong> Unlike Fernand who is consumed by emotion, Danglars moves forward with career plans. Edmond's suffering is already irrelevant to him — a problem solved, not a person destroyed.</li>
+      <li><strong>Villefort's Subconscious Guilt:</strong> His recurring dreams of Edmond's face suggest the beginnings of a guilt complex that will grow and ultimately contribute to his destruction in Term 2.</li>
+      <li><strong>The Death of Edmond's Father — Indirect Murder:</strong> Edmond's father dies of grief caused directly by the conspiracy. This makes Danglars, Fernand, and Villefort indirectly responsible for a death — a debt Edmond will eventually collect.</li>
+    </ul>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-magnifying-glass"></i></span> Exam-Ready Micro-Details</h3>
+    <ul class="bullet-list">
+      <li>Edmond's cell has: <span class="hl">a straw bed, a broken jug for water</span>, walls damp with cold.</li>
+      <li>The jailer's cruel joke: <em>"All here say the same, young man. Yet they remain."</em></li>
+      <li>Edmond considered <span class="hl">starving himself to death</span> as a form of escape.</li>
+      <li>Edmond's father dies of <span class="hl">grief and poverty</span>, alone, whispering Edmond's name.</li>
+      <li>Morrel's last words to the dying father: <em>"Your son is innocent. I swear to you, I will not abandon him."</em></li>
+      <li>Father's last words to Morrel: <em>"Tell him… tell my Edmond… that I loved him."</em></li>
+      <li>Mercédès's declaration of loyalty: <em>"I belong to Edmond. Until the day he returns, I will not listen to another."</em></li>
+      <li>Villefort's reward for his betrayal: <span class="hl">praised for vigilance, promoted for loyalty, prepared for marriage into a powerful family</span>.</li>
+      <li>Villefort's guilty conscience: He dreams of <span class="hl">Edmond's face — honest, confused, and pleading</span>.</li>
+    </ul>
+  </div>
+
+  <div class="questions-box">
+    <h3><i class="fas fa-brain" style="color:var(--accent)"></i> Top 5 Critical Thinking Questions</h3>
+
+    <div class="question-item">
+      <p data-n="1">Edmond's father dies of grief while Edmond is in prison. To what extent should Danglars, Fernand, and Villefort each be held morally responsible for this death?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li><strong>Danglars:</strong> Primary architect of the plot — without his letter, none of this happens. Highest causal responsibility.</li>
+            <li><strong>Fernand:</strong> Delivered the letter — direct accomplice. He provided the mechanism for the conspiracy to succeed.</li>
+            <li><strong>Villefort:</strong> Had the legal power to stop everything and chose not to. He is the last line of defense who failed. As the officer of justice, his guilt may be argued as greatest.</li>
+            <li>All three share in an <strong>indirect murder</strong> — a legal term for causing death through actions that predictably lead to it.</li>
+            <li>This death adds a layer of <strong>genuine irreversible harm</strong> to Edmond's suffering — he loses his father forever, not just temporarily.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="2">Mercédès waits faithfully for Edmond, yet eventually marries Fernand. Based on Chapter 3's portrayal of her character, evaluate whether her eventual marriage to Fernand represents a betrayal or a surrender.</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>In Chapter 3, Mercédès shows <strong>extraordinary loyalty</strong> — she is described as going door-to-door, refusing every suggestion to move on, maintaining her vigil at the shore for years.</li>
+            <li>Her eventual marriage to Fernand (which happens years later, implied in the story) reads more as a <strong>surrender than a betrayal</strong> — she exhausts all other options.</li>
+            <li>The key distinction: she never <strong>willingly abandons</strong> Edmond. Time, poverty, social pressure, and the disappearance of hope slowly erode her resistance.</li>
+            <li>She is a victim of the same system that imprisoned Edmond — patriarchal society left women with few economic options if their intended husband disappeared forever.</li>
+            <li>The novel asks: <strong>how long can loyalty survive without hope?</strong> Mercédès's answer is: a very long time, but not forever.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="3">Villefort prospers professionally after sending Edmond to prison. What does this say about the relationship between personal corruption and institutional success in the novel's world?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>Dumas presents a world where <strong>corruption is rewarded</strong> by institutional structures — Villefort's act of covering up his father's treason is misread by his superiors as loyalty and competence.</li>
+            <li>The system cannot see its own corruption because <strong>those who benefit from injustice control the evaluation of justice</strong>.</li>
+            <li>This is the novel's most cynical argument: moral failure and professional success are not incompatible — in fact, a certain willingness to sacrifice individuals can accelerate careers.</li>
+            <li>Villefort's dreams, however, suggest that <strong>internal justice survives even when external justice fails</strong> — the guilty cannot fully escape their guilt.</li>
+            <li>This sets up the novel's central premise: when institutions fail, a <strong>private agent of justice</strong> (the Count of Monte Cristo) must fill the void.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="4">Edmond contemplates suicide in prison. How does this moment function as both a character crisis and a thematic turning point in the novel?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>It represents the <strong>complete success</strong> of the conspiracy — Edmond's spirit, not just his body, is being destroyed. The prison is working as intended.</li>
+            <li>It also marks the <strong>lowest point of the hero's journey</strong> — the nadir before the miraculous turn (meeting Abbé Faria) that follows in Chapter 4.</li>
+            <li>Thematically, it raises the question: <strong>is survival itself an act of resistance?</strong> Edmond choosing to live (even unconsciously) becomes his first act of defiance.</li>
+            <li>It humanizes Edmond completely — he is not superhuman. He breaks, which makes his eventual transformation more meaningful.</li>
+            <li>The arrival of Faria will give him a reason to live — showing that <strong>human connection is the antidote to despair</strong>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="5">Compare how Danglars and Fernand relate to Edmond's absence differently. What does each man's behavior during Edmond's imprisonment reveal about his true character?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li><strong>Danglars:</strong> Moves on immediately and efficiently — he already thinks about controlling the Pharaon. Edmond is a problem solved, a rival eliminated. He has <strong>no emotional attachment</strong> to the victim whatsoever.</li>
+            <li><strong>Fernand:</strong> Cannot move on — he visits Mercédès, argues with her, waits obsessively. His hatred of Edmond still burns because the <strong>root cause (love for Mercédès) is unresolved</strong>.</li>
+            <li><strong>Danglars</strong> is revealed as purely transactional — he used Fernand and will use others. He has no loyalties.</li>
+            <li><strong>Fernand</strong> is revealed as emotionally destructive — his obsession is a form of self-torture. He wins the battle (Edmond in prison) but cannot enjoy the victory.</li>
+            <li>Together, they show that <strong>evil takes two forms</strong>: cold and calculating (Danglars) vs. hot and compulsive (Fernand) — both equally dangerous, differently shaped.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span>⚜ Chapter Four ⚜</span></div>
+
+<!-- ============================================================
+     CHAPTER 4
+     ============================================================ -->
+<section id="chapter-4" class="chapter-section">
+  <div class="chapter-header">
+    <div class="chapter-num">4</div>
+    <div class="chapter-title-wrap">
+      <h2>The Prison of Château d'If</h2>
+      <div class="chapter-subtitle">A Flicker of Life — Edmond Meets Abbé Faria</div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-list-ol"></i></span> Chronological Event Breakdown</h3>
+    <ul class="bullet-list">
+      <li><strong>The Château d'If's Atmosphere:</strong> The fortress stands like a dark sentinel in the middle of the sea. Heavy walls rise from the rocks, defying waves and storms. To sailors it was a dreaded sight — a place where prisoners disappeared into silence.</li>
+      <li><strong>Time Loses Meaning:</strong> Day and night blend together, marked only by the arrival of stale bread and dirty water. Edmond counts the stones in his cell, traces the cracks with his fingers, tries to measure time by a thin ray of light through the tiny window.</li>
+      <li><strong>Abandoned Hope:</strong> Edmond dreamed Morrel would save him, Mercédès would plead, Villefort would confess. Weeks became months, months became years. No one came.</li>
+      <li><strong>The Prison Breaks Him:</strong> Guards laugh at his declarations of innocence: <em>"Yes, yes, everyone here is innocent!"</em> Hunger gnaws at him. Loneliness consumes him. He thinks of death.</li>
+      <li><strong>The Scratching Sound:</strong> One evening, lying in hopeless silence, Edmond hears a faint, steady scratching sound from beneath the floor. Too deliberate to be rats. Someone is digging.</li>
+      <li><strong>Edmond's Response:</strong> He presses his ear to the floor. The sound grows clearer. He taps lightly on the stone with a piece of broken jug. The scratching stops — then resumes more quickly, as if in answer. Edmond cries out with joy: he is not alone!</li>
+      <li><strong>Edmond Joins the Effort:</strong> Night after night, he listens to the mysterious digging. He begins loosening the stones in his own cell — tearing at the walls with bare hands, using iron nails from his bed as tools. His fingers bled, but he felt alive again.</li>
+      <li><strong>The Tunnel Opens:</strong> After weeks of effort, a small tunnel opens. Through the dust and darkness, Edmond sees another human face — lined with age and wisdom, the eyes bright with intelligence.</li>
+      <li><strong>Meeting Abbé Faria:</strong> <em>"Who are you?"</em> Edmond whispered. <em>"I am Abbé Faria,"</em> the man replied in a low voice. <em>"A prisoner, like you."</em> The two men clasped hands tightly. In that moment, Edmond felt reborn.</li>
+      <li><strong>Faria's Story:</strong> The old man had spent years digging an escape tunnel. He miscalculated and arrived at Edmond's cell instead of the outer wall. Yet he did not regret it — now he had a companion.</li>
+      <li><strong>Faria's Imprisonment:</strong> He had been imprisoned for political reasons — having served princes, kings, and ministers, his intelligence made him dangerous to powerful enemies.</li>
+      <li><strong>Faria's Prison School:</strong> Rather than losing hope, the priest had turned his prison into a school. He had written books in his memory, solved problems in his head, taught himself new sciences by sheer thought.</li>
+      <li><strong>Lessons Begin:</strong> Faria begins teaching Edmond: first Italian, English, Spanish, Latin. Then history, geography, mathematics, philosophy, science, and strategy. Edmond's mind, once simple and youthful, grows sharp and disciplined.</li>
+      <li><strong>Edmond's Thought:</strong> <em>"I entered this prison a sailor. But I will leave it a scholar."</em></li>
+      <li><strong>The Secret of Monte Cristo:</strong> One night, Faria grows serious: <em>"There is something more, Edmond — something I have never told another soul."</em> He reveals the story of a vast treasure hidden on the island of Monte Cristo — gold, jewels, and priceless artifacts, concealed long ago by the Spada family.</li>
+      <li><strong>Faria's Promise:</strong> <em>"I assure you, it is real. And if ever you escape this prison, the treasure shall be yours. Promise me that you will use it wisely, not for greed, but for justice."</em></li>
+      <li><strong>Faria's Seizures:</strong> The abbé suffers from terrible seizures — violent fits that shake his body and leave him weak for days. He knows his time is short.</li>
+    </ul>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-eye-slash"></i></span> Hidden Motives &amp; Psychological Shifts</h3>
+    <ul class="bullet-list">
+      <li><strong>Faria as Spiritual Catalyst:</strong> His arrival is not coincidental in the narrative's logic — Edmond was about to die of despair. Faria is the force that reverses this trajectory, making him a life-saving figure before he becomes a teacher.</li>
+      <li><strong>The Scratching as Hope:</strong> The sound Edmond hears from below is the first evidence that another consciousness exists near him. This alone stops his suicidal spiral — hope requires nothing more than knowing you are not alone.</li>
+      <li><strong>Education as Resistance:</strong> Faria's decision to turn his cell into a school is the ultimate act of intellectual defiance. He refuses to let imprisonment define the boundaries of his mind.</li>
+      <li><strong>Edmond's Transformation Begins:</strong> This chapter marks the beginning of his metamorphosis from innocent sailor to educated, purposeful avenger. The treasure gives him a concrete goal; the education gives him the tools.</li>
+      <li><strong>The Miscalculation as Providence:</strong> Faria's tunnel-digging error (arriving at Edmond's cell instead of the outer wall) is presented as fate — both men needed each other. Edmond needed a teacher; Faria needed a student to inherit his knowledge and treasure.</li>
+      <li><strong>Faria's Condition as Clock:</strong> The seizures create urgency — Faria is dying. This pressure motivates both men to work faster, learn deeper, and plan more seriously.</li>
+    </ul>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-magnifying-glass"></i></span> Exam-Ready Micro-Details</h3>
+    <ul class="bullet-list">
+      <li>Edmond detects the scratching using: <span class="hl">a piece of broken jug</span> tapping on the stone floor.</li>
+      <li>He digs his side of the tunnel using: <span class="hl">iron nails from his bed</span> as tools — his fingers bled.</li>
+      <li>Abbé Faria's full identity: <span class="hl">a priest, scholar, and political prisoner</span> who had served princes, kings, and ministers.</li>
+      <li>Faria's tunnel-digging error: he miscalculated and arrived at <span class="hl">Edmond's cell instead of the outer wall</span>.</li>
+      <li>Languages Edmond learns from Faria: <span class="hl">Italian, English, Spanish, Latin</span> (also improved French).</li>
+      <li>The treasure was hidden by the <span class="hl">Spada family</span> on the island of <span class="hl">Monte Cristo</span>.</li>
+      <li>Faria's medical condition: <span class="hl">violent seizures</span> that left him weak for days.</li>
+      <li>Key quote by Faria: <em>"A man may lose his freedom, but he must never lose his mind. That is the true prison."</em></li>
+      <li>Key quote by Edmond: <em>"I entered this prison a sailor. But I will leave it a scholar."</em></li>
+      <li>Faria's condition for the treasure: <em>"Promise me that you will use it wisely, not for greed, but for justice."</em></li>
+    </ul>
+  </div>
+
+  <div class="questions-box">
+    <h3><i class="fas fa-brain" style="color:var(--accent)"></i> Top 5 Critical Thinking Questions</h3>
+
+    <div class="question-item">
+      <p data-n="1">Abbé Faria states: "A man may lose his freedom, but he must never lose his mind. That is the true prison." Analyze this statement as both a personal philosophy and a critique of Edmond's initial response to imprisonment.</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>Faria defines <strong>mental imprisonment</strong> (despair, hopelessness, passivity) as more destructive than physical imprisonment. The body can be caged; the mind need not be.</li>
+            <li>This is a direct critique of Edmond's behavior in Chapter 3 — he allowed the prison to begin destroying his <strong>will and sense of identity</strong>, nearly succeeding in making him surrender completely.</li>
+            <li>Faria's response to imprisonment is the philosophical opposite: he <strong>creates, learns, thinks, and builds</strong> inside his cell, turning limitation into a creative challenge.</li>
+            <li>The statement also contains a social critique: <strong>those who control bodies do not automatically control minds</strong> — a subtle argument for the power of education as liberation.</li>
+            <li>It foreshadows Edmond's transformation: only by internalizing this philosophy will he become the Count of Monte Cristo — a man who uses his mind as his ultimate weapon.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="2">Faria's tunnel-digging "error" (arriving at Edmond's cell instead of the outer wall) changes both their lives. Evaluate whether Dumas presents this as coincidence, fate, or something more thematically significant.</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>On the surface it appears as <strong>coincidence</strong> — a mathematical miscalculation.</li>
+            <li>But Dumas frames it as <strong>providential</strong>: both men needed each other at exactly this moment. Edmond was about to die of despair; Faria was about to die with his secret unshared.</li>
+            <li>The word "reborn" — used when they clasp hands — signals that Dumas wants us to read this as a <strong>symbolic resurrection</strong>, not a random event.</li>
+            <li>Thematically, it supports the novel's <strong>faith in divine justice</strong> — even the prison system's mechanical workings can be redirected to serve a higher purpose.</li>
+            <li>It also provides the structural engine of the plot: without this "error," there is no teacher, no treasure, no Count of Monte Cristo.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="3">Faria teaches Edmond languages, history, mathematics, science, and strategy. Why is this specific curriculum significant for Edmond's future role as the Count of Monte Cristo?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li><strong>Languages:</strong> Allow him to travel undetected and adopt multiple identities in different countries — essential for his disguises in Term 2.</li>
+            <li><strong>History:</strong> Teaches him how power works, how empires rise and fall, and how individuals exploit systems — the theoretical basis for his revenge strategies.</li>
+            <li><strong>Mathematics/Astronomy:</strong> Practical skills for navigating to Monte Cristo and managing his vast financial resources.</li>
+            <li><strong>Strategy:</strong> The intellectual framework for his carefully orchestrated revenge — he does not act on impulse but plans each move years in advance.</li>
+            <li>The curriculum transforms a simple sailor into a <strong>Renaissance man</strong> — a figure capable of moving through every social class and outwitting every type of enemy.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="4">Faria reveals the treasure secret to Edmond with the condition: "use it wisely, not for greed, but for justice." How does this condition create a moral framework that will define — and potentially judge — Edmond's future actions?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>The condition establishes a <strong>moral contract</strong> between Faria and Edmond — the treasure is not just wealth, it is a trust carrying obligations.</li>
+            <li>It positions the treasure as a <strong>tool of justice, not enrichment</strong> — Edmond must use it to correct wrongs, not simply to live well.</li>
+            <li>This creates the novel's central moral tension: <strong>where is the line between justice and vengeance?</strong> Edmond will struggle with this throughout Term 2.</li>
+            <li>Faria's words also establish Edmond's <strong>promise as sacred</strong> — he swears to a dying father figure, making violation of the promise a form of spiritual betrayal.</li>
+            <li>When Edmond's revenge causes harm to innocents (like Valentine in Term 2), it represents a failure of this contract — the novel judges him by Faria's standard.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="5">Why does Dumas describe the moment Edmond and Faria clasp hands as making Edmond feel "reborn"? What literary and thematic significance does this word carry?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li><strong>"Reborn"</strong> is a resurrection metaphor — Edmond was spiritually dead (suicidal, hopeless) before this moment. Faria represents new life breathing into him.</li>
+            <li>It also signals a <strong>narrative baptism</strong> — a symbolic transformation from one identity to another. The old Edmond (innocent sailor) is dying; a new Edmond is beginning to form.</li>
+            <li>The clasped hands across a tunnel mirror <strong>Michelangelo's image of God and Adam</strong> — the giving of life, the spark of connection across darkness. This elevates the moment to the mythological.</li>
+            <li>It foreshadows the <strong>ultimate rebirth in Chapter 6</strong> — when Edmond physically emerges from the sea (from a burial sack) and is truly born as the Count of Monte Cristo.</li>
+            <li>Dumas links the <strong>intellectual rebirth (meeting Faria)</strong> to the physical/spiritual rebirth (the escape), making Chapter 4 the beginning of a transformation that will only complete in Chapter 6.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span>⚜ Chapter Five ⚜</span></div>
+
+<!-- ============================================================
+     CHAPTER 5
+     ============================================================ -->
+<section id="chapter-5" class="chapter-section">
+  <div class="chapter-header">
+    <div class="chapter-num">5</div>
+    <div class="chapter-title-wrap">
+      <h2>A Ray of Hope</h2>
+      <div class="chapter-subtitle">The Education, the Truth, and the Father Edmond Never Had</div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-list-ol"></i></span> Chronological Event Breakdown</h3>
+    <ul class="bullet-list">
+      <li><strong>The Secret Classroom:</strong> Each time the guards leave, Edmond crawls through the hidden tunnel to Faria's cell, where the old priest gives him lessons. Their routine becomes a sacred daily ritual.</li>
+      <li><strong>Languages First:</strong> Faria teaches Italian, English, and Spanish, shows Edmond how to read and write better French, and even teaches him Latin. Edmond repeats words until he could speak with fluency.</li>
+      <li><strong>History and Geography:</strong> Faria traces maps of Europe on the dusty floor, explaining how nations rose and fell. He speaks of Rome, Greece, and the empires of the past. Edmond's imagination soars; though his body is trapped, his mind travels across continents and centuries.</li>
+      <li><strong>Mathematics and Astronomy:</strong> Edmond learns how to measure the stars, calculate distances, reason with logic — knowledge that will prove essential for navigating to Monte Cristo and managing the treasure.</li>
+      <li><strong>Faria's Philosophy of Education:</strong> <em>"Knowledge is power. If you escape this place, you will not be only a free man, but a man armed with wisdom."</em></li>
+      <li><strong>Faria as Father Figure:</strong> More than lessons, Abbé Faria gives Edmond something he had lost — a father. When Edmond says with sorrow: <em>"My poor father died alone while I was imprisoned,"</em> Faria places a hand on his shoulder: <em>"Then let me be your father now. God has sent us to each other in this place. You will be my son, and I will be your teacher."</em></li>
+      <li><strong>Their Bond Deepens:</strong> From that moment, they are not just teacher and student — they are family. Edmond finds in the abbé not only knowledge, but love, patience, and guidance.</li>
+      <li><strong>Piecing Together the Betrayal:</strong> Together, they analyze the evidence: who accused Edmond? How? Why? Faria's analytical mind pieces together the conspiracy — Danglars (driven by envy), Fernand (driven by desire), and Villefort (driven by ambition). Each man had a specific motive.</li>
+      <li><strong>Faria's Warning:</strong> He reminds Edmond that wisdom and patience would lead to justice more surely than hatred or anger: <em>"Do not let hatred consume you. Use the treasure for justice, not for vengeance alone."</em></li>
+      <li><strong>Faria's Collapse:</strong> One night, as they worked, the abbé collapsed, gasping for breath. His face was pale, his voice weak.</li>
+      <li><strong>Faria's Final Request:</strong> <em>"My dear Edmond, if I die before we escape, the secret of the treasure is yours. Here, I have drawn the map. Take it. Remember Monte Cristo."</em></li>
+      <li><strong>Edmond's Response:</strong> He holds Faria's hand firmly: <em>"No, father. You will live. Together we shall escape."</em> But in his heart, he fears otherwise.</li>
+      <li><strong>Wisdom That Remains:</strong> In his final days, the abbé speaks not of riches but of wisdom: <em>"Remember, my son, true greatness is not in wealth, but in how you use it. The world is full of men who destroy, but few who build. Be among the builders. Forgive when you can, but punish when you must. Above all, never lose your soul in the fire of revenge."</em></li>
+      <li><strong>Faria's Death:</strong> At last, one quiet evening, Abbé Faria closed his eyes for the last time. His hand rested in Edmond's, his face peaceful. Edmond knelt beside him, his heart breaking: <em>"Father, teacher, friend — what will I do without you?"</em></li>
+      <li><strong>Edmond's Promise:</strong> Edmond wiped his tears, clutching the map of Monte Cristo: <em>"I will escape. I will live. And I will honor your name."</em></li>
+    </ul>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-eye-slash"></i></span> Hidden Motives &amp; Psychological Shifts</h3>
+    <ul class="bullet-list">
+      <li><strong>The Naming of Enemies:</strong> When Faria names Danglars, Fernand, and Villefort as the architects of the conspiracy, he gives Edmond something crucial — <strong>targets</strong>. Vague suffering becomes directed purpose. This cognitive shift is the birth of the Count's revenge plan.</li>
+      <li><strong>Love vs. Vengeance:</strong> Faria repeatedly warns against letting hatred dominate. Edmond listens carefully and repeats the words "as if they were sacred scripture" — yet in his heart, anger burns like a hidden fire. He forces himself to wait: <em>"First escape. Then treasure. Then justice."</em></li>
+      <li><strong>The Paternal Bond's Strategic Value:</strong> Faria's love for Edmond is genuine, but it also functions as the mechanism by which the treasure (and the revenge mission) is transferred. His affection is inseparable from his legacy.</li>
+      <li><strong>Edmond's Emotional Maturity:</strong> For the first time, Edmond holds his grief privately — he tells Faria he will live, even as he fears the opposite. This suppression of personal fear for the sake of another shows profound emotional growth from the boy who collapsed weeping in his cell in Chapter 3.</li>
+      <li><strong>Faria's Self-Awareness:</strong> He knows he is dying and uses his remaining time not to grieve but to ensure his student is ready — a teacher's ultimate act of love is preparing the student to live without them.</li>
+    </ul>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-magnifying-glass"></i></span> Exam-Ready Micro-Details</h3>
+    <ul class="bullet-list">
+      <li>Languages studied: <span class="hl">Italian, English, Spanish, Latin</span> (improved French too).</li>
+      <li>History lessons: Faria traces maps on the <span class="hl">dusty cell floor</span>.</li>
+      <li>The three betrayers identified: <span class="hl">Danglars</span> (envy), <span class="hl">Fernand</span> (desire), <span class="hl">Villefort</span> (ambition).</li>
+      <li>Faria's education philosophy: <em>"Knowledge is power. If you escape this place, you will not be only a free man, but a man armed with wisdom."</em></li>
+      <li>Faria adopts Edmond: <em>"Let me be your father now… You will be my son, and I will be your teacher."</em></li>
+      <li>Faria's final words of wisdom: <em>"True greatness is not in wealth, but in how you use it… Forgive when you can, but punish when you must. Above all, never lose your soul in the fire of revenge."</em></li>
+      <li>Edmond's promise after Faria's death: <em>"I will escape. I will live. And I will honor your name."</em></li>
+      <li>Edmond's internal order to himself: <span class="hl">"First escape. Then treasure. Then justice."</span></li>
+      <li>Faria drew <span class="hl">a map</span> of Monte Cristo's treasure location on parchment and gave it to Edmond before dying.</li>
+    </ul>
+  </div>
+
+  <div class="questions-box">
+    <h3><i class="fas fa-brain" style="color:var(--accent)"></i> Top 5 Critical Thinking Questions</h3>
+
+    <div class="question-item">
+      <p data-n="1">Faria repeatedly warns Edmond: "Do not let hatred consume you." Yet Edmond acknowledges that "anger burned like a hidden fire" in his heart. How does this internal contradiction set up the central moral conflict of the entire novel?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>The contradiction shows that <strong>Edmond has intellectually accepted Faria's wisdom</strong> but has not emotionally integrated it. He knows what he should feel but cannot control what he does feel.</li>
+            <li>This creates the novel's central question: <strong>Can a deeply wronged person pursue justice without becoming corrupted by the pursuit?</strong></li>
+            <li>Faria's warning establishes a <strong>moral standard</strong> by which Edmond's future actions will be judged — by the reader, by other characters, and ultimately by Edmond himself.</li>
+            <li>The phrase "hidden fire" is important — the anger is suppressed, not eliminated. Suppressed anger does not disappear; it finds other outlets, often more destructive ones.</li>
+            <li>The novel's Term 2 shows that Edmond does cross the line Faria warned about — his revenge harms innocents, confirming that Faria's warning was prophetic, not merely moral advice.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="2">Faria becomes a father figure to Edmond after the death of Edmond's biological father. Evaluate the significance of this transfer of paternal roles and what it suggests about the nature of family in the novel.</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>Edmond's biological father was defined by <strong>love and sacrifice</strong> (dying in poverty to repay his son's debts) but also <strong>helplessness</strong> — he could not save Edmond.</li>
+            <li>Faria offers something different: <strong>knowledge, purpose, and the tools for survival and justice</strong>. He is the father who equips rather than simply loves.</li>
+            <li>The transfer suggests Dumas's view that <strong>spiritual/intellectual parenthood can be as deep as biological parenthood</strong> — sometimes deeper, because it is chosen.</li>
+            <li>It also reflects Edmond's psychological need: having lost his biological anchor, he needed a new one to prevent total collapse. Faria provides exactly this.</li>
+            <li>The novel suggests that <strong>found family</strong> — built on shared experience, choice, and mutual growth — can be as binding as blood family.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="3">How does the process of naming his enemies (Danglars, Fernand, Villefort) transform Edmond's psychological relationship with his suffering?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>Before naming them, Edmond's suffering is <strong>diffuse and without object</strong> — he suffers but cannot direct his response. This is psychologically disabling.</li>
+            <li>The act of naming converts <strong>abstract injustice into specific injustice</strong>. He can now understand what happened to him, why, and by whom.</li>
+            <li>This converts <strong>passive victimhood into active mission</strong>. The suffering becomes purposeful — it is the wound that must be answered.</li>
+            <li>Psychologically, it also provides a <strong>cognitive framework</strong> for survival: he now has reasons to live (to confront these men) rather than reasons to die.</li>
+            <li>The naming is also the beginning of <strong>strategic thinking</strong> — he and Faria analyze motives, which is the first step in anticipating how each enemy will behave and how they can be targeted.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="4">Faria's dying words center on wisdom, building, and forgiveness — not revenge. Why does Dumas give his most moral character the most morally complex final message?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>Faria is the novel's <strong>moral conscience</strong> — his dying words are not coincidentally the most morally nuanced in the book. Dumas places the highest wisdom in the mouth of the man closest to death.</li>
+            <li>The message — <em>"Forgive when you can, but punish when you must"</em> — is deliberately <strong>not a simple pacifist message</strong>. It acknowledges that punishment is sometimes necessary and just.</li>
+            <li>This protects Edmond's revenge mission from easy condemnation: Faria didn't say <em>never punish</em>, only <em>don't lose your soul in it</em>. The distinction matters enormously.</li>
+            <li>Dumas uses Faria to establish that the novel is not a simple revenge fantasy — it is an exploration of the <strong>limits and costs of justice</strong>.</li>
+            <li>The final phrase — <em>"never lose your soul in the fire of revenge"</em> — becomes the standard against which Term 2 judges every action the Count takes.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="5">Edmond tells the dying Faria "You will live" even though he privately fears the opposite. Evaluate this moment as evidence of Edmond's psychological and emotional maturation from the boy who arrived in Château d'If.</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>The boy of Chapter 3 <strong>expressed every fear, grief, and feeling immediately</strong> — he wept, cried out, begged. He had no emotional containment.</li>
+            <li>Here, Edmond chooses to <strong>suppress his fear</strong> and offer his dying mentor a comforting lie. This requires the emotional maturity to prioritize another's comfort over his own expression.</li>
+            <li>It mirrors what a <strong>true son does for a dying father</strong> — holds their hand, offers hope, and saves the grief for after. Edmond has fully internalized the paternal bond.</li>
+            <li>It also signals that Edmond has developed <strong>strategic emotional control</strong> — the ability to feel one thing and project another. This skill will become essential in Term 2 as the Count wears multiple masks.</li>
+            <li>The moment proves Faria's education worked on the deepest level: Edmond has grown not just intellectually but in <strong>emotional intelligence and self-mastery</strong>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span>⚜ Chapter Six ⚜</span></div>
+
+<!-- ============================================================
+     CHAPTER 6
+     ============================================================ -->
+<section id="chapter-6" class="chapter-section">
+  <div class="chapter-header">
+    <div class="chapter-num">6</div>
+    <div class="chapter-title-wrap">
+      <h2>The Secret of the Treasure</h2>
+      <div class="chapter-subtitle">Escape, Discovery, and the Birth of the Count of Monte Cristo</div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-list-ol"></i></span> Chronological Event Breakdown</h3>
+    <ul class="bullet-list">
+      <li><strong>After Faria's Death:</strong> Edmond Dantès had lost his only friend. Deep sorrow fills him — but along with grief, a new power rises: a sense of duty, hope, and determination. The priest had given him more than knowledge; he had given him a future.</li>
+      <li><strong>Studying the Map:</strong> For several days, Edmond sits in silence in his cell, holding the small parchment the abbé left him — strange symbols and words describing the hiding place of the great treasure buried on the island of Monte Cristo. Each time he reads it, his mind fills with visions: mountains of gold, bags of silver, boxes of jewels, rare statues, and crowns once worn by princes. The treasure of the Spada family was said to be beyond measure.</li>
+      <li><strong>Edmond's Resolution:</strong> He whispers to himself in the darkness: <em>"This treasure is not for greed. It is the tool given to me by God. With it, I shall reward the good and punish the guilty."</em></li>
+      <li><strong>The Priest's Last Lesson:</strong> He remembers Faria's final words — <em>Do not let hatred consume you. Use the treasure for justice, not for vengeance alone</em> — and repeats them like a prayer. Yet in his heart, the names echo: Danglars. Fernand. Villefort.</li>
+      <li><strong>The Escape Plan Activates:</strong> The death of Abbé Faria gives Edmond an unexpected opportunity. He hears guards speak in low voices: <em>"The old priest is dead. We'll sew him into a sack tonight and throw him into the sea."</em></li>
+      <li><strong>Edmond's Daring Plan:</strong> His heart jumps. If the guards carry away a sack, perhaps he could take the abbé's place. In the darkness of night, no one would notice until it was too late.</li>
+      <li><strong>Preparing the Switch:</strong> That evening, when guards leave, Edmond acts quickly — he digs into Faria's cell, finds the body, kisses his forehead one last time, then with trembling hands lays the body in his own bed and covers it.</li>
+      <li><strong>Into the Sack:</strong> He slips into the sack meant for the dead, ties the rope from inside as best he can, and holds a sharp piece of iron in his hand to cut it later. His heart beats wildly: <em>If the plan fails, he will be thrown alive into the sea and drowned. But if it succeeds, freedom awaits.</em></li>
+      <li><strong>The Burial at Sea:</strong> Two guards enter without checking, lift the heavy sack, carry it along the corridors, and climb to the top of the fortress wall. Edmond feels the cold night air and hears the waves below. <em>"Ready?"</em> one asks. <em>"Throw him!"</em> says the other.</li>
+      <li><strong>Into the Icy Sea:</strong> The sack flies into the air and Edmond plunges into the icy sea. The shock of water nearly makes him scream. Weighted down by cannonballs tied to the sack, he begins to sink fast.</li>
+      <li><strong>The Cut:</strong> Desperate, he cuts through the canvas with his iron piece, tears the rope, and swims upward with all his strength. At last, his head breaks the surface. He fills his lungs with air.</li>
+      <li><strong>Freedom After 14 Years:</strong> He looks back — behind him stands the black shadow of Château d'If, the prison of his nightmares. In front of him stretches the endless sea — his path to freedom. After fourteen long years, he is free.</li>
+      <li><strong>Swimming Through the Night:</strong> Edmond swims all night, guided by the stars as he had done years before as a sailor. Exhausted, he reaches a small deserted island, resting half-dead but alive.</li>
+      <li><strong>Rescued by Smugglers:</strong> The next morning, a fishing boat passes. Using a piece of wood as a signal, he calls out. The fishermen pull him aboard. <em>"Who are you?"</em> they ask. <em>"A poor sailor shipwrecked in the storm,"</em> he replies — not the full truth, but it saves him.</li>
+      <li><strong>Working with Smugglers:</strong> Edmond returns to the sea under a false name, working with the sailors, hiding his real identity, patiently waiting for the chance to reach the island of Monte Cristo.</li>
+      <li><strong>Arriving at Monte Cristo:</strong> At last, luck comes — the smugglers decide to land near Monte Cristo to hide goods. Monte Cristo appears on the horizon like a sharp tooth rising from the sea. Its cliffs are dark and steep. To the sailors, it is a lonely, useless rock. To Edmond — it is paradise.</li>
+      <li><strong>The Hunt Begins:</strong> When the others are busy unloading goods, Edmond pretends to hunt for rabbits. Carrying a pickaxe and supplies, he climbs the rocks to the secret spot described in the abbé's papers.</li>
+      <li><strong>The Signs:</strong> He searches for hours, comparing the signs: a hollow rock shaped like a cross, a small stream that ran dry in summer, a fig tree growing from stone. At last he finds the place.</li>
+      <li><strong>Digging:</strong> He digs with his pickaxe. The ground is hard, but his strength is fueled by hope. His pickaxe strikes something solid — a wooden chest, bound with iron.</li>
+      <li><strong>The Treasure:</strong> He pulls it free, breaks the lock, lifts the lid — and gasps. Inside lay mountains of gold coins, silver bars, diamonds that sparkled like stars, rubies red as fire, emeralds green as the sea. Statues carved in marble, crowns decorated with jewels, weapons made of shining steel. It was more than treasure. It was a kingdom in a box.</li>
+      <li><strong>A New Man Is Born:</strong> For a long time, Edmond could only stare, blinded by the brightness of his fortune. Then he knelt and whispered: <em>"Abbé Faria, your secret lives. I am free, and I will use this gift."</em></li>
+      <li><strong>The Death of Edmond Dantès:</strong> At that moment, Edmond Dantès the poor sailor died — and a new man was born: <strong>The Count of Monte Cristo</strong>. With this treasure, he would build a new identity, powerful and untouchable. He would reward those who had been kind, such as Morrel. And he would punish those who had destroyed his life.</li>
+    </ul>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-eye-slash"></i></span> Hidden Motives &amp; Psychological Shifts</h3>
+    <ul class="bullet-list">
+      <li><strong>The Coolness of the New Edmond:</strong> His escape is methodical, not desperate. He plans it carefully, executes it precisely, and survives through skill, not luck. This is not the panicking boy of Chapter 1 — this is a man who has mastered himself.</li>
+      <li><strong>The False Name as Proto-Identity:</strong> Calling himself "a poor sailor shipwrecked in a storm" is Edmond's first act of disguise — the beginning of a pattern of false identities that defines the Count of Monte Cristo. He is practicing the art of deception on a small scale.</li>
+      <li><strong>Patience as Power:</strong> After escaping, he does not rush to Monte Cristo — he works with smugglers patiently, waiting for the right moment. This patience is new — it was foreign to the impulsive young man of Chapter 1.</li>
+      <li><strong>The Whisper to Faria:</strong> Kneeling by the treasure and whispering to the dead abbé shows that Edmond's transformation is spiritual as well as practical. He does not claim the treasure arrogantly; he claims it as a sacred trust.</li>
+      <li><strong>The Death/Rebirth Metaphor:</strong> The phrase "Edmond Dantès the poor sailor died" is deliberate and literal in the novel's logic — a new identity is not a mask worn over the old one. The old self is genuinely gone, replaced by something more powerful and more dangerous.</li>
+      <li><strong>Justice vs. Vengeance — Still Unresolved:</strong> Even as he plans to reward Morrel and punish his enemies, the order of those decisions (punish, then reward) suggests that vengeance, despite Faria's warnings, is still the primary driver. This ambiguity is intentional.</li>
+    </ul>
+  </div>
+
+  <div class="summary-card">
+    <h3><span class="icon"><i class="fas fa-magnifying-glass"></i></span> Exam-Ready Micro-Details</h3>
+    <ul class="bullet-list">
+      <li>Escape method: <span class="hl">took the place of Abbé Faria in the burial sack</span>.</li>
+      <li>He placed <span class="hl">Faria's body in his own bed</span> and covered it to avoid detection.</li>
+      <li>Tool used to cut the sack: <span class="hl">a sharp piece of iron</span> he held in his hand.</li>
+      <li>The sack was weighted with <span class="hl">cannonballs</span> — nearly drowned Edmond.</li>
+      <li>He swam through the night guided by <span class="hl">the stars</span> — his sailor's knowledge saving him.</li>
+      <li>Duration of imprisonment: <span class="hl">14 years</span>.</li>
+      <li>He told the rescuing fishermen he was <span class="hl">"a poor sailor shipwrecked in the storm"</span>.</li>
+      <li>He reached Monte Cristo on a <span class="hl">smuggler's boat</span> that needed to hide goods there.</li>
+      <li>Disguise used on the island: <span class="hl">pretended to hunt rabbits</span> while carrying a pickaxe.</li>
+      <li>The three treasure signs: <span class="hl">a hollow rock shaped like a cross, a dry summer stream, a fig tree growing from stone</span>.</li>
+      <li>Treasure contents: <span class="hl">gold coins, silver bars, diamonds, rubies, emeralds, marble statues, jeweled crowns, steel weapons</span>.</li>
+      <li>The chest was <span class="hl">wooden, bound with iron</span>. He broke the lock with his pickaxe.</li>
+      <li>His whispered tribute: <em>"Abbé Faria, your secret lives. I am free, and I will use this gift."</em></li>
+      <li>Symbolic death: <em>"Edmond Dantès the poor sailor died, and a new man was born — the Count of Monte Cristo."</em></li>
+      <li>His planned rewards and punishments: reward <span class="hl">Morrel</span>; punish <span class="hl">those who destroyed his life</span>.</li>
+    </ul>
+  </div>
+
+  <div class="questions-box">
+    <h3><i class="fas fa-brain" style="color:var(--accent)"></i> Top 5 Critical Thinking Questions</h3>
+
+    <div class="question-item">
+      <p data-n="1">Edmond's escape relies on taking the place of a dead man in a burial sack. Analyze the symbolic significance of this escape method — being buried and then "resurrected" from the sea.</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>The escape is a <strong>death and resurrection narrative</strong> — Edmond enters the sack as Edmond Dantès (prisoner, victim) and emerges from the sea as someone entirely new.</li>
+            <li>The parallel to <strong>baptism</strong> is unmistakable — water is the medium of transformation in both Christian tradition and this scene. The sea washes away his old identity.</li>
+            <li>Lying in the place of a dead man also suggests that the <strong>old Edmond is truly dead</strong> — his innocence, his naïveté, his simple dreams of captaincy and marriage. These do not survive the escape.</li>
+            <li>The cannonballs pulling him toward death represent the <strong>weight of his past</strong> — he must cut free of them to survive, just as he must cut free of his old identity.</li>
+            <li>Emerging from the sea to look back at Château d'If is a <strong>visual declaration of independence</strong> — the monster cannot hold him. He has defeated the system by becoming something the system did not expect.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="2">Why is it significant that Edmond uses patience — working with smugglers, waiting months — rather than immediately rushing to Monte Cristo after his escape?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>It demonstrates the <strong>completeness of his transformation</strong> — the young Edmond of Chapter 1 was eager, impulsive, and emotionally transparent. This Edmond is disciplined, strategic, and plays a long game.</li>
+            <li>Patience is Faria's most important non-intellectual lesson: <em>wisdom and patience lead to justice more surely than anger</em>. Edmond is applying this here.</li>
+            <li>It also shows <strong>strategic intelligence</strong>: rushing to Monte Cristo would raise suspicion. Working with smugglers provides cover and gives him access to a ship that can anchor near the island legitimately.</li>
+            <li>The waiting period is the <strong>final tempering of his character</strong> — he spends these months becoming fully acquainted with who he now is, before revealing himself to anyone.</li>
+            <li>It confirms that the Count of Monte Cristo is not a creature of impulse — he is a <strong>patient architect of fate</strong>, which makes him far more dangerous than any passionate avenger.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="3">Dumas explicitly states: "Edmond Dantès the poor sailor died, and a new man was born." What is lost in this transformation, and what does this loss cost Edmond as a human being?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li><strong>What is lost:</strong> Innocence, emotional spontaneity, the capacity for simple happiness (love, family, friendship without ulterior purpose), trust in others, vulnerability.</li>
+            <li>The old Edmond loved openly and lived joyfully. The Count of Monte Cristo will be <strong>incapable of this kind of love</strong> — every relationship becomes strategic.</li>
+            <li>The loss of identity is also a loss of <strong>authentic selfhood</strong> — he must always wear a mask, always perform a role. There is no private person left behind the Count.</li>
+            <li>This is the novel's <strong>tragic dimension</strong>: Edmond defeats his enemies but cannot return to who he was. The victory is hollow in a specific personal sense.</li>
+            <li>Dumas is asking: <strong>What does justice cost the man who pursues it?</strong> The answer here is: his humanity, or at least the innocent version of it.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="4">The treasure Edmond finds includes gold, diamonds, rubies, emeralds, statues, crowns, and weapons. How does the specific content of the treasure reflect the tools he will need for his mission?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li><strong>Gold and silver:</strong> Financial power — the ability to buy influence, bribe officials, fund schemes, and operate across social classes without limitation.</li>
+            <li><strong>Diamonds and jewels:</strong> Social currency — the ability to present himself as a man of immense aristocratic wealth, gaining access to elite social circles in Paris where his enemies now live.</li>
+            <li><strong>Crowns and royal artifacts:</strong> Legitimacy — items that can be used to establish or purchase noble identity. The Count of Monte Cristo's title is purchased, not inherited.</li>
+            <li><strong>Weapons:</strong> Physical power and the symbol of force — a reminder that the Count's plan, while primarily intellectual, has physical dimensions too.</li>
+            <li>The treasure is, in essence, <strong>every kind of power simultaneously</strong> — financial, social, symbolic, and physical. Dumas gives his avenger an unlimited arsenal.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="question-item">
+      <p data-n="5">At the moment of discovering the treasure, Edmond whispers to Abbé Faria: "Your secret lives." Why does Edmond address the dead Faria rather than celebrate alone? What does this reveal about his character at this transformative moment?</p>
+      <details><summary>View Answer Rubric</summary>
+        <div class="answer-body">
+          <strong>Perfect answer must include:</strong>
+          <ul>
+            <li>Addressing Faria shows that Edmond <strong>does not claim the treasure as purely his own</strong> — he acknowledges it as a gift, a trust, an inheritance from someone who believed in him.</li>
+            <li>It is an act of <strong>gratitude and honor</strong> — the first thing he does with his freedom is pay tribute to the man who made it possible. This reveals a fundamentally decent core beneath the hardened exterior.</li>
+            <li>It also functions as a <strong>promise renewal</strong> — he is reminding himself, in the moment of maximum temptation (the sight of unimaginable wealth), of the condition attached to this treasure: justice, not greed.</li>
+            <li>Psychologically, it shows that Edmond's relationship with Faria did not end with death — the abbé lives on as <strong>Edmond's internal moral compass</strong>. Every decision the Count makes will, in some sense, be measured against what Faria would think.</li>
+            <li>It humanizes the Count at his birth — he enters this new identity <strong>in an act of love and gratitude</strong>, not arrogance, which gives the character moral complexity that pure villains lack.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CHARACTER ENCYCLOPEDIA
+     ============================================================ -->
+<div class="section-divider"><span>⚜ Character Encyclopedia ⚜</span></div>
+
+<section id="characters" class="char-section">
+  <div class="chapter-header">
+    <div class="chapter-num" style="font-size:18px">👥</div>
+    <div class="chapter-title-wrap">
+      <h2>Character Encyclopedia</h2>
+      <div class="chapter-subtitle">Term 1 — Complete Character Analysis (Chapters 1–6)</div>
+    </div>
+  </div>
+
+  <!-- TIER 1 -->
+  <div class="tier-label tier-1">⚔ Tier 1 — The Central Players</div>
+  <div class="char-grid">
+
+    <div class="char-card">
+      <div class="char-name">Edmond Dantès</div>
+      <div class="char-role">The Hero / Future Count of Monte Cristo</div>
+      <ul class="bullet-list">
+        <li><strong>Age:</strong> 19 at story's start — youngest first mate of the Pharaon.</li>
+        <li><strong>Personality (Ch.1–3):</strong> Innocent, trusting, transparent, loving, loyal — fatally unguarded against enemies.</li>
+        <li><strong>Transformation Arc:</strong> Sailor → Prisoner → Student → Scholar → Escapee → The Count.</li>
+        <li><strong>Greatest Strength (Ch.1):</strong> Professional excellence and genuine goodness attract Morrel's trust and Mercédès's love.</li>
+        <li><strong>Greatest Weakness (Ch.1):</strong> Cannot imagine enemies because he himself has none — his kindness blinds him.</li>
+        <li><strong>Prison Journey (Ch.3–5):</strong> Despair → suicidal ideation → miraculous meeting with Faria → education → purpose → escape.</li>
+        <li><strong>By Ch.6:</strong> 14 years older, infinitely wiser, emotionally controlled, strategically brilliant, possessed of unlimited wealth.</li>
+        <li><strong>Key Quote:</strong> <em>"I entered this prison a sailor. But I will leave it a scholar."</em></li>
+      </ul>
+    </div>
+
+    <div class="char-card">
+      <div class="char-name">Abbé Faria</div>
+      <div class="char-role">Mentor, Father Figure, Key to Everything</div>
+      <ul class="bullet-list">
+        <li><strong>Background:</strong> Priest, scholar, and political prisoner. Served princes, kings, and ministers — his intelligence made him dangerous.</li>
+        <li><strong>How They Meet (Ch.4):</strong> Faria's tunnel-digging miscalculation leads him to Edmond's cell instead of the outer wall.</li>
+        <li><strong>Role:</strong> Teacher (languages, history, math, science, strategy), father figure, and the person who reveals the conspiracy and the treasure.</li>
+        <li><strong>Fatal Condition:</strong> Violent epileptic-type seizures progressively weakened him; he knew his time was short.</li>
+        <li><strong>Greatest Gift:</strong> Names Edmond's betrayers, gives him the treasure map, and provides a moral framework for how to use power.</li>
+        <li><strong>Final Message:</strong> <em>"Forgive when you can, but punish when you must. Above all, never lose your soul in the fire of revenge."</em></li>
+        <li><strong>Legacy:</strong> Though dead, he continues to influence every decision the Count makes. He is the novel's moral conscience.</li>
+      </ul>
+    </div>
+
+    <div class="char-card">
+      <div class="char-name">Danglars</div>
+      <div class="char-role">Primary Conspirator — Driven by Envy &amp; Ambition</div>
+      <ul class="bullet-list">
+        <li><strong>Role on Pharaon:</strong> Ship's purser (financial officer) — resents being passed over for promotion by a 19-year-old.</li>
+        <li><strong>Motive:</strong> Professional envy, cold ambition — not passion, but calculation. Edmond's success is an insult to his identity.</li>
+        <li><strong>His Action:</strong> Writes the false letter accusing Edmond of Bonapartist treason — the most premeditated act of the conspiracy.</li>
+        <li><strong>Character Type:</strong> Cold, strategic, transactional. Edmond's suffering is irrelevant to him the moment the problem is "solved."</li>
+        <li><strong>Post-Arrest:</strong> Immediately begins planning career advancement using the Pharaon without Edmond. No guilt, no hesitation.</li>
+        <li><strong>Key Quote:</strong> <em>"Captain Dantès … we shall see how long that lasts."</em></li>
+        <li><strong>Term 2 Fate:</strong> Becomes a wealthy banker in Paris — one of Edmond's prime targets.</li>
+      </ul>
+    </div>
+
+    <div class="char-card">
+      <div class="char-name">Fernand Mondego</div>
+      <div class="char-role">Conspirator — Driven by Obsessive Love</div>
+      <ul class="bullet-list">
+        <li><strong>Background:</strong> Catalan fisherman from Catalonia who loves Mercédès.</li>
+        <li><strong>Motive:</strong> Romantic obsession with Mercédès — delivers Danglars's letter to the prosecutor.</li>
+        <li><strong>Character Type:</strong> Hot, emotional, impulsive. Unlike Danglars, his obsession continues to torment him after Edmond's arrest.</li>
+        <li><strong>Post-Arrest:</strong> Visits Mercédès regularly, pretending to comfort her while pressuring her to accept him. She refuses for years.</li>
+        <li><strong>Revealing Quote:</strong> <em>"Yes, gone. And now she will be mine."</em> — His only concern is Mercédès, not any political agenda.</li>
+        <li><strong>Internal Contradiction:</strong> His victory (Edmond imprisoned) is hollow because Mercédès does not come willingly. He wins the battle but cannot claim the prize.</li>
+        <li><strong>Term 2 Fate:</strong> Becomes a powerful general and nobleman — one of Edmond's main targets.</li>
+      </ul>
+    </div>
+
+    <div class="char-card">
+      <div class="char-name">Gérard de Villefort</div>
+      <div class="char-role">Deputy Prosecutor — Driven by Career Ambition</div>
+      <ul class="bullet-list">
+        <li><strong>Role:</strong> Deputy prosecutor of Marseille — young, ambitious, eager to rise in government through the royalist system.</li>
+        <li><strong>The Critical Discovery:</strong> Opens the letter and finds it is addressed to a Bonapartist in Paris — his own father. This transforms a professional case into a personal crisis.</li>
+        <li><strong>His Choice:</strong> Burns the letter (destroying evidence of Edmond's innocence and his own father's treason), then condemns Edmond — choosing career over justice.</li>
+        <li><strong>Double Crime:</strong> Covers up his father's treason AND knowingly condemns an innocent man. The most conscious act of evil in Term 1.</li>
+        <li><strong>Reward:</strong> Praised for vigilance, promoted for loyalty, prepared for marriage into a powerful family.</li>
+        <li><strong>Guilt:</strong> Dreams of Edmond's face — honest, confused, and pleading. The subconscious records what the conscious mind refuses to admit.</li>
+        <li><strong>Key Quote:</strong> <em>"Farewell, Edmond Dantès. You are sacrificed for my future."</em></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- TIER 2 -->
+  <div class="tier-label tier-2">✦ Tier 2 — Catalysts &amp; Witnesses</div>
+  <div class="char-grid">
+
+    <div class="char-card">
+      <div class="char-name">Mercédès</div>
+      <div class="char-role">Edmond's Fiancée — Symbol of Lost Life</div>
+      <ul class="bullet-list">
+        <li><strong>Introduction:</strong> Edmond's fiancée — beautiful, devoted, wearing a simple white dress at the betrothal feast.</li>
+        <li><strong>Her Quotes:</strong> <em>"I wish this happiness could last forever."</em> / <em>"I belong to Edmond. Until the day he returns, I will not listen to another."</em></li>
+        <li><strong>Active Resistance:</strong> Goes door to door pleading for officials to listen; refuses every suggestion to forget Edmond; maintains a daily vigil at the shore.</li>
+        <li><strong>Her White Dress:</strong> Transforms from a symbol of joy at the feast to "a garment of mourning" — the novel's most powerful image of stolen happiness.</li>
+        <li><strong>Her Symbolic Role:</strong> Represents everything Edmond loses — love, future, family, identity as a husband and father.</li>
+        <li><strong>Vulnerability:</strong> Ultimately unable to fight the system alone; her loyalty is extraordinary but eventually has limits time imposes on everyone.</li>
+      </ul>
+    </div>
+
+    <div class="char-card">
+      <div class="char-name">Monsieur Morrel</div>
+      <div class="char-role">Ship Owner — Voice of Legitimate Justice</div>
+      <ul class="bullet-list">
+        <li><strong>Role:</strong> Wealthy merchant, owner of the Pharaon, Edmond's employer.</li>
+        <li><strong>His Promise:</strong> Publicly confirms Edmond as future captain: <em>"The Pharaon is yours to command, Edmond."</em></li>
+        <li><strong>Active Loyalty:</strong> Goes personally to the authorities to vouch for Edmond's loyalty. Tells the dying father: <em>"Your son is innocent. I swear to you, I will not abandon him."</em></li>
+        <li><strong>Limitation:</strong> His respected voice carries no weight against the written accusation — showing that goodness alone cannot overcome institutional corruption.</li>
+        <li><strong>Moral Function:</strong> The only figure of authority who behaves honorably throughout Term 1 — proves that decent men exist even in a corrupt world.</li>
+        <li><strong>Term 2 Significance:</strong> He is the first person Edmond plans to reward — proof that the Count preserves his capacity for gratitude alongside his capacity for revenge.</li>
+      </ul>
+    </div>
+
+    <div class="char-card">
+      <div class="char-name">Edmond's Father</div>
+      <div class="char-role">Innocent Victim — Collateral Damage of the Conspiracy</div>
+      <ul class="bullet-list">
+        <li><strong>Described as:</strong> An elderly, poor man who had given everything for his son, living in poverty while repaying a debt on Edmond's behalf.</li>
+        <li><strong>The Debt:</strong> Repaid money that Edmond owed to a neighbor, leaving himself almost nothing to eat — the ultimate selfless sacrifice.</li>
+        <li><strong>Edmond's Promise:</strong> "From now on, you will want for nothing" — immediately broken by the arrest.</li>
+        <li><strong>His Death:</strong> Dies of grief and poverty while Edmond is in prison, alone, whispering his son's name.</li>
+        <li><strong>Last Words:</strong> To Morrel: <em>"Tell him… tell my Edmond… that I loved him."</em></li>
+        <li><strong>Significance:</strong> His death converts the conspiracy from a career crime into a lethal one — making Danglars, Fernand, and Villefort indirectly responsible for a death Edmond will never forgive.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- TIER 3 -->
+  <div class="tier-label tier-3">◆ Tier 3 — Minor but Exam-Relevant Figures</div>
+  <div class="char-grid">
+
+    <div class="char-card">
+      <div class="char-name">The Captain of the Pharaon</div>
+      <div class="char-role">Trigger of All Events</div>
+      <ul class="bullet-list">
+        <li>Falls gravely ill during the voyage from Smyrna to Marseille.</li>
+        <li>Gives Edmond the letter from Elba — the act of dying loyalty that destroys Edmond's life.</li>
+        <li>Makes Edmond promise to deliver it — transforming duty into a weapon in enemies' hands.</li>
+        <li>His death opens the captaincy to Edmond, triggering Danglars's envy.</li>
+      </ul>
+    </div>
+
+    <div class="char-card">
+      <div class="char-name">The Spada Family</div>
+      <div class="char-role">Original Owners of the Monte Cristo Treasure</div>
+      <ul class="bullet-list">
+        <li>Ancient noble family whose immense wealth was hidden on the island of Monte Cristo.</li>
+        <li>The treasure: gold, silver, diamonds, rubies, emeralds, marble statues, jeweled crowns, steel weapons.</li>
+        <li>Faria is the last person who knew its location — he bequeaths it to Edmond.</li>
+        <li>The Spada treasure transforms Edmond from prisoner to the wealthiest man in Europe.</li>
+      </ul>
+    </div>
+
+    <div class="char-card">
+      <div class="char-name">The Guards & Jailers</div>
+      <div class="char-role">Instruments of Institutional Cruelty</div>
+      <ul class="bullet-list">
+        <li>Mock Edmond's claims of innocence: <em>"Yes, yes, everyone here is innocent!"</em></li>
+        <li>Unwittingly enable his escape by failing to check the contents of Faria's burial sack.</li>
+        <li>Represent the <strong>unthinking cruelty</strong> of institutional systems — they are not malicious individuals but indifferent cogs.</li>
+        <li>Their carelessness (not checking the sack) is the one flaw in the prison's mechanical efficiency.</li>
+      </ul>
+    </div>
+
+    <div class="char-card">
+      <div class="char-name">The Smugglers</div>
+      <div class="char-role">Unwitting Allies</div>
+      <ul class="bullet-list">
+        <li>Rescue Edmond after his escape from the sea — he tells them he is a shipwrecked sailor.</li>
+        <li>Provide him cover identity and access to the sea while he waits for the right moment.</li>
+        <li>Their decision to land near Monte Cristo to hide goods gives Edmond his opportunity.</li>
+        <li>They know nothing of the treasure — they are simply a vehicle Edmond uses with patient calculation.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <p>Term 1 Ultimate Study Guide — The Count of Monte Cristo &nbsp;|&nbsp; Chapters 1–6 &nbsp;|&nbsp; By Alexandre Dumas &nbsp;|&nbsp; Exam-Ready Edition</p>
+  <p style="margin-top:6px;opacity:0.6">⚜ "Wait and hope." — The Count of Monte Cristo ⚜</p>
+</footer>
+
+<script>
+// Theme Toggle
+function toggleTheme() {
+  const body = document.body;
+  const icon = document.getElementById('theme-icon');
+  const label = document.getElementById('theme-label');
+  const isDark = body.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    body.setAttribute('data-theme', 'light');
+    icon.className = 'fas fa-moon';
+    label.textContent = 'Dark Mode';
+    localStorage.setItem('monte-theme', 'light');
+  } else {
+    body.setAttribute('data-theme', 'dark');
+    icon.className = 'fas fa-sun';
+    label.textContent = 'Light Mode';
+    localStorage.setItem('monte-theme', 'dark');
+  }
+}
+
+// Load saved theme
+(function() {
+  const saved = localStorage.getItem('monte-theme');
+  if (saved === 'dark') {
+    document.body.setAttribute('data-theme', 'dark');
+    document.getElementById('theme-icon').className = 'fas fa-sun';
+    document.getElementById('theme-label').textContent = 'Light Mode';
+  }
+})();
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.sidebar-nav a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.sidebar-nav a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
+HTMLEOF
+echo "Done! File size: $(wc -c < /mnt/user-data/outputs/monte_cristo_term1_study_guide.html) bytes"
+Output
+
+Command argument is 123_829 bytes, exceeding the 100_000-byte per-argument limit. For large content, pipe via stdin or use a file-write API instead of embedding the content inline in the command. Argument preview: 'cat > /mnt/user-data/outputs/monte_cristo_term1_study_guide.html << \'HTMLEOF\'\n<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-'

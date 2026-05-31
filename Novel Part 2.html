@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Count of Monte Cristo – Term 2 Ultimate Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --bg: #fdfbf7;
+  --bg2: #f4ede0;
+  --text: #1e293b;
+  --text-muted: #4a5568;
+  --accent: #8b0000;
+  --accent2: #a0522d;
+  --card: #ffffff;
+  --card-border: #e2d5c0;
+  --sidebar-bg: #1e293b;
+  --sidebar-text: #fdfbf7;
+  --sidebar-active: #8b0000;
+  --summary-bg: #fff8f0;
+  --q-bg: #fdf5f5;
+  --q-border: #8b0000;
+  --badge-bg: #8b0000;
+  --badge-text: #fff;
+  --tier1: #7b0000;
+  --tier2: #a0522d;
+  --tier3: #4a5568;
+  --shadow: 0 4px 24px rgba(139,0,0,0.08);
+  --shadow2: 0 2px 8px rgba(0,0,0,0.10);
+  --transition: 0.25s ease;
+  --toggle-bg: #e2d5c0;
+  --details-bg: #fff8f0;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --bg2: #1a2540;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #d4af37;
+  --accent2: #b8965a;
+  --card: #1e293b;
+  --card-border: #334155;
+  --sidebar-bg: #070f1e;
+  --sidebar-text: #e2e8f0;
+  --sidebar-active: #d4af37;
+  --summary-bg: #1a2540;
+  --q-bg: #1a2035;
+  --q-border: #d4af37;
+  --badge-bg: #d4af37;
+  --badge-text: #0f172a;
+  --tier1: #d4af37;
+  --tier2: #b8965a;
+  --tier3: #64748b;
+  --shadow: 0 4px 24px rgba(212,175,55,0.08);
+  --shadow2: 0 2px 8px rgba(0,0,0,0.4);
+  --toggle-bg: #334155;
+  --details-bg: #1a2540;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Lato', sans-serif;
+  line-height: 1.7;
+  transition: background var(--transition), color var(--transition);
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero-section {
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 3.5rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg,rgba(255,255,255,0.02) 0,rgba(255,255,255,0.02) 1px,transparent 1px,transparent 20px);
+  pointer-events: none;
+}
+.hero-section h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--accent);
+}
+[data-theme="dark"] .hero-section h1 { color: var(--accent); }
+.hero-section .subtitle {
+  margin-top: .6rem;
+  font-size: 1rem;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+[data-theme="dark"] .hero-section .subtitle { color: #94a3b8; }
+.hero-deco {
+  font-size: 3rem;
+  margin-bottom: .8rem;
+  display: block;
+}
+
+/* ── TOGGLE ── */
+#theme-toggle {
+  position: fixed;
+  top: 1.1rem; right: 1.2rem;
+  z-index: 1000;
+  background: var(--toggle-bg);
+  border: none;
+  border-radius: 50px;
+  padding: .48rem 1.1rem;
+  cursor: pointer;
+  font-family: 'Lato', sans-serif;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex; align-items: center; gap: .5rem;
+  box-shadow: var(--shadow2);
+  transition: all var(--transition);
+}
+#theme-toggle:hover { opacity: .85; transform: scale(1.04); }
+
+/* ── LAYOUT ── */
+.main-layout {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+@media (max-width: 900px) {
+  .main-layout { grid-template-columns: 1fr; }
+}
+
+/* ── SIDEBAR ── */
+.sticky-sidebar {
+  background: var(--sidebar-bg);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  transition: background var(--transition);
+  z-index: 100;
+}
+@media (max-width: 900px) {
+  .sticky-sidebar {
+    position: relative;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    padding: .8rem;
+  }
+}
+.sidebar-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--accent);
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 0 1.3rem;
+  margin-bottom: 1rem;
+}
+@media (max-width: 900px) { .sidebar-title { width: 100%; } }
+.sticky-sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .65rem 1.3rem;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  border-left: 3px solid transparent;
+  transition: all var(--transition);
+  opacity: .75;
+}
+.sticky-sidebar nav a:hover,
+.sticky-sidebar nav a.active {
+  border-left-color: var(--accent);
+  color: var(--accent);
+  background: rgba(255,255,255,0.04);
+  opacity: 1;
+}
+@media (max-width: 900px) {
+  .sticky-sidebar nav a {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    padding: .4rem .7rem;
+    border-radius: 4px;
+    font-size: .78rem;
+  }
+  .sticky-sidebar nav a:hover,
+  .sticky-sidebar nav a.active {
+    border-bottom-color: var(--accent);
+    border-left-color: transparent;
+    background: rgba(255,255,255,0.08);
+  }
+}
+.sidebar-divider {
+  margin: .8rem 1.3rem;
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ── CONTENT AREA ── */
+.content-area { padding: 2.5rem 2rem 4rem; }
+@media (max-width: 600px) { .content-area { padding: 1.2rem .8rem 3rem; } }
+
+/* ── CHAPTER SECTIONS ── */
+.chapter-section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 1rem;
+}
+.chapter-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: .8rem;
+  border-bottom: 2px solid var(--accent);
+}
+.chapter-badge {
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: .8rem;
+  padding: .3rem .7rem;
+  border-radius: 4px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.chapter-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+/* ── SUMMARY BOX ── */
+.summary-box {
+  background: var(--summary-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: background var(--transition), border-color var(--transition);
+}
+.summary-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 1.4rem 0 .7rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.summary-box h3:first-child { margin-top: 0; }
+.summary-box h3 i { font-size: .9rem; opacity: .8; }
+.bullet-list { list-style: none; padding: 0; }
+.bullet-list li {
+  padding: .4rem 0 .4rem 1.5rem;
+  position: relative;
+  font-size: .93rem;
+  color: var(--text);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  line-height: 1.65;
+}
+[data-theme="dark"] .bullet-list li { border-bottom-color: rgba(255,255,255,0.04); }
+.bullet-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: .85rem;
+  top: .45rem;
+}
+.bullet-list li:last-child { border-bottom: none; }
+
+/* ── QUESTIONS BOX ── */
+.questions-box {
+  background: var(--q-bg);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--q-border);
+  border-radius: 10px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: background var(--transition);
+}
+.questions-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.questions-box h3 i { color: var(--accent); }
+.question-item {
+  margin-bottom: 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--shadow2);
+  transition: box-shadow var(--transition);
+}
+.question-item:hover { box-shadow: var(--shadow); }
+.question-label {
+  padding: .9rem 1.2rem;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+  display: flex;
+  gap: .7rem;
+  align-items: flex-start;
+}
+.q-num {
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: .75rem;
+  font-weight: 900;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: .05rem;
+  flex-shrink: 0;
+}
+details.answer-accordion { background: var(--details-bg); }
+details.answer-accordion summary {
+  padding: .6rem 1.2rem;
+  cursor: pointer;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: .04em;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  border-top: 1px solid var(--card-border);
+  user-select: none;
+  transition: background var(--transition);
+}
+details.answer-accordion summary::-webkit-details-marker { display: none; }
+details.answer-accordion summary::before {
+  content: '+';
+  font-size: 1.1rem;
+  font-weight: 900;
+  transition: transform var(--transition);
+  display: inline-block;
+}
+details.answer-accordion[open] summary::before { content: '−'; }
+details.answer-accordion summary:hover { background: rgba(0,0,0,0.04); }
+[data-theme="dark"] details.answer-accordion summary:hover { background: rgba(255,255,255,0.04); }
+.answer-body {
+  padding: 1rem 1.4rem 1.2rem;
+  font-size: .88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  border-top: 1px dashed var(--card-border);
+}
+.answer-body strong { color: var(--accent); }
+.answer-body ul { padding-left: 1.2rem; margin-top: .5rem; }
+.answer-body ul li { margin-bottom: .3rem; }
+
+/* ── CHARACTER ENCYCLOPEDIA ── */
+.characters-section {
+  scroll-margin-top: 1rem;
+  margin-bottom: 4rem;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: .4rem;
+}
+.section-header p {
+  color: var(--text-muted);
+  font-size: .95rem;
+}
+.tier-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+  padding: .5rem 1rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+}
+.tier-1 { background: var(--tier1); color: #fff; }
+[data-theme="dark"] .tier-1 { background: var(--tier1); color: var(--bg); }
+.tier-2 { background: var(--tier2); color: #fff; }
+[data-theme="dark"] .tier-2 { color: var(--bg); }
+.tier-3 { background: var(--tier3); color: #fff; }
+[data-theme="dark"] .tier-3 { color: #e2e8f0; }
+.char-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.4rem;
+  margin-bottom: 2rem;
+}
+.char-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow2);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.char-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.char-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: .3rem;
+}
+.char-role {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: .9rem;
+}
+.char-card .bullet-list li { font-size: .86rem; }
+
+/* ── VOCAB BANNER ── */
+.vocab-banner {
+  background: var(--bg2);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: .9rem 1.3rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .6rem;
+  align-items: center;
+}
+.vocab-banner span {
+  font-size: .78rem;
+  font-weight: 700;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: .2rem .55rem;
+  color: var(--text-muted);
+  transition: background var(--transition);
+}
+.vocab-title {
+  font-size: .8rem;
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-right: .3rem;
+}
+
+/* ── PROGRESS BAR ── */
+.progress-bar-wrap {
+  width: 100%;
+  height: 4px;
+  background: var(--card-border);
+  border-radius: 4px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 4px;
+  transition: width 0.5s ease;
+  width: 0;
+}
+
+/* ── BACK TO TOP ── */
+#back-to-top {
+  position: fixed;
+  bottom: 2rem; right: 1.5rem;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border: none;
+  border-radius: 50%;
+  width: 2.6rem; height: 2.6rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  display: none;
+  align-items: center; justify-content: center;
+  transition: all var(--transition);
+  z-index: 999;
+}
+#back-to-top:hover { transform: translateY(-3px); }
+#back-to-top.visible { display: flex; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 6px; }
+
+/* ── UTILITY ── */
+.highlight { color: var(--accent); font-weight: 700; }
+.tag {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: .15rem .5rem;
+  border-radius: 3px;
+  margin-right: .25rem;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+}
+.divider {
+  border: none;
+  border-top: 1.5px solid var(--card-border);
+  margin: 2.5rem 0;
+}
+</style>
+</head>
+<body>
+
+<button id="theme-toggle" aria-label="Toggle dark/light mode">
+  <i class="fa-solid fa-circle-half-stroke"></i>
+  <span id="toggle-label">Dark Mode</span>
+</button>
+
+<header class="hero-section">
+  <span class="hero-deco">⚔️</span>
+  <h1>The Count of Monte Cristo</h1>
+  <p class="subtitle">Term 2 &nbsp;·&nbsp; Chapters 7–12 &nbsp;·&nbsp; Ultimate Exam Study Guide</p>
+</header>
+
+<div class="main-layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sticky-sidebar">
+    <div class="sidebar-title"><i class="fa-solid fa-book-open"></i> Navigate</div>
+    <nav>
+      <a href="#chapter-7"><i class="fa-solid fa-anchor"></i> Ch 7: Escape to Freedom</a>
+      <a href="#chapter-8"><i class="fa-solid fa-mountain"></i> Ch 8: The Island</a>
+      <a href="#chapter-9"><i class="fa-solid fa-mask"></i> Ch 9: New Identity</a>
+      <a href="#chapter-10"><i class="fa-solid fa-gavel"></i> Ch 10: Justice &amp; Revenge</a>
+      <a href="#chapter-11"><i class="fa-solid fa-skull"></i> Ch 11: Fall of the Guilty</a>
+      <a href="#chapter-12"><i class="fa-solid fa-sun"></i> Ch 12: A New Dawn</a>
+      <hr class="sidebar-divider">
+      <a href="#characters"><i class="fa-solid fa-users"></i> Character Encyclopedia</a>
+    </nav>
+  </aside>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="content-area">
+
+    <div class="progress-bar-wrap"><div class="progress-bar" id="reading-progress"></div></div>
+
+    <!-- ══════════════════════════════════════════
+         CHAPTER 7: Escape to Freedom
+    ══════════════════════════════════════════ -->
+    <section class="chapter-section" id="chapter-7">
+      <div class="chapter-header">
+        <span class="chapter-badge">Chapter 7</span>
+        <h2>Escape to Freedom</h2>
+      </div>
+
+      <!-- Vocab Banner -->
+      <div class="vocab-banner">
+        <span class="vocab-title">Key Vocab</span>
+        <span>scar (n)</span><span>escape (n)</span><span>smuggler (n)</span>
+        <span>disguise (v)</span><span>scandal (n)</span><span>corrupt (adj)</span>
+        <span>revenge (n)</span><span>elegant (adj)</span><span>mysterious (adj)</span>
+        <span>prey (n)</span><span>reward (v)</span><span>condemn (v)</span>
+      </div>
+
+      <div class="summary-box">
+
+        <h3><i class="fa-solid fa-timeline"></i> Chronological Event Breakdown</h3>
+        <ul class="bullet-list">
+          <li>Edmond Dantès escapes Château d'If and stands reborn as a free man — the sea becomes his road and his spirit, though scarred, remains unbroken.</li>
+          <li>To stay hidden, Edmond immediately adopts <span class="highlight">false names</span> and works on different ships; his strong sailor's body and sharp mind ensure no captain refuses him.</li>
+          <li>He learns quickly, stays silent, and never reveals his past to any crewmate or captain.</li>
+          <li>He is extremely cautious: if Villefort, Danglars, or Fernand learn of his survival, they will try to destroy him again.</li>
+          <li>He uses his time at sea strategically — collecting information about <span class="highlight">ports, trade routes, and politics</span>, turning every detail into a tool for his future.</li>
+          <li>One evening, Edmond joins a group of <span class="highlight">smugglers</span> sailing between Italy and Corsica who carry secret goods without paying taxes.</li>
+          <li>Life with the smugglers is dangerous but invaluable: he gains experience, courage, and most critically, <span class="highlight">freedom of movement</span> across the Mediterranean.</li>
+          <li>The smugglers return regularly to the <span class="highlight">island of Monte Cristo</span>, using it as a cargo hiding place; Edmond knows it as his destiny.</li>
+          <li>He pretends to be interested only in hunting on the rocky island; once alone, he <span class="highlight">digs deep and uncovers the treasure of the Spada family</span>.</li>
+          <li>He opens a chest full of gold and jewels — the treasure surpasses his wildest dreams, transforming him instantly from escaped prisoner to man of power.</li>
+          <li>He whispers to himself the landmark declaration: <span class="highlight">"I will be the Count of Monte Cristo."</span></li>
+          <li>Edmond returns to <span class="highlight">Marseille in disguise</span> as a simple sailor to see what happened during his years in prison.</li>
+          <li>He finds his father's house closed, empty, and silent — neighbors confirm his father <span class="highlight">died of hunger and sadness</span> soon after Edmond's arrest.</li>
+          <li>Tears and rage fill Edmond: he views his father's death as a murder committed by his three enemies.</li>
+          <li>He learns that Mercédès waited but eventually believed Edmond was dead or guilty; she <span class="highlight">married Fernand</span>, who has grown rich and respected.</li>
+          <li>This discovery — that his betrayer now lives happily with his beloved — is described as more painful than all his years in prison.</li>
+          <li>Edmond visits the <span class="highlight">shipping company of Morrel</span>, the kind ship-owner who always trusted him, and discovers Morrel has fallen into debt and risks losing everything.</li>
+          <li>Remaining in disguise, Edmond <span class="highlight">secretly uses part of his new fortune to save Morrel's company</span> — his first act of reward for loyalty.</li>
+          <li>He travels across Europe — Rome, Paris, the great Mediterranean cities — buying <span class="highlight">jewels, fine clothes, and a yacht</span>.</li>
+          <li>He studies the manners of noblemen, learns languages, and moves among the wealthy without suspicion.</li>
+          <li>He uses different identities in different ports: sometimes a <span class="highlight">rich banker</span>, sometimes a <span class="highlight">merchant</span>, sometimes a sailor again.</li>
+          <li>He divides the treasure into parts and places them in <span class="highlight">different banks across Europe</span> so no single government or thief can take everything.</li>
+          <li>He pays experts to forge <span class="highlight">documents proving noble ancestry</span>, so the Count of Monte Cristo appears to be of ancient and respected blood.</li>
+          <li>His list of enemies is precise: Danglars (greedy clerk), Fernand (false friend), Villefort (corrupt prosecutor).</li>
+          <li>He resolves to be patient — attack not in anger but through careful preparation so each enemy falls by his own weakness.</li>
+          <li>He experiences moments of doubt, remembering Abbé Faria's warning: <span class="highlight">"Do not let hatred destroy you."</span></li>
+          <li>He questions internally: "Was he seeking justice, or revenge?" — the fire of revenge grows stronger, despite his attempts to frame himself as an instrument of justice.</li>
+          <li>Finally, fully prepared, he becomes indistinguishable from a nobleman of ancient blood — calm voice, refined manners, unreadable face.</li>
+          <li>He departs, knowing: <span class="highlight">"The hunter was ready, and the prey did not even know danger was near."</span></li>
+        </ul>
+
+        <h3><i class="fa-solid fa-brain"></i> Hidden Motives &amp; Psychological Shifts</h3>
+        <ul class="bullet-list">
+          <li><strong>Identity destruction and rebirth:</strong> Edmond does not merely change clothes — he kills off the old Edmond Dantès psychologically. "Edmond Dantès was the name of a victim." The new name is armour no one can stain with lies.</li>
+          <li><strong>The caution of the hunted:</strong> His extreme caution is not cowardice but tactical intelligence. The same enemies who destroyed him once still have power; he cannot afford a single mistake.</li>
+          <li><strong>Grief as fuel:</strong> His father's death converts grief into rage which is then disciplined into purpose. The pain is not suppressed — it is weaponised.</li>
+          <li><strong>The Mercédès wound:</strong> Learning of Mercédès's marriage hurts more than prison because it makes the betrayal personal and romantic, not just political. It dehumanises Fernand as the ultimate thief — one who stole not money but love.</li>
+          <li><strong>Loyalty rewarded first:</strong> Saving Morrel before punishing enemies is psychologically significant — it shows Edmond still has a moral compass and needs to prove it to himself before becoming something darker.</li>
+          <li><strong>The God-complex begins:</strong> Choosing the title "Count of Monte Cristo" signals a messianic self-image — the island where he found his power will define his name and legend.</li>
+          <li><strong>Justice vs. revenge — the central self-deception:</strong> Edmond tells himself he is "the instrument of justice, chosen to reward the good and punish the guilty." But Abbé Faria's voice of doubt reminds the reader this is rationalisation.</li>
+          <li><strong>The mask as loss of self:</strong> Each mask teaches him about others' greed and fears, but every mask also erodes who he truly is. By the end of Chapter 7, "the Count" is more real than Edmond.</li>
+        </ul>
+
+        <h3><i class="fa-solid fa-star"></i> Exam-Ready Micro-Details</h3>
+        <ul class="bullet-list">
+          <li><span class="tag">Key Quote</span> "I will be the Count of Monte Cristo." — Edmond's self-declaration upon finding the treasure.</li>
+          <li><span class="tag">Key Quote</span> Abbé Faria's remembered warning: "Do not let hatred destroy you."</li>
+          <li><span class="tag">Key Quote</span> "The hunter was ready, and the prey did not even know danger was near."</li>
+          <li><span class="tag">Location</span> The treasure is found on the <strong>island of Monte Cristo</strong>, accessed via the smugglers' route between Italy and Corsica.</li>
+          <li><span class="tag">Disguise</span> Edmond returns to Marseille disguised as <strong>a simple sailor</strong>.</li>
+          <li><span class="tag">Treasure</span> The treasure is the legacy of the <strong>Spada family</strong>.</li>
+          <li><span class="tag">3 Enemies</span> Danglars (greedy clerk) · Fernand (false friend) · Villefort (corrupt prosecutor).</li>
+          <li><span class="tag">Act of Reward</span> Edmond secretly saves <strong>Morrel's shipping company</strong> from bankruptcy.</li>
+          <li><span class="tag">Travel Cities</span> Rome, Paris, and great Mediterranean cities.</li>
+          <li><span class="tag">Purchases</span> With treasure: jewels, fine clothes, a yacht.</li>
+          <li><span class="tag">Finance Strategy</span> Divides treasure into multiple European banks so no single entity can seize it all.</li>
+          <li><span class="tag">Documents</span> Pays experts to create forged documents of noble ancestry.</li>
+          <li><span class="tag">Identities Used</span> Rich banker (Rome), foreign aristocrat (Paris), merchant, and sailor.</li>
+          <li><span class="tag">Father's Fate</span> Died of hunger and sadness shortly after Edmond's arrest.</li>
+          <li><span class="tag">Mercédès</span> Believed Edmond was guilty or dead; married Fernand; they live in a fine house; Fernand is respected and rich.</li>
+        </ul>
+      </div>
+
+      <!-- Questions -->
+      <div class="questions-box">
+        <h3><i class="fa-solid fa-lightbulb"></i> Top 5 Critical Thinking Questions — Chapter 7</h3>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">1</span> Edmond saves Morrel before executing any revenge. Evaluate why this act is psychologically necessary for Edmond at this stage, and what it reveals about the tension between the man he was and the instrument he is becoming.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>Edmond needs to validate his self-narrative as an <em>instrument of justice</em> (not mere vengeance) before striking. Saving Morrel is proof to himself that his power will reward loyalty.</li>
+                <li>It anchors him to the moral world of the old Edmond — the warm-hearted sailor who valued loyalty. Without this act, his transformation into the Count would be purely destructive.</li>
+                <li>Psychologically, it is also a farewell: Edmond channels one last act of genuine, selfless emotion before sealing himself inside the cold mask of the Count.</li>
+                <li>Strong answers will note the <strong>contrast structure</strong>: Morrel = rewarded first → enemies = punished last. This sequence reflects Dumas's moral architecture of the novel.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">2</span> Analyse the strategic significance of Edmond dividing his treasure across multiple European banks rather than keeping it centralised. What does this reveal about his understanding of power in 19th-century society?</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>A single large fortune in one bank is vulnerable to seizure by governments or rivals — Edmond has already seen how authorities (Villefort) can destroy a man overnight.</li>
+                <li>Distributing wealth creates <strong>financial invisibility</strong> — no one bank sees the full scale of his fortune, reinforcing his air of mystery.</li>
+                <li>It also signals Edmond understands that <em>money = power in modern society</em> more than swords — a lesson learned through suffering. He treats wealth as infrastructure for his plan, not personal pleasure.</li>
+                <li>Strong answers reference the text's detail: "no single government or thief could take everything from him" — showing strategic, not emotional, thinking.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">3</span> The chapter presents Edmond experiencing internal conflict between "justice" and "revenge." Is his self-framing as an "instrument of justice" genuine or self-deception? Use textual evidence to support your argument.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li><strong>Evidence for self-deception:</strong> "Deep inside, Edmond felt the dangerous fire of revenge growing stronger every day." His own subconscious contradicts his stated purpose.</li>
+                <li><strong>Evidence it could be genuine:</strong> He rewards Morrel unselfishly; he is patient and methodical rather than impulsively violent; he consults Faria's moral memory.</li>
+                <li>The phrase "chosen to reward the good and punish the guilty" uses religious/divine language — suggesting a God-complex forming, which is neither purely just nor purely vengeful, but something more dangerous: <em>self-appointed divinity</em>.</li>
+                <li>Strong answers take a nuanced position: Edmond's motivation is a <em>hybrid</em> — he genuinely believes in his justice narrative because doing so gives him permission to feel righteous while pursuing deeply personal vengeance.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">4</span> Why does Edmond describe learning of Mercédès's marriage to Fernand as "more painful than all his years in prison"? What does this statement reveal about what truly defines suffering for Edmond?</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>Physical suffering in prison was imposed by external forces — it could be endured and survived. Mercédès's marriage is a <em>spiritual wound</em>: it means he was replaced, that his love story ended not in tragedy but in betrayal by the person he trusted most.</li>
+                <li>It makes Fernand's crime personal at the deepest level — Fernand did not just write a letter; he <em>stole Edmond's entire future happiness</em>.</li>
+                <li>It also forces Edmond to confront a devastating truth: no amount of wealth can restore what was lost. The treasure gives him power but not his former life.</li>
+                <li>Strong answers note this moment locks Fernand in as Edmond's <em>most personal</em> target — the one whose destruction will be most emotionally charged.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">5</span> Evaluate the symbolic importance of Edmond choosing the title "Count of Monte Cristo." Why this name specifically, and what does the choice reveal about the transformation of his identity?</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>Monte Cristo is the <em>birthplace of his power</em> — the island where fate, fortune, and freedom converged. Naming himself after it honours the source of his transformation.</li>
+                <li>A count's title grants access to Parisian aristocratic society where his enemies now live. The title is not vanity but <em>tactical camouflage</em>.</li>
+                <li>"Edmond Dantès was the name of a victim" — the old name carries shame, imprisonment, and powerlessness. The new name carries mystery, authority, and untouchability.</li>
+                <li>Symbolically, it represents a death and resurrection: the sailor dies on the island; the Count is born from the same earth that contained the Spada treasure. Strong answers may reference the idea of the island as a <em>purgatory turned paradise</em>.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ══════════════════════════════════════════
+         CHAPTER 8: The Island of Monte Cristo
+    ══════════════════════════════════════════ -->
+    <section class="chapter-section" id="chapter-8">
+      <div class="chapter-header">
+        <span class="chapter-badge">Chapter 8</span>
+        <h2>The Island of Monte Cristo</h2>
+      </div>
+
+      <div class="vocab-banner">
+        <span class="vocab-title">Key Vocab</span>
+        <span>noble (adj)</span><span>revenge (n)</span><span>transformation (n)</span>
+        <span>justice (n)</span><span>investment (n)</span><span>deceive (v)</span>
+        <span>loyal (adj)</span><span>guardian (n)</span><span>pearl (n)</span>
+        <span>barrel (n)</span><span>ruby (n)</span><span>sapphire (n)</span>
+      </div>
+
+      <div class="summary-box">
+
+        <h3><i class="fa-solid fa-timeline"></i> Chronological Event Breakdown</h3>
+        <ul class="bullet-list">
+          <li>After saving Morrel in secret and touring Europe, Edmond returns to the <span class="highlight">island of Monte Cristo</span> — now as master, not smuggler or fugitive.</li>
+          <li>He returns with <span class="highlight">hired sailors</span> (not the original smugglers) and orders them to unload supplies — chests of tools, food, and equipment; they believe he is a rich adventurer seeking a private retreat.</li>
+          <li>Edmond enters the <span class="highlight">secret caverns</span> with torches; golden light dances across mountains of coins, diamonds, rubies, and pearls.</li>
+          <li>He arranges the treasure carefully: <span class="highlight">jewels sorted, gold weighed, documents organised</span>; he prepares secret passages to move small amounts without suspicion.</li>
+          <li>He plans to always appear rich but never reveal the full scale of his fortune — <span class="highlight">mystery is part of his weapon</span>.</li>
+          <li>On the island he constructs <span class="highlight">hidden storerooms, secret locks, a hidden dock</span> where a small boat can land unseen — transforming Monte Cristo into a fortress.</li>
+          <li>He keeps barrels of food, weapons, and clothing in these storerooms so the island can serve as a refuge whenever danger grows.</li>
+          <li>Each day on Monte Cristo, Edmond senses himself changing — the simple sailor who dreamed of marrying Mercédès is gone, buried in the darkness of Château d'If.</li>
+          <li>He formally adopts his new identity: the <span class="highlight">Count of Monte Cristo</span> — chosen not only to honour the island but to <span class="highlight">hide his past</span>.</li>
+          <li>He studies: a count commands power, respect, and influence; <span class="highlight">a count can move freely in Parisian society where sailors have no place</span>.</li>
+          <li>He practices noble manners studied in Italy and France; his speech grows calm and elegant; his face becomes unreadable.</li>
+          <li>He stands on a high rock, holds a handful of gold coins, and lets them fall slowly into the waves — a ritual of purpose.</li>
+          <li>He delivers the <span class="highlight">island oath</span>: "Gold is nothing without purpose. I swear to use this treasure to reward the faithful and punish the wicked. Danglars, Fernand, Villefort — you shall see justice. I am no longer Edmond Dantès. I am the Count of Monte Cristo."</li>
+          <li>He disguised himself under different names in different cities: <span class="highlight">rich banker in Rome; foreign aristocrat in Paris</span>; he used money to lend to merchants, fund ships, and make investments.</li>
+          <li>He learns that <span class="highlight">money opened doors more easily than swords</span> — power in the modern world is financial.</li>
+          <li>This "game of masks" delights him and confirms his worldview: <span class="highlight">society is easily deceived</span>; those who destroyed his life built their fortunes on lies — he will use lies of his own to bring them down.</li>
+          <li>Abbé Faria's last words return: <span class="highlight">"Be careful, Edmond. Do not let hatred eat your heart."</span></li>
+          <li>He questions himself: "Was he becoming too focused on revenge? Could a man build happiness only on destruction?" — but he silences these doubts by framing himself as a carrier of justice.</li>
+          <li>Yet inwardly, "a part of him feared he was slowly turning into something darker."</li>
+          <li>With all preparations complete, Edmond leaves Monte Cristo on his <span class="highlight">yacht</span>; the island stands behind him like a silent guardian.</li>
+          <li>The next stage of his journey awaits in Paris, where his enemies have built their lives of wealth and lies. <span class="highlight">The game of revenge was about to begin.</span></li>
+        </ul>
+
+        <h3><i class="fa-solid fa-brain"></i> Hidden Motives &amp; Psychological Shifts</h3>
+        <ul class="bullet-list">
+          <li><strong>The island as psychological mirror:</strong> Every return to Monte Cristo strips Edmond further of his old identity. The physical island echoes his internal transformation — barren rock hiding immeasurable gold, just as the Count's cold exterior hides a suffering human.</li>
+          <li><strong>Weaponising mystery:</strong> His decision to never reveal the full size of his fortune is a masterclass in psychological warfare. Uncertainty creates fear; fear creates control. Edmond learned this from observing nobles.</li>
+          <li><strong>The oath scene:</strong> Letting gold coins fall into the sea while swearing the oath is a ritual of consecration — Edmond is performing his own baptism into a new religion: revenge as justice.</li>
+          <li><strong>The God-complex deepens:</strong> He literally compares himself to an instrument chosen by fate — this grandiosity is the Count emerging fully, pushing Edmond further into the background.</li>
+          <li><strong>Faria as the voice of conscience:</strong> Twice in Chapters 7 and 8, Abbé Faria's voice (remembered) tries to check Edmond's descent. This is the novel's way of showing the reader that Edmond knows he is crossing a moral line — and chooses to cross it anyway.</li>
+          <li><strong>The "something darker" admission:</strong> Edmond consciously acknowledges he may be "turning into something darker." This self-awareness is tragic — it shows he has not lost his moral intelligence, only his willingness to act on it.</li>
+        </ul>
+
+        <h3><i class="fa-solid fa-star"></i> Exam-Ready Micro-Details</h3>
+        <ul class="bullet-list">
+          <li><span class="tag">Key Quote</span> "Gold is nothing without purpose… I am no longer Edmond Dantès. I am the Count of Monte Cristo." — the island oath.</li>
+          <li><span class="tag">Key Quote</span> Faria's remembered warning: "Be careful, Edmond. Do not let hatred eat your heart."</li>
+          <li><span class="tag">Key Quote</span> "The treasure was not just money — it was power, freedom, and the promise of revenge."</li>
+          <li><span class="tag">Treasure Contents</span> Coins, diamonds, rubies, pearls — lit by torchlight in the caverns.</li>
+          <li><span class="tag">Infrastructure Built</span> Hidden storerooms, secret locks, hidden dock for small boats.</li>
+          <li><span class="tag">Identity in Rome</span> Rich banker.</li>
+          <li><span class="tag">Identity in Paris</span> Foreign aristocrat.</li>
+          <li><span class="tag">Key Lesson Learned</span> "Money opened doors more easily than swords."</li>
+          <li><span class="tag">Psychological Admission</span> "A part of him feared he was slowly turning into something darker."</li>
+          <li><span class="tag">Departure</span> Edmond leaves on his yacht; Monte Cristo stands as a "silent guardian."</li>
+          <li><span class="tag">Purpose of Title</span> Not only to honour the island but also to hide his past; a count has power and social access sailors do not.</li>
+        </ul>
+      </div>
+
+      <!-- Questions -->
+      <div class="questions-box">
+        <h3><i class="fa-solid fa-lightbulb"></i> Top 5 Critical Thinking Questions — Chapter 8</h3>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">1</span> The chapter states "The treasure was not just money — it was power, freedom, and the promise of revenge." Analyse how each of these three elements (power, freedom, revenge) functions differently in Edmond's plan.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li><strong>Power:</strong> Money grants social access — noble houses, business networks, political connections. Without wealth, Edmond cannot enter the world where his enemies now live.</li>
+                <li><strong>Freedom:</strong> Financial independence means no government or individual can control or imprison him again. He distributes funds precisely to prevent total seizure.</li>
+                <li><strong>Promise of revenge:</strong> The treasure is only meaningful if directed toward a purpose. Without the revenge plan, gold is "nothing" (his own oath). The treasure is the mechanism of his moral equation — rewarding good, punishing evil.</li>
+                <li>Strong answers will note all three must coexist: power without freedom creates another prison; freedom without power is helplessness; revenge without power is futile.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">2</span> Edmond consciously acknowledges that he may be "turning into something darker." Why does he continue despite this self-awareness? What does this reveal about the nature of obsession?</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>He has invested years of suffering and planning — abandoning the mission now would make all that suffering meaningless. The <em>sunk cost of pain</em> drives him forward.</li>
+                <li>He has also dehumanised his enemies in his mind — they are not people but symbols of injustice. This makes it psychologically easier to continue.</li>
+                <li>The obsession fills the void left by the destruction of his original life goals (marriage to Mercédès, career as a captain, care for his father). Without revenge, there is nothing.</li>
+                <li>Strong answers reference the text's admission that he "silences" doubts by framing himself as justice — showing wilful self-deception. He is not naïve; he is choosing his obsession with full awareness.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">3</span> Why does Edmond build a hidden dock and fortress infrastructure on the island rather than simply taking the treasure and leaving? Evaluate the strategic and psychological reasons.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li><strong>Strategic:</strong> A fortress retreat means if any phase of the revenge plan goes wrong, Edmond has a safe base that no one knows about. It is an escape route and resupply point.</li>
+                <li><strong>Psychological:</strong> The island is his origin, his rebirth point. Building on it is an act of <em>ownership of his own story</em> — the place where he was reborn becomes a monument to his new self.</li>
+                <li>The hidden dock ensures he can arrive and depart undetected — crucial for the clandestine nature of his operations in Paris and Rome.</li>
+                <li>Strong answers may note the parallel: just as Edmond himself has hidden depths behind a beautiful exterior, so does the island — rocky and barren outside, treasure within.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">4</span> Abbé Faria's voice appears twice across Chapters 7 and 8 as a warning. Evaluate Faria's function as a literary device and what his repeated presence in Edmond's memory reveals about the novel's moral argument.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>Faria is the novel's <em>moral conscience</em> — his warnings function as the reader's proxy, voicing doubts that Edmond suppresses.</li>
+                <li>That Faria appears as a <em>memory</em> (not a living person) is significant: Edmond's conscience is already dead to him in the present; it only survives as an echo of his past self.</li>
+                <li>The repetition of Faria's warning signals that the novel is structurally building toward a moment where Edmond must confront this warning — setting up the moral reckoning of later chapters.</li>
+                <li>Strong answers note Faria gave Edmond both the treasure (material) and the warning (spiritual) — two gifts; Edmond uses one and ignores the other, which is the central tragedy of his arc.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">5</span> "Society is easily deceived." How does Edmond's experience with multiple masks across European cities shape his worldview, and how does this worldview serve as both a tool and a moral danger?</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li><strong>As a tool:</strong> Each mask grants access to a different social world. The banker's mask opens financial doors; the aristocrat's mask opens political ones; mystery closes them when needed. Together they make him omnipresent yet unknowable.</li>
+                <li><strong>As moral danger:</strong> Believing society is easily deceived leads to dehumanising everyone around him — if all people are victims of appearances, they lose individual moral weight in his eyes.</li>
+                <li>He begins to treat people as pieces in a game, not as human beings. This is the first step toward the "cold heart" described in Chapter 9.</li>
+                <li>Strong answers note the irony: Edmond's enemies destroyed him through deception; now he uses the same weapon, making him morally equivalent to those he despises — a tension the novel never fully resolves.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ══════════════════════════════════════════
+         CHAPTER 9: A New Identity
+    ══════════════════════════════════════════ -->
+    <section class="chapter-section" id="chapter-9">
+      <div class="chapter-header">
+        <span class="chapter-badge">Chapter 9</span>
+        <h2>A New Identity</h2>
+      </div>
+
+      <div class="vocab-banner">
+        <span class="vocab-title">Key Vocab</span>
+        <span>elegance (n)</span><span>luxurious (adj)</span><span>magnificent (adj)</span>
+        <span>fortune (n)</span><span>charming (adj)</span><span>generosity (n)</span>
+        <span>curiosity (n)</span><span>betrayal (n)</span><span>loyalty (n)</span>
+        <span>bitterness (n)</span><span>greed (n)</span><span>aristocracy (n)</span>
+        <span>influential (adj)</span><span>innkeeper (n)</span>
+      </div>
+
+      <div class="summary-box">
+
+        <h3><i class="fa-solid fa-timeline"></i> Chronological Event Breakdown</h3>
+        <ul class="bullet-list">
+          <li>The world now knows Edmond Dantès only as <span class="highlight">the Count of Monte Cristo</span> — the poor sailor is buried forever in the darkness of Château d'If.</li>
+          <li>When Edmond's <span class="highlight">luxurious carriage</span> rolls through Paris, people turn their heads; they whisper about the foreign nobleman from the East bringing jewels, fine horses, and strange servants.</li>
+          <li>Paris is a city where appearances define survival: money, connections, and an old family name. The Count has all three — "at least, he made it seem so."</li>
+          <li>He rents a <span class="highlight">magnificent house on the Champs-Élysées</span>, fills it with rare paintings, rich carpets, and shining silver; servants in elegant uniforms; no one doubts his fortune, but few can discover its source.</li>
+          <li>His mystery only <span class="highlight">increases his fame</span> — people are more attracted to what they cannot explain.</li>
+          <li>Edmond employs <span class="highlight">three masks</span>: (1) the mysterious Count himself — charming and untouchable; (2) <span class="highlight">Abbé Busoni</span>, an Italian priest who gathers information; (3) <span class="highlight">Lord Wilmore</span>, an English nobleman known for acts of generosity.</li>
+          <li>Each mask gives access to a different world: the aristocracy, the business community, and the church/charitable world. His enemies could never suspect these three were the same man.</li>
+          <li>Edmond investigates what became of each enemy:
+            <ul style="padding-left:1rem; margin-top:.4rem;">
+              <li>→ <strong>Danglars</strong>: once a jealous ship clerk, now a wealthy banker; proud and living among Paris's richest.</li>
+              <li>→ <strong>Fernand</strong>: who stole Mercédès, now <strong>Count de Morcerf</strong>, a respected soldier and politician.</li>
+              <li>→ <strong>Villefort</strong>: the prosecutor, risen high in the legal world with influence and honour.</li>
+              <li>→ <strong>Caderousse</strong>: the neighbour who remained silent during Edmond's arrest, fallen into misery — a greedy innkeeper and criminal.</li>
+            </ul>
+          </li>
+          <li>Edmond views them all as "thieves of his youth and happiness," each having built a new life on the ruins of his.</li>
+          <li>The Count's arrival causes a <span class="highlight">storm of curiosity</span> at dinner parties and salons — people speak of his strange knowledge of the East, his endless fortune, his mysterious character.</li>
+          <li>Some fear him; others admire him. He accepts invitations with <span class="highlight">polite coldness</span>, never revealing too much — "this silence made him even more interesting."</li>
+          <li>Mercédès (now Madame de Morcerf) hears of the Count's arrival; when she first sees him from a distance, she feels a <span class="highlight">strange pain</span> — his face seems familiar, but 24 years have hidden the sailor she once loved.</li>
+          <li>The Count lends <span class="highlight">huge sums of money to Danglars</span> and watches the banker become greedier and more careless — he is laying the financial trap.</li>
+          <li>He gives <span class="highlight">rich gifts to influential families</span>, ensuring doors open to him.</li>
+          <li>He secretly helps <span class="highlight">young Maximilien Morrel</span>, son of the ship-owner he once saved — watching him from the shadows as a silent guardian.</li>
+          <li><span class="highlight">Disguised as Abbé Busoni</span>, he visits Caderousse at his inn. Caderousse lives poorly, filled with bitterness and greed; he confesses witnessing Edmond's arrest and doing nothing.</li>
+          <li>His words burn in Edmond's heart but the Count decides: <span class="highlight">Caderousse would not need punishment from him — his own choices would bring his ruin</span>.</li>
+          <li>The more Edmond plays his roles, the more he feels himself changing inside — every word and smile becomes part of a plan; <span class="highlight">his heart is now "a prisoner of revenge."</span></li>
+          <li>When he sees Mercédès at a social gathering, "something old awoke inside him" — her eyes are softer and sadder. For a moment he feels the pain of lost love. <span class="highlight">He quickly pushes the memory aside: the Count of Monte Cristo could not afford weakness.</span></li>
+          <li>His reputation spreads: known for sudden acts of generosity (saving a family from debt, paying for an artist's education) but simultaneously <span class="highlight">feared for his cold intelligence and strange power</span>.</li>
+          <li>At night, alone before a mirror, he sees the elegant nobleman but still feels "the shadow of Edmond Dantès" — the prison walls, his father's lonely death, his stolen love.</li>
+          <li>He whispers his silent oath: <span class="highlight">"I will not stop. Justice will be done. The guilty will fall. And I, the Count of Monte Cristo, will see it happen."</span></li>
+        </ul>
+
+        <h3><i class="fa-solid fa-brain"></i> Hidden Motives &amp; Psychological Shifts</h3>
+        <ul class="bullet-list">
+          <li><strong>The cold heart fully forms:</strong> Chapter 9 marks the completion of Edmond's emotional transformation. He has friends he does not love, admirers he does not trust. Warmth has been systematically replaced by calculation.</li>
+          <li><strong>Mercédès as the last emotional crack:</strong> Her appearance causes the only genuine emotional moment in the chapter — and Edmond's deliberate suppression of it is his most tragic act yet. He kills his last tender feeling to protect the mission.</li>
+          <li><strong>The three-mask system as psychological overreach:</strong> Maintaining three simultaneous identities is cognitively extraordinary but emotionally fragmenting. By this chapter, it is unclear which identity Edmond himself inhabits when alone.</li>
+          <li><strong>Caderousse as a moral experiment:</strong> By choosing NOT to directly punish Caderousse, Edmond demonstrates a form of cold mercy — but also reveals a disturbing confidence that fate (and human nature) will do the work for him. This is the God-complex at full maturity.</li>
+          <li><strong>Money as the master weapon:</strong> The deliberate lending to Danglars at huge sums — knowing it will encourage recklessness — is brilliantly malicious. Edmond does not threaten Danglars; he makes Danglars destroy himself.</li>
+          <li><strong>The mirror scene:</strong> Seeing the Count in the mirror but feeling Edmond inside is the novel's sharpest image of identity crisis — the man is literally divided.</li>
+        </ul>
+
+        <h3><i class="fa-solid fa-star"></i> Exam-Ready Micro-Details</h3>
+        <ul class="bullet-list">
+          <li><span class="tag">3 Disguises</span> The Count (himself) · Abbé Busoni (Italian priest) · Lord Wilmore (English nobleman/philanthropist).</li>
+          <li><span class="tag">House Location</span> Magnificent house on the <strong>Champs-Élysées</strong>.</li>
+          <li><span class="tag">Enemy Updates</span> Danglars = wealthy banker · Fernand = Count de Morcerf, soldier/politician · Villefort = high legal position · Caderousse = miserable innkeeper and criminal.</li>
+          <li><span class="tag">Key Quote</span> "I will not stop. Justice will be done. The guilty will fall."</li>
+          <li><span class="tag">Key Quote</span> "His heart was no longer free — it was a prisoner of revenge."</li>
+          <li><span class="tag">Mercédès Recognition</span> She feels a strange pain; his face seems familiar; 24 years of sorrow have hidden the sailor she loved.</li>
+          <li><span class="tag">Caderousse Fate Decision</span> Edmond decides Caderousse's own choices will bring his ruin — no direct punishment needed.</li>
+          <li><span class="tag">Maximilien</span> Secretly helped by the Count — watched from the shadows as a "silent guardian."</li>
+          <li><span class="tag">Danglars Trap</span> Count lends Danglars huge sums → makes him greedy and careless → financial trap being laid.</li>
+          <li><span class="tag">Reputation Duality</span> Known for generous acts but feared for cold intelligence and strange power.</li>
+          <li><span class="tag">Caderousse Confession</span> Witnessed Edmond's arrest and did nothing to stop it.</li>
+        </ul>
+      </div>
+
+      <!-- Questions -->
+      <div class="questions-box">
+        <h3><i class="fa-solid fa-lightbulb"></i> Top 5 Critical Thinking Questions — Chapter 9</h3>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">1</span> Edmond suppresses his emotional reaction to seeing Mercédès because "the Count of Monte Cristo could not afford weakness." Evaluate the cost of this suppression: what does Edmond lose by refusing to acknowledge this feeling, and is his reasoning justified?</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li><strong>What he loses:</strong> His last genuine human emotional connection. Mercédès's sadness is evidence she still carries grief — acknowledging this might have led to a different path. By suppressing it, he cuts off the last bridge to his former self.</li>
+                <li><strong>Is it justified?</strong> From a strategic standpoint, yes — any weakness is exploitable. But from a human standpoint, no — it accelerates his dehumanisation and confirms that "the Count" has fully absorbed "Edmond."</li>
+                <li>Strong answers note the irony: Edmond is pursuing revenge for the loss of Mercédès's love, yet he kills that love again with his own hand by refusing to feel it.</li>
+                <li>The chapter's text tells us: "something old awoke inside him" — meaning the original Edmond is not fully dead. His suppression is an act of violence against himself.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">2</span> Analyse why Edmond chooses NOT to directly punish Caderousse and instead decides his "own choices would bring his ruin." What does this decision reveal about how Edmond views his role in the universe?</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>Edmond has developed a divine self-conception — he does not need to punish Caderousse because fate (guided by human nature's flaws) will do it. This is a God-like detachment: he observes, judges, and sometimes simply allows.</li>
+                <li>Caderousse's sin was passivity (not acting to save Edmond) — not active malice like Danglars or Fernand. Edmond's choice not to punish directly suggests he still operates with gradations of guilt.</li>
+                <li>It also reveals confidence in his worldview: corrupt and greedy people destroy themselves without external help. Edmond needs only to arrange conditions, not execute punishment personally.</li>
+                <li>Strong answers note this is chillingly calm — more disturbing than active revenge, because it shows total emotional detachment from human suffering.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">3</span> The chapter states Edmond "lent huge sums to Danglars and watched the banker become greedy and careless." Critically evaluate this as a strategy. Why is financial manipulation more effective than direct confrontation for Edmond's purposes?</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>Direct confrontation would expose Edmond's identity and give Danglars time to defend himself legally or politically.</li>
+                <li>Financial manipulation is invisible — Danglars believes he is making his own decisions. When he falls, he will blame market forces, not an enemy. This prevents Edmond from being implicated.</li>
+                <li>It also uses Danglars's core flaw (greed) against him — the punishment perfectly matches the sin. Danglars destroyed Edmond out of envy for his success; now his own greed destroys him.</li>
+                <li>Strong answers reference the text's key lesson: "money was a weapon sharper than any sword" — Edmond wields the weapon his enemy respects most.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">4</span> By Chapter 9, Edmond's heart is described as "a prisoner of revenge." How does the novel use the language of imprisonment to connect Edmond's psychological state to his literal history? What is the author suggesting about the nature of obsessive revenge?</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>The metaphor of the heart as a prisoner directly echoes Château d'If — Edmond escaped the physical prison but built an identical one inside himself. He is not free; he has merely traded stone walls for emotional walls.</li>
+                <li>The novel suggests that obsessive revenge is its own form of imprisonment: Edmond cannot enjoy his wealth, cannot love, cannot rest. He is chained to the past as surely as he was chained to the prison wall.</li>
+                <li>This connects to Faria's repeated warning — the old priest foresaw that hatred would become its own cell.</li>
+                <li>Strong answers note the structural irony: Edmond spends years escaping Château d'If only to imprison himself more completely through his own choices.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">5</span> Edmond employs three simultaneous personas (the Count, Abbé Busoni, Lord Wilmore). Evaluate the psychological and strategic function of each persona, and assess whether maintaining three identities simultaneously is ultimately sustainable.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li><strong>The Count:</strong> The primary public face — provides social authority, access to aristocracy, and the aura of untouchable mystery. The mask that receives invitations, respect, and fear.</li>
+                <li><strong>Abbé Busoni:</strong> Information-gathering tool. A priest inspires confessions (as with Caderousse). Removes social suspicion because priests are associated with charity, not threat.</li>
+                <li><strong>Lord Wilmore:</strong> Acts of generosity — this mask builds goodwill and opens political and financial doors no amount of mystery can. It also gives Edmond a plausible alibi of philanthropic motivation.</li>
+                <li><strong>Sustainability:</strong> Short-term highly effective; long-term dangerous — the more masks, the greater the risk of exposure. Mercédès's instinctive recognition of Edmond's face hints that truth eventually surfaces through all disguises.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ══════════════════════════════════════════
+         CHAPTER 10: Justice and Revenge
+    ══════════════════════════════════════════ -->
+    <section class="chapter-section" id="chapter-10">
+      <div class="chapter-header">
+        <span class="chapter-badge">Chapter 10</span>
+        <h2>Justice and Revenge</h2>
+      </div>
+
+      <div class="vocab-banner">
+        <span class="vocab-title">Key Vocab</span>
+        <span>mastermind (n)</span><span>manipulate (v)</span><span>trial (n)</span>
+        <span>corruption (n)</span><span>dishonor (n)</span><span>reveal (v)</span>
+        <span>accomplice (n)</span><span>witness (v/n)</span><span>brand (v)</span>
+        <span>courtroom (n)</span><span>duel (n)</span><span>mercy (n)</span>
+        <span>satisfaction (n)</span><span>selfishness (n)</span><span>jeweler (n)</span>
+      </div>
+
+      <div class="summary-box">
+
+        <h3><i class="fa-solid fa-timeline"></i> Chronological Event Breakdown</h3>
+        <ul class="bullet-list">
+          <li>The time has come: Edmond's wealth, masks, and patience have brought him inside the homes of those who betrayed him. <span class="highlight">The Count of Monte Cristo begins to strike.</span></li>
+          <li><strong>Caderousse (First Blow):</strong> Caderousse — the greedy neighbour who chose selfishness over justice — attempts to steal a <span class="highlight">diamond from a jeweller</span> on a stormy night.</li>
+          <li>In the struggle, <span class="highlight">Caderousse kills the jeweller</span>.</li>
+          <li>While trying to escape, <span class="highlight">Caderousse is stabbed by an accomplice</span>.</li>
+          <li>The Count, disguised as <span class="highlight">Abbé Busoni</span>, visits Caderousse as he lies dying. He says coldly: <span class="highlight">"Your greed destroyed you, Caderousse."</span></li>
+          <li>With his dying breath, Caderousse whispers: <span class="highlight">"You… you are Edmond Dantès!"</span> — then dies. The Count leaves silently: <span class="highlight">"Justice had been served."</span></li>
+          <li><strong>Danglars (Financial Ruin):</strong> The Count exploits Danglars's greed — lends him enormous sums of money, then secretly manipulates the financial market so that Danglars loses millions.</li>
+          <li>At dinner parties, the Count praises Danglars's "wisdom" while guiding him toward ruin.</li>
+          <li>Soon the proud banker finds himself <span class="highlight">drowning in debts</span> — trapped in the financial destruction the Count engineered.</li>
+          <li><strong>Villefort (Honour Destroyed):</strong> The Count prepares a punishment "worse than death" for Villefort — he will not kill him but <span class="highlight">destroy his family honour</span>.</li>
+          <li>Through careful investigation, the Count uncovers Villefort's <span class="highlight">darkest secrets</span>; step by step he reveals them to society.</li>
+          <li>Newspapers carry stories of <span class="highlight">corruption and dishonour</span> in Villefort's family; his reputation slowly collapses.</li>
+          <li>Villefort's daughter <span class="highlight">Valentine is poisoned by his second wife</span> (Madame de Villefort) — another horror added to his unravelling.</li>
+          <li>Villefort's wife is caught in her lies; Villefort's mind begins to break — he wanders his house <span class="highlight">"like a madman, unable to face the justice he had once denied Edmond."</span></li>
+          <li><strong>Fernand/Count de Morcerf (Greatest Betrayal):</strong> Fernand is the most painful target — he betrayed Edmond, married Mercédès, and built his career as <span class="highlight">Count de Morcerf</span>.</li>
+          <li>The Count reveals Fernand's wartime secret: during the war, <span class="highlight">Fernand betrayed his commander, Ali Pasha, and sold him to the enemy</span>.</li>
+          <li>The Count gathers <span class="highlight">witnesses, letters, and proof</span>; at a government trial, Fernand's crimes are read aloud before Paris.</li>
+          <li>Fernand, once a celebrated hero, is branded a <span class="highlight">traitor</span>; Paris gasps in horror. Mercédès stands pale in the courtroom.</li>
+          <li>Their son <span class="highlight">Albert</span> challenges the Count to a <span class="highlight">duel</span> in his father's honour.</li>
+          <li>Mercédès secretly visits the Count and begs: <span class="highlight">"Edmond, if you ever loved me, spare my son."</span></li>
+          <li>The Count <span class="highlight">spares Albert</span>; but Fernand's life is over — <span class="highlight">shamed, abandoned, and dishonoured, Fernand shoots himself</span>.</li>
+          <li>Each act of justice gives Edmond a <span class="highlight">strange satisfaction</span>, yet with each victory he feels a new emptiness.</li>
+          <li>He asks himself at night: <span class="highlight">"Am I the hand of justice, or only another sinner blinded by hatred?"</span></li>
+          <li>The Count learns that Maximilien loves Valentine (Villefort's daughter); knowing she is in danger, he saves her and keeps her <span class="highlight">alive in a secret place</span> so Maximilien can eventually reunite with her.</li>
+          <li>Paris divides: some see the Count as an <span class="highlight">angel</span>; others as a <span class="highlight">devil</span>. Only Edmond knows the truth: he is "a man who had suffered deeply and chosen to punish those who stole his life."</li>
+        </ul>
+
+        <h3><i class="fa-solid fa-brain"></i> Hidden Motives &amp; Psychological Shifts</h3>
+        <ul class="bullet-list">
+          <li><strong>The satisfaction that brings emptiness:</strong> Each revenge target falls, but instead of fulfilment, Edmond finds a "new emptiness" — the novel's warning that revenge does not heal the original wound.</li>
+          <li><strong>Merceédès's plea as the moral turning point:</strong> Edmond sparing Albert at Mercédès's request is the first time in the entire revenge arc that he chooses mercy over plan. It is evidence that the old Edmond is not entirely dead.</li>
+          <li><strong>The Fernand paradox:</strong> Fernand's destruction is the most personal and most public — but Edmond's victory is hollow because Fernand does not even face him directly; he destroys himself. The Count orchestrates but does not witness confrontation.</li>
+          <li><strong>Saving Valentine:</strong> This act of preservation — protecting an innocent who is collateral damage of his own plan — signals the beginning of Edmond's moral recovery. He is not purely destructive; he still distinguishes innocent from guilty.</li>
+          <li><strong>The self-doubt question:</strong> "Am I the hand of justice, or only another sinner blinded by hatred?" — for the first time, Edmond cannot answer this with his usual self-justification. The question hangs unanswered, marking a psychological crack.</li>
+          <li><strong>Villefort's madness as poetic justice:</strong> Villefort used the law to bury the truth; now truth itself destroys him. His madness is a form of punishment the law could not administer — it comes from within.</li>
+        </ul>
+
+        <h3><i class="fa-solid fa-star"></i> Exam-Ready Micro-Details</h3>
+        <ul class="bullet-list">
+          <li><span class="tag">Caderousse</span> Killed a jeweller while trying to steal a diamond; stabbed by an accomplice; visited by the Count as Abbé Busoni while dying.</li>
+          <li><span class="tag">Caderousse Last Words</span> "You… you are Edmond Dantès!" — recognises the Count before dying.</li>
+          <li><span class="tag">Count's Exit Line</span> "Justice had been served." — said after Caderousse's death.</li>
+          <li><span class="tag">Danglars Method</span> Lent huge sums → manipulated the market → Danglars loses millions → drowning in debts.</li>
+          <li><span class="tag">Villefort's Punishment</span> Not death but destruction of family honour — secrets revealed to newspapers and society.</li>
+          <li><span class="tag">Valentine Poisoned By</span> Her stepmother (Madame de Villefort).</li>
+          <li><span class="tag">Fernand's Crime</span> Betrayed his commander Ali Pasha during the war; sold him to the enemy.</li>
+          <li><span class="tag">Evidence Used</span> Witnesses, letters, and proof presented at a government trial.</li>
+          <li><span class="tag">Albert's Action</span> Challenged the Count to a duel in his father's honour.</li>
+          <li><span class="tag">Mercédès's Request</span> "Edmond, if you ever loved me, spare my son." — the Count spares Albert.</li>
+          <li><span class="tag">Fernand's Fate</span> Shamed, abandoned, dishonoured — shot himself.</li>
+          <li><span class="tag">Self-Doubt Quote</span> "Am I the hand of justice, or only another sinner blinded by hatred?"</li>
+          <li><span class="tag">Valentine Saved</span> Count secretly keeps Valentine alive and hidden so Maximilien can reunite with her.</li>
+          <li><span class="tag">Public Perception</span> Paris divided — Count seen as angel by some, devil by others.</li>
+        </ul>
+      </div>
+
+      <!-- Questions -->
+      <div class="questions-box">
+        <h3><i class="fa-solid fa-lightbulb"></i> Top 5 Critical Thinking Questions — Chapter 10</h3>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">1</span> The Count chooses to destroy Villefort's "family honour" rather than pursue a physical or legal punishment directly. Evaluate why the Count considers this "worse than death," and what this choice reveals about Edmond's understanding of Villefort's psychology.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>Villefort's entire identity is built on public honour — as a prosecutor, his power comes from being seen as righteous and above reproach. Death would end his suffering; dishonour forces him to live while watching everything he built collapse.</li>
+                <li>The punishment fits the crime perfectly: Villefort destroyed Edmond's honour and reputation by accusing him falsely; now the same weapon (public reputation) is used against him.</li>
+                <li>Edmond shows sophisticated psychological insight — he understands his enemy's deepest fear is not death but shame. This is not impulsive revenge; it is precisely engineered to cause maximum suffering.</li>
+                <li>Strong answers note the cosmic irony: Villefort used the machinery of justice (newspapers, trials, public opinion) to destroy Edmond; Edmond uses the same machinery to destroy Villefort.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">2</span> Mercédès's plea — "Edmond, if you ever loved me, spare my son" — is the only moment in Term 2 where Edmond is openly called by his real name by someone from his past. Analyse the psychological significance of this moment and why it causes him to show mercy.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>Being called "Edmond" — his real name — by Mercédès breaks through the Count's armour in a way no other event has. She addresses not the mask but the man beneath it.</li>
+                <li>Her words "if you ever loved me" invoke the most sacred memory of his past life — the love that motivated his original arrest, the love whose loss caused him more pain than prison.</li>
+                <li>Sparing Albert is an act of the old Edmond, not the Count — it shows that beneath all the masks, genuine human emotion survives and can override cold calculation.</li>
+                <li>Strong answers note this is the first break in the Count's plan: Albert was supposed to fight the duel; Edmond's mercy disrupts the controlled sequence of his revenge, foreshadowing the emotional collapse of Chapter 11 and 12.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">3</span> Each act of justice produces "a strange satisfaction" followed by "a new emptiness." Using this pattern, evaluate what the novel is arguing about the psychological limitations of revenge as a life purpose.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>The pattern demonstrates that revenge is a negative goal — it is defined by what it destroys, not what it creates. Each target removed leaves a void because there was nothing being built.</li>
+                <li>"Strange satisfaction" suggests the feeling is not genuine fulfilment but something twisted — pleasure at another's destruction is not happiness; it is merely the temporary silencing of pain.</li>
+                <li>The emptiness grows with each victory, suggesting the revenge plan was always a substitute for genuine healing. Edmond confused destroying enemies with restoring himself.</li>
+                <li>Strong answers connect this to the novel's ultimate moral: peace cannot come from vengeance alone. It can only come from mercy, love, and letting go — themes developed in Chapters 11 and 12.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">4</span> Edmond saves Valentine despite her being the daughter of his enemy Villefort. Analyse how this act complicates the simple narrative of Edmond as an agent of revenge, and what it reveals about his moral code.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>Valentine is innocent — she bears no responsibility for her father's crimes. Edmond's decision to save her proves he has always maintained a distinction between the guilty and the innocent (even if that line sometimes blurs).</li>
+                <li>Saving Valentine is also motivated by his care for Maximilien — son of Morrel, the loyal man Edmond first rewarded. This shows Edmond's moral code is relational: loyalty is inherited across generations.</li>
+                <li>It also demonstrates that Edmond is not purely an agent of destruction — he is simultaneously destroying guilty lives and preserving innocent ones. This dual role makes him a more complex moral figure than a simple villain.</li>
+                <li>Strong answers note the irony: Edmond's plan causes Valentine to be poisoned (as a side effect of exposing Villefort's household), making him indirectly responsible for her suffering — complicating his claim to be an instrument of pure justice.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">5</span> Caderousse recognises Edmond with his dying breath. Evaluate the dramatic and thematic significance of this deathbed recognition. Why does the novel give the first dying enemy this moment of revelation?</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li><strong>Dramatic significance:</strong> It confirms what the reader has known but the characters have not — that the Count is Edmond Dantès. Making Caderousse the first to recognise him creates dramatic irony: the weakest, most passive enemy dies with the greatest knowledge.</li>
+                <li><strong>Thematic significance:</strong> Caderousse's recognition without receiving mercy symbolises the wages of passive complicity. He had the knowledge (witnessed the arrest) but not the courage to act. His final words show he always knew who Edmond was — guilt was his constant companion.</li>
+                <li>The Count's cold exit ("Justice had been served") shows Edmond's emotional detachment is near-complete at this stage — he does not feel triumph, only cold confirmation.</li>
+                <li>Strong answers note that Caderousse's recognition also foreshadows that others will eventually see through the mask — Mercédès has already felt something; the mask is not eternal.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ══════════════════════════════════════════
+         CHAPTER 11: The Fall of the Guilty
+    ══════════════════════════════════════════ -->
+    <section class="chapter-section" id="chapter-11">
+      <div class="chapter-header">
+        <span class="chapter-badge">Chapter 11</span>
+        <h2>The Fall of the Guilty</h2>
+      </div>
+
+      <div class="vocab-banner">
+        <span class="vocab-title">Key Vocab</span>
+        <span>sin (n)</span><span>plot (v)</span><span>despair (n)</span>
+        <span>allies (n)</span><span>spit (v)</span><span>in disgust</span>
+        <span>fiancé (n)</span><span>in secret</span><span>victim (n)</span>
+        <span>stepmother (n)</span><span>purity (n)</span><span>mercy (n)</span>
+        <span>destruction (n)</span><span>debts (n)</span><span>ghosts (n)</span>
+      </div>
+
+      <div class="summary-box">
+
+        <h3><i class="fa-solid fa-timeline"></i> Chronological Event Breakdown</h3>
+        <ul class="bullet-list">
+          <li>The storm Edmond prepared for years now sweeps through Paris — each enemy faces the weight of their own sins.</li>
+          <li><strong>Danglars's Complete Ruin:</strong> Danglars, whose greed was encouraged by the Count, has finally reached the <span class="highlight">bottom of his ruin</span>.</li>
+          <li>In despair, Danglars tries to <span class="highlight">escape Paris with what little gold he still possesses</span>, fleeing toward Italy.</li>
+          <li>His flight ends in Italy where he falls into the hands of the <span class="highlight">Count's allies</span>.</li>
+          <li>They <span class="highlight">rob him of everything</span>; he is kept prisoner and <span class="highlight">starved for days</span> until his pride completely breaks.</li>
+          <li>When the Count appears before him, Danglars <span class="highlight">falls to his knees</span>, crying: "Who are you?"</li>
+          <li>The Count replies: <span class="highlight">"I am Edmond Dantès — the man you sent to die in prison."</span></li>
+          <li>Danglars weeps and begs: <span class="highlight">"Spare me, at least my life!"</span></li>
+          <li>The Count's verdict: <span class="highlight">"I will not kill you. Your punishment is to live — empty, dishonoured, and alone."</span></li>
+          <li><strong>Villefort's Madness and Despair:</strong> Villefort was destroyed by ambition — the Count revealed every secret of his past.</li>
+          <li>The crimes of his <span class="highlight">second wife (Madame de Villefort)</span> and the <span class="highlight">poisonings in his house</span> all become public knowledge.</li>
+          <li>The once-proud prosecutor stands in court — pale and broken; society <span class="highlight">spits his name in disgust</span>.</li>
+          <li>When Villefort returns home, he finds his worst punishment: his wife has <span class="highlight">poisoned herself and their young son</span>.</li>
+          <li>Only Valentine — whom the Count had secretly saved — remains alive.</li>
+          <li><span class="highlight">Madness overcomes Villefort</span>; he wanders his ruined house speaking to ghosts; his brilliant mind collapses under the weight of guilt.</li>
+          <li><strong>Mercédès and Albert:</strong> Mercédès has lost her husband to shame and death; her son Albert is nearly ruined.</li>
+          <li>In the mysterious Count she finally <span class="highlight">recognises her lost love</span>.</li>
+          <li>One evening she visits him in secret: <span class="highlight">"Edmond, have you found peace in your revenge?"</span></li>
+          <li>The Count's face hardens: <span class="highlight">"Peace? No. I have seen justice done."</span></li>
+          <li>Mercédès replies: <span class="highlight">"Justice without mercy is only another kind of cruelty. Do not let hatred destroy what is left of your heart."</span></li>
+          <li><strong>Maximilien and Valentine — A Different Justice:</strong> While his enemies fall, Edmond finds unexpected hope in the young lovers Maximilien Morrel and Valentine Villefort.</li>
+          <li>Maximilien — son of loyal Morrel — represents loyalty and honour; Valentine — innocent victim of her stepmother's poison — represents purity.</li>
+          <li>Believing Valentine dead, Maximilien <span class="highlight">prepares to kill himself in grief</span>.</li>
+          <li>On the appointed day, Edmond reveals the truth: <span class="highlight">Valentine is alive</span>; he had hidden her until the danger passed.</li>
+          <li>When Maximilien sees her alive, he <span class="highlight">falls to his knees overcome with joy</span>.</li>
+          <li>For the first time, <span class="highlight">Edmond smiles — not the cold smile of revenge, but the warm smile of hope</span>.</li>
+          <li><strong>The Last Visit to Mercédès:</strong> Before leaving Paris, Edmond visits Mercédès one final time. She lives in quiet poverty with her son Albert.</li>
+          <li>He offers: <span class="highlight">"I cannot give you back the years we lost, but I can give you the fortune Fernand left behind."</span></li>
+          <li>Mercédès shakes her head: <span class="highlight">"I need no fortune. I only wish you peace, Edmond."</span></li>
+          <li><span class="highlight">Her forgiveness breaks through the walls of anger around his heart.</span></li>
+          <li>Edmond also offers Albert Fernand's fortune, advising him to use it to <span class="highlight">"build a new life, a life of honour."</span></li>
+        </ul>
+
+        <h3><i class="fa-solid fa-brain"></i> Hidden Motives &amp; Psychological Shifts</h3>
+        <ul class="bullet-list">
+          <li><strong>Danglars's punishment as an act of mercy?</strong> Edmond chooses not to kill Danglars but to make him live empty and alone. This is simultaneously crueller than death (prolonged suffering) and more merciful (life is preserved). It reveals Edmond's growing ambivalence about his role.</li>
+          <li><strong>Villefort destroys himself:</strong> Edmond arranged the conditions; Villefort's wife and household imploded through their own corruption. Edmond is again the architect, not the executioner — his detachment is almost complete.</li>
+          <li><strong>Mercédès as the mirror of his soul:</strong> Her question "Have you found peace?" forces Edmond to answer honestly for the first time. His answer — "No" — is the most significant admission of the entire novel. It confirms the emptiness he feared.</li>
+          <li><strong>"Justice without mercy is cruelty":</strong> This is the novel's central moral argument, delivered by Mercédès. It reframes everything Edmond has done and plants the seed of his final transformation.</li>
+          <li><strong>The warm smile of hope:</strong> When Edmond reunites Maximilien with Valentine, he experiences genuine human joy for the first time since his imprisonment. This is the emotional turning point of his arc — not the revenge, but the act of restoration.</li>
+          <li><strong>Mercédès refusing the fortune:</strong> Her rejection of material comfort and her wish only for his peace is the most powerful moral statement in the chapter. It forces Edmond to confront that love, not justice, is the highest currency.</li>
+        </ul>
+
+        <h3><i class="fa-solid fa-star"></i> Exam-Ready Micro-Details</h3>
+        <ul class="bullet-list">
+          <li><span class="tag">Danglars Route</span> Tried to escape to Italy → caught by Count's allies → starved for days → knelt before the Count.</li>
+          <li><span class="tag">Danglars Revelation</span> Count identifies himself: "I am Edmond Dantès — the man you sent to die in prison."</li>
+          <li><span class="tag">Danglars's Punishment</span> "Live — empty, dishonoured, and alone." — not killed.</li>
+          <li><span class="tag">Villefort's Wife</span> Poisoned herself and their young son when her crimes were exposed.</li>
+          <li><span class="tag">Villefort's Fate</span> Madness — wanders house speaking to ghosts; mind collapses under guilt.</li>
+          <li><span class="tag">Mercédès's Question</span> "Edmond, have you found peace in your revenge?"</li>
+          <li><span class="tag">Count's Answer</span> "Peace? No. I have seen justice done."</li>
+          <li><span class="tag">Mercédès's Key Quote</span> "Justice without mercy is only another kind of cruelty."</li>
+          <li><span class="tag">Maximilien's Action</span> Prepared to kill himself, believing Valentine dead.</li>
+          <li><span class="tag">Warm Smile</span> First warm smile of the novel — when Edmond reveals Valentine is alive to Maximilien.</li>
+          <li><span class="tag">Mercédès Refuses Fortune</span> "I need no fortune. I only wish you peace, Edmond."</li>
+          <li><span class="tag">Albert's Advice</span> Edmond gives Albert Fernand's fortune; advises "build a new life, a life of honour."</li>
+          <li><span class="tag">Forgiveness Effect</span> Mercédès's forgiveness "breaks through the walls of anger around his heart."</li>
+        </ul>
+      </div>
+
+      <!-- Questions -->
+      <div class="questions-box">
+        <h3><i class="fa-solid fa-lightbulb"></i> Top 5 Critical Thinking Questions — Chapter 11</h3>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">1</span> Edmond tells Danglars: "Your punishment is to live — empty, dishonoured, and alone." Evaluate whether this is merciful or more cruel than execution, and what this verdict reveals about how Edmond's concept of justice has evolved across the chapters.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li><strong>More cruel argument:</strong> Death ends suffering; living empty and dishonoured means endless suffering without resolution. Danglars must wake each day stripped of everything that defined his identity (wealth, reputation). This is psychological torture prolonged indefinitely.</li>
+                <li><strong>More merciful argument:</strong> Edmond preserves a human life. He has chosen not to become a killer. This suggests a moral line he will not cross, even against his worst enemies.</li>
+                <li><strong>Evolution of justice concept:</strong> Early Edmond wanted revenge (physical destruction); by Chapter 11, he wants something more precise — for each enemy to face the specific consequence of their specific sin. Danglars sinned through greed → he loses his wealth and is left "alone."</li>
+                <li>Strong answers note this also prevents Edmond from becoming a murderer — preserving his own self-image as an instrument of justice rather than an executioner.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">2</span> Mercédès delivers the line: "Justice without mercy is only another kind of cruelty." Evaluate this statement as the moral thesis of the entire novel, and assess whether the evidence of Chapters 7–11 supports or contradicts it.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>The statement is the novel's central moral argument — Edmond's entire arc is a test of this thesis. He pursued what he called justice; Mercédès now argues it was merely organised cruelty.</li>
+                <li><strong>Supporting evidence (statement is true):</strong> Each act of revenge produced emptiness rather than peace. Valentine was nearly killed as collateral damage. Albert, an innocent young man, nearly died in a duel. Edmond himself admits "No" when asked if he found peace.</li>
+                <li><strong>Contradicting evidence (justice had value):</strong> Fernand's treason was real; Villefort's corruption was real; Danglars's betrayal was real. Their punishments prevented them from continuing to harm others. Without Edmond's intervention, these injustices would never have been corrected.</li>
+                <li>Strong answers present a balanced conclusion: the statement is partly true — Edmond's justice lacked mercy and therefore caused collateral harm. But his enemies did deserve punishment. The flaw was in the method, not the goal.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">3</span> The chapter describes Edmond's first "warm smile of hope" when he reunites Maximilien with Valentine. Analyse why this act of restoration — rather than any act of revenge — produces genuine joy, and what this reveals about what truly motivates Edmond beneath the Count's mask.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>Reunion and restoration mirror Edmond's own lost story — he and Mercédès were separated by betrayal; Maximilien and Valentine are reunited by Edmond's intervention. Helping them succeed where he failed is a form of vicarious healing.</li>
+                <li>Creation produces joy; destruction produces emptiness. The warm smile confirms that the "real" Edmond — beneath all the masks — is still capable of love, generosity, and genuine human emotion.</li>
+                <li>It also suggests Edmond's true motivation was never purely revenge but justice defined as restoring rightness to the world — rewarding loyalty (Morrel's son) is the natural extension of the same code that drove him to punish betrayal.</li>
+                <li>Strong answers note this smile foreshadows the ending: Edmond's redemption will come not from completing his revenge list but from acts of love and restoration.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">4</span> Villefort loses his wife, his son (poisoned), and his sanity — but the Count did not personally execute any of these events. Critically evaluate Edmond's moral responsibility for Villefort's total collapse, including the deaths of innocent family members.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li><strong>Edmond is responsible because:</strong> He deliberately exposed Villefort's secrets knowing it would destabilise the household. He was the architect of the collapse, even if not the direct agent. The madame's poisonings and suicide are a foreseeable consequence of the family's criminal exposure — Edmond created the conditions.</li>
+                <li><strong>Edmond is not fully responsible because:</strong> Madame de Villefort made her own murderous choices independently. The young son's death is the direct result of his mother's actions, not Edmond's plan. Edmond specifically saves Valentine, demonstrating he distinguishes innocent from guilty.</li>
+                <li>The novel presents this ambiguity deliberately — Edmond's plan has "splash damage" that harms innocents. This is the clearest evidence that his revenge was imperfect justice.</li>
+                <li>Strong answers will argue Edmond bears partial moral responsibility — the architect of a building collapse cannot fully blame the building materials.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">5</span> Mercédès refuses the fortune Edmond offers, saying only "I wish you peace." Compare this response to what Edmond expected or hoped for from this meeting, and evaluate what her refusal reveals about the limits of wealth as a form of atonement.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>Edmond's offer of Fernand's fortune reflects his belief system — throughout Term 2, wealth has been his primary tool and weapon. Offering money is the most generous act he knows how to perform.</li>
+                <li>Mercédès's refusal exposes the limitation of this worldview: some wounds cannot be healed with money. What was taken from her (years, love, youth, peace) has no financial equivalent.</li>
+                <li>"I only wish you peace" is more devastating than any accusation — it reframes the entire revenge project as something that has left Edmond more broken than his enemies. She does not pity herself; she pities him.</li>
+                <li>Strong answers note this is the moment Edmond's internal transformation truly begins — her forgiveness "breaks through the walls of anger," suggesting that mercy, not money, is the key to healing.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ══════════════════════════════════════════
+         CHAPTER 12: A New Dawn
+    ══════════════════════════════════════════ -->
+    <section class="chapter-section" id="chapter-12">
+      <div class="chapter-header">
+        <span class="chapter-badge">Chapter 12</span>
+        <h2>A New Dawn</h2>
+      </div>
+
+      <div class="vocab-banner">
+        <span class="vocab-title">Key Vocab</span>
+        <span>lifeless (adj)</span><span>gems (n)</span><span>bow (v)</span>
+        <span>bury (v)</span><span>chain (v)</span><span>fortune (n)</span>
+        <span>board (v)</span><span>ashes (n)</span><span>on the horizon</span>
+        <span>dawn (n)</span><span>triumph (n)</span><span>forgiveness (n)</span>
+        <span>peace (n)</span><span>wisdom (n)</span><span>hope (n)</span>
+      </div>
+
+      <div class="summary-box">
+
+        <h3><i class="fa-solid fa-timeline"></i> Chronological Event Breakdown</h3>
+        <ul class="bullet-list">
+          <li>The storm has passed: Paris no longer whispers about the Count of Monte Cristo. His enemies are destroyed — their power and pride <span class="highlight">reduced to dust</span>.</li>
+          <li>Yet Edmond Dantès <span class="highlight">feels no triumph</span> in his heart.</li>
+          <li><strong>The Empty Victory:</strong> In his luxurious house, Edmond sits alone surrounded by treasures — gems, gold, works of art collected from across the world. Yet <span class="highlight">all seems lifeless</span>.</li>
+          <li>He thinks of his father, of Mercédès, of the sailor he once was. He whispers to himself: <span class="highlight">"Have I killed that man forever?"</span></li>
+          <li><strong>A Farewell to Mercédès:</strong> One morning, Edmond visits Mercédès one last time; she now lives quietly in a <span class="highlight">small house by the sea</span> with her son Albert.</li>
+          <li>She says to him: <span class="highlight">"You still carry the man I once loved, but he is buried beneath anger."</span></li>
+          <li>Edmond bows his head: <span class="highlight">"I have punished those who betrayed me, but I do not feel free. Instead, I feel more chained than ever."</span></li>
+          <li>She urges: <span class="highlight">"Then let go of hatred. You cannot bring back the past, but you can still choose the future."</span></li>
+          <li><strong>A Gift of Love:</strong> Before leaving, Edmond gives <span class="highlight">Albert the fortune of his father Fernand</span>: "Use it to build a new life, a life of honour."</li>
+          <li>Albert swears to live with courage and honesty. <span class="highlight">Mercédès thanks Edmond with silent tears.</span></li>
+          <li><strong>The Lovers' Reward:</strong> Edmond's last act of kindness is for Maximilien Morrel and Valentine Villefort — he had saved them both (Valentine from poison, Maximilien from despair).</li>
+          <li>He brings them to <span class="highlight">the island of Monte Cristo itself</span> — in gardens filled with sunlight, he reveals the full truth.</li>
+          <li>He says to them: <span class="highlight">"You were the light that saved me from darkness. Through your love, I have learned that mercy is greater than revenge."</span></li>
+          <li>On the island, Edmond makes his <span class="highlight">final decision</span>: he gives them the entire <span class="highlight">Fortune of Monte Cristo</span>.</li>
+          <li>His final words to them: <span class="highlight">"The fortune of Monte Cristo will be yours. Gold has no meaning without love, and revenge brings no peace. Only freedom remains. Wait and hope."</span></li>
+          <li><strong>Sailing into the Unknown:</strong> Edmond boards his ship — the <span class="highlight">Yacht of Monte Cristo</span>.</li>
+          <li>With him is <span class="highlight">Haydée</span>, the daughter of Ali Pasha, whom he had once saved from slavery.</li>
+          <li>As the sails catch the wind, Edmond turns to Haydée: <span class="highlight">"Haydée, I have nothing left but you. Will you walk with me into this new life?"</span></li>
+          <li>She answers with quiet certainty: <span class="highlight">"Forever."</span></li>
+          <li>Together they sail away — leaving behind the prisons of the past, the ruins of Paris, the ashes of revenge.</li>
+          <li>The sun rises on the horizon, <span class="highlight">bright and full of promise</span>. For the first time in decades, <span class="highlight">Edmond Dantès feels truly free</span>.</li>
+        </ul>
+
+        <h3><i class="fa-solid fa-brain"></i> Hidden Motives &amp; Psychological Shifts</h3>
+        <ul class="bullet-list">
+          <li><strong>The hollow throne:</strong> Surrounded by treasures that represent his entire life's project, Edmond feels nothing. This is the definitive answer to his revenge narrative — it could not give him what he truly needed.</li>
+          <li><strong>"I feel more chained than ever":</strong> This admission to Mercédès is the most honest thing Edmond has said since his imprisonment. He recognises that anger has become its own prison — the chain Faria warned him about years earlier.</li>
+          <li><strong>Mercédès as the path to freedom:</strong> She does not forgive him by granting him what he wants; she forgives him by releasing him from obligation. Her "silent tears" are not of grief but of acceptance — she lets the past be past.</li>
+          <li><strong>Giving away the fortune as renunciation:</strong> Giving Maximilien and Valentine the Monte Cristo fortune is not generosity — it is liberation. He is literally letting go of the object that defined his power for a decade. Without the treasure, the Count of Monte Cristo ceases to exist.</li>
+          <li><strong>"Mercy is greater than revenge":</strong> This is Edmond's own admission — completing the moral argument of the novel. He arrives at the conclusion through lived experience, not instruction.</li>
+          <li><strong>Haydée as new beginning:</strong> Haydée represents a relationship built on mutual rescue, not romantic idealism. Their connection is free from the ghosts of Mercédès and the past. Choosing her is choosing the future.</li>
+          <li><strong>"Wait and hope":</strong> The novel's closing philosophy — after all the suffering and darkness, the final message is patient optimism. These two words encapsulate the entire moral journey.</li>
+          <li><strong>True freedom:</strong> Edmond feels "truly free" not after completing his revenge (which produced emptiness) but after relinquishing it (the fortune, the anger, the mask). Freedom was always an internal state, not an external achievement.</li>
+        </ul>
+
+        <h3><i class="fa-solid fa-star"></i> Exam-Ready Micro-Details</h3>
+        <ul class="bullet-list">
+          <li><span class="tag">Key Quote</span> "Have I killed that man forever?" — Edmond's question about his lost self.</li>
+          <li><span class="tag">Key Quote</span> Mercédès: "You still carry the man I once loved, but he is buried beneath anger."</li>
+          <li><span class="tag">Key Quote</span> Edmond: "I feel more chained than ever." — admission to Mercédès.</li>
+          <li><span class="tag">Key Quote</span> "Let go of hatred. You cannot bring back the past, but you can still choose the future." — Mercédès's advice.</li>
+          <li><span class="tag">Key Quote</span> "Gold has no meaning without love, and revenge brings no peace. Only freedom remains. Wait and hope."</li>
+          <li><span class="tag">Key Quote</span> "Through your love, I have learned that mercy is greater than revenge."</li>
+          <li><span class="tag">Haydée</span> Daughter of Ali Pasha; Edmond saved her from slavery; joins him on his new life's journey; answers "Forever."</li>
+          <li><span class="tag">Fortune Given To</span> Maximilien Morrel and Valentine Villefort — the entire Fortune of Monte Cristo.</li>
+          <li><span class="tag">Albert's Gift</span> Fernand's fortune — with instruction to build a life of honour.</li>
+          <li><span class="tag">Final Setting</span> The island of Monte Cristo (where he reveals truth to the lovers); then sets sail on the Yacht of Monte Cristo.</li>
+          <li><span class="tag">Mercédès's Response</span> Silent tears — thanking Edmond without words.</li>
+          <li><span class="tag">Ship Name</span> The Yacht of Monte Cristo.</li>
+          <li><span class="tag">Final Feeling</span> "For the first time in decades, Edmond Dantès felt truly free."</li>
+          <li><span class="tag">Mercédès Lives</span> In a small house by the sea with son Albert, in quiet poverty.</li>
+        </ul>
+      </div>
+
+      <!-- Questions -->
+      <div class="questions-box">
+        <h3><i class="fa-solid fa-lightbulb"></i> Top 5 Critical Thinking Questions — Chapter 12</h3>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">1</span> Edmond gives away the entire Fortune of Monte Cristo to Maximilien and Valentine. Evaluate this act as the novel's ultimate symbolic gesture. What is being surrendered, what is being affirmed, and why is this action necessary for Edmond's genuine liberation?</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li><strong>What is surrendered:</strong> The treasure is the source of the Count of Monte Cristo's power — giving it away destroys the Count as an identity. Without the fortune, there is no Count; only Edmond. This is a form of suicide of the revenge persona.</li>
+                <li><strong>What is affirmed:</strong> That love and human connection are the only meaningful wealth. Maximilien and Valentine represent the world Edmond was denied — youth, love, future. Giving them his fortune is giving them the life he could not have.</li>
+                <li><strong>Why necessary for liberation:</strong> Edmond himself stated "I feel more chained than ever." The fortune was the chain — it was the ongoing reason to remain the Count, to remain defined by the past. Relinquishing it severs that chain.</li>
+                <li>Strong answers reference his final words: "Gold has no meaning without love" — this is his personal confession that wealth without love was always empty.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">2</span> Edmond admits to Mercédès: "I have punished those who betrayed me, but I do not feel free. Instead, I feel more chained than ever." Using evidence from across all six chapters, explain why Edmond feels more imprisoned after his revenge than before.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li>From Chapter 7 onward, Edmond's entire existence — his relationships, his identities, his daily life — was subordinated to the revenge plan. Every friendship, every kindness, every moment was calculated. He had no life outside the plan.</li>
+                <li>Each completed revenge produced "a new emptiness" (Ch 10) rather than fulfilment. The anticipation of revenge was the only thing filling the void left by his destroyed old life; completion revealed the void again.</li>
+                <li>His heart had become "a prisoner of revenge" (Ch 9) — the chain was emotional, not physical. Completing the plan does not remove the emotional chain; only relinquishing the anger does.</li>
+                <li>Strong answers may draw on Faria's warning (Chs 7-8): Faria foresaw exactly this — that hatred would imprison Edmond more completely than Château d'If. The entire novel is the proof of Faria's wisdom.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">3</span> The novel's concluding message is distilled in two words: "Wait and hope." Evaluate these words as the novel's central philosophical statement, and explain how Edmond's entire journey has been a demonstration of this principle — both in its application and its misapplication.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li><strong>"Wait":</strong> Throughout Chapters 7-10, Edmond's greatest strategic virtue was patience. He waited years before striking. The positive application of "wait" is disciplined preparation; the misapplication was waiting for revenge rather than for peace.</li>
+                <li><strong>"Hope":</strong> The young Edmond had hope — for marriage, captaincy, his father. Prison destroyed it. The revenge plan replaced hope with purpose. Chapter 12 invites hope again — but hope for a new future, not restoration of the old one.</li>
+                <li>The words are given to Maximilien and Valentine — the next generation. They represent uncorrupted hope. Edmond can no longer hope for himself in the way they can; his gift is to enable their hope while choosing his own.</li>
+                <li>Strong answers note "Wait and hope" is also a moral instruction: do not take fate into your own hands violently; have faith that justice will come. This is the wisdom Edmond failed to practice but finally preaches.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">4</span> Haydée answers Edmond's question with a single word: "Forever." Analyse the significance of this choice of companion for Edmond's new life. Why is Haydée the appropriate partner, whereas Mercédès is not, at this point in Edmond's journey?</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li><strong>Mercédès belongs to the past:</strong> She is irrevocably linked to the old Edmond, to Fernand, to the betrayal, to everything the Count has just symbolically buried. To return to Mercédès would be to return to the past Edmond is finally releasing.</li>
+                <li><strong>Haydée belongs to the present and future:</strong> Their relationship was built during the Count's era — she knows him as the Count and as the man beneath. There is no ghost of the young sailor between them.</li>
+                <li><strong>Mutual rescue:</strong> Edmond saved Haydée from slavery; she, through her presence and loyalty, helped save him from the complete corruption of his soul. Their bond is founded on rescue rather than romantic idealism.</li>
+                <li>Strong answers note that Haydée's background (daughter of Ali Pasha, whose betrayal by Fernand was part of Edmond's case) also symbolically closes the Fernand chapter — Haydée is both a victim of the same betrayal chain and a symbol of its resolution.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="question-item">
+          <div class="question-label"><span class="q-num">5</span> Critically evaluate whether Edmond Dantès achieves genuine redemption by the end of Chapter 12, or whether the novel merely presents an incomplete moral journey. Use specific evidence from Chapters 7-12 to support your argument.</div>
+          <details class="answer-accordion">
+            <summary>View Answer &amp; Rubric</summary>
+            <div class="answer-body">
+              <strong>Perfect answer must include:</strong>
+              <ul>
+                <li><strong>Evidence for genuine redemption:</strong> He admits "I feel more chained than ever" — genuine self-awareness. He gives away his fortune — material renunciation. He spares Albert (mercy). He saves Valentine (protection of innocents). He accepts Mercédès's wisdom. He says "mercy is greater than revenge." He sails toward a new future rather than clinging to the past.</li>
+                <li><strong>Evidence for incomplete redemption:</strong> He never publicly atones for collateral damage (Valentine's near-death, the young son Villefort lost). He does not seek forgiveness from those he harmed as the Count. His departure with Haydée could be read as escape rather than transformation.</li>
+                <li><strong>Balanced conclusion:</strong> Edmond achieves personal liberation — freedom from the prison of revenge — but not full moral redemption in a social sense. He heals himself but does not fully repair the damage his plan caused to innocents.</li>
+                <li>Strong answers will present a nuanced position and acknowledge that the novel is ambiguous by design: the "warm smile" and the sunrise suggest hope, not certainty. Edmond's journey ends not with completion but with possibility.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ══════════════════════════════════════════
+         CHARACTER ENCYCLOPEDIA
+    ══════════════════════════════════════════ -->
+    <section class="characters-section" id="characters">
+      <div class="section-header">
+        <h2>⚔️ Character Encyclopedia — Term 2</h2>
+        <p>Every character who appears in Chapters 7–12, categorised by role and significance.</p>
+      </div>
+
+      <!-- TIER 1 -->
+      <div class="tier-label tier-1"><i class="fa-solid fa-crown"></i> TIER 1 — Masterminds &amp; Prime Targets</div>
+      <div class="char-grid">
+
+        <div class="char-card">
+          <h4>Edmond Dantès / The Count of Monte Cristo</h4>
+          <div class="char-role">Protagonist · Mastermind · Avenger</div>
+          <ul class="bullet-list">
+            <li>Escapes Château d'If; works under false names on ships to stay hidden.</li>
+            <li>Joins smugglers sailing between Italy and Corsica; gains freedom of movement.</li>
+            <li>Discovers the Spada treasure on Monte Cristo island; declares himself the Count.</li>
+            <li>Returns to Marseille in disguise; discovers father dead of starvation; Mercédès married Fernand.</li>
+            <li>Secretly saves Morrel's shipping company — his first act of rewarding loyalty.</li>
+            <li>Travels Europe; buys jewels, fine clothes, a yacht; studies noble manners.</li>
+            <li>Distributes fortune across European banks; forges noble ancestry documents.</li>
+            <li>Creates three personas: Count / Abbé Busoni / Lord Wilmore.</li>
+            <li>Arrives in Paris; rents mansion on Champs-Élysées; becomes a social phenomenon.</li>
+            <li>Lends vast sums to Danglars; manipulates market to ruin him financially.</li>
+            <li>Visits Caderousse as Abbé Busoni; decides not to punish him directly.</li>
+            <li>Reveals Fernand's betrayal of Ali Pasha at government trial; Fernand shoots himself.</li>
+            <li>Unmasks Villefort's corruption; publishes secrets; Villefort goes mad.</li>
+            <li>Witnesses Caderousse's death; delivers cold verdict: "Justice had been served."</li>
+            <li>Spares Albert at Mercédès's plea — the first act of mercy disrupting his plan.</li>
+            <li>Saves Valentine from poison; hides her for Maximilien.</li>
+            <li>Reveals Valentine alive; smiles his first warm smile of the novel.</li>
+            <li>Gives Albert Fernand's fortune; gives Maximilien and Valentine the Monte Cristo fortune.</li>
+            <li>Admits to Mercédès: "I feel more chained than ever."</li>
+            <li>Sails away with Haydée on the Yacht of Monte Cristo; feels truly free for the first time.</li>
+          </ul>
+        </div>
+
+        <div class="char-card">
+          <h4>Fernand Mondego / Count de Morcerf</h4>
+          <div class="char-role">Antagonist · False Friend · Traitor</div>
+          <ul class="bullet-list">
+            <li>By Term 2 has risen to become <strong>Count de Morcerf</strong> — respected soldier and politician.</li>
+            <li>Married Mercédès; lives in a fine house; considered a hero by Paris society.</li>
+            <li>Edmond's most personally painful enemy — stole his fiancée and replaced him in his own life.</li>
+            <li>His wartime crime exposed: he betrayed his commander <strong>Ali Pasha</strong> during the war, selling him to the enemy.</li>
+            <li>Count gathers witnesses, letters, and proof; government trial exposes him publicly.</li>
+            <li>Once celebrated as a hero — now branded a traitor; Paris gasps in horror.</li>
+            <li>Son Albert challenges the Count to a duel; Mercédès begs for mercy.</li>
+            <li>Shamed, abandoned, dishonoured — <strong>shoots himself</strong>.</li>
+            <li>His fortune left behind is eventually given to Albert by the Count.</li>
+          </ul>
+        </div>
+
+        <div class="char-card">
+          <h4>Danglars</h4>
+          <div class="char-role">Antagonist · Greedy Banker · Envious Clerk</div>
+          <ul class="bullet-list">
+            <li>By Term 2, the jealous ship clerk has become a <strong>wealthy banker</strong> — proud and among Paris's richest.</li>
+            <li>The Count lends him enormous sums → makes him greedy and careless → manipulates the market.</li>
+            <li>At dinner parties, the Count praises his "wisdom" while secretly guiding him toward ruin.</li>
+            <li>Danglars loses millions; finds himself <strong>drowning in debts</strong>.</li>
+            <li>In despair, tries to escape to Italy with remaining gold.</li>
+            <li>Falls into the hands of the Count's allies in Italy; robbed of everything.</li>
+            <li>Starved for days until his pride breaks; falls to his knees before the Count.</li>
+            <li>The Count reveals his identity: "I am Edmond Dantès."</li>
+            <li>Danglars weeps, begs for his life; the Count refuses to kill him.</li>
+            <li>Sentenced to live "empty, dishonoured, and alone."</li>
+          </ul>
+        </div>
+
+        <div class="char-card">
+          <h4>Villefort</h4>
+          <div class="char-role">Antagonist · Corrupt Prosecutor · Fallen Judge</div>
+          <ul class="bullet-list">
+            <li>By Term 2, the corrupt prosecutor who sent Edmond to prison has risen high in the legal world with influence and honour.</li>
+            <li>The Count's punishment for him: not death but destruction of <strong>family honour</strong>.</li>
+            <li>Through careful investigation, the Count uncovers Villefort's darkest secrets.</li>
+            <li>Crimes revealed to society through newspapers; reputation slowly collapses.</li>
+            <li>His second wife (Madame de Villefort) poisons Valentine (his daughter) and others in the household.</li>
+            <li>Stands in court pale and broken; society spits his name in disgust.</li>
+            <li>Returns home to find his wife has poisoned herself and their young son.</li>
+            <li>Only Valentine survives — secretly saved by the Count.</li>
+            <li><strong>Goes mad</strong> — wanders the house speaking to ghosts; his brilliant mind collapses under guilt.</li>
+            <li>A man who used law as a weapon is ultimately destroyed by the truth law should always serve.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TIER 2 -->
+      <div class="tier-label tier-2"><i class="fa-solid fa-people-group"></i> TIER 2 — Catalysts &amp; Collateral</div>
+      <div class="char-grid">
+
+        <div class="char-card">
+          <h4>Mercédès (Madame de Morcerf)</h4>
+          <div class="char-role">Catalyst · Moral Voice · Lost Love</div>
+          <ul class="bullet-list">
+            <li>By Term 2 she is the wife of Fernand — Madame de Morcerf; respected in Parisian society.</li>
+            <li>When she first sees the Count, feels a "strange pain" — his face seems familiar; 24 years hide the sailor she loved.</li>
+            <li>Stands pale in the courtroom as Fernand's crimes are read aloud.</li>
+            <li>Begs the Count to spare their son Albert: "Edmond, if you ever loved me, spare my son."</li>
+            <li>After Fernand's suicide, lives in quiet poverty by the sea with Albert.</li>
+            <li>Visits the Count in secret in Chapter 11: "Have you found peace in your revenge?"</li>
+            <li>Delivers the novel's moral thesis: "Justice without mercy is only another kind of cruelty."</li>
+            <li>Refuses Edmond's offer of Fernand's fortune: "I need no fortune. I only wish you peace, Edmond."</li>
+            <li>Her forgiveness "breaks through the walls of anger around his heart."</li>
+            <li>In Chapter 12, tells him: "You still carry the man I loved, but he is buried beneath anger."</li>
+            <li>Her advice: "Let go of hatred. You can still choose the future."</li>
+            <li>Thanks Edmond with silent tears when he gives Albert the fortune.</li>
+          </ul>
+        </div>
+
+        <div class="char-card">
+          <h4>Maximilien Morrel</h4>
+          <div class="char-role">Catalyst · Symbol of Loyalty · Young Hero</div>
+          <ul class="bullet-list">
+            <li>Son of Monsieur Morrel — the kind ship-owner who trusted Edmond and whom Edmond secretly saved.</li>
+            <li>Edmond watches over Maximilien from the shadows as a "silent guardian" throughout Term 2.</li>
+            <li>The Count secretly helps him throughout — supporting him financially.</li>
+            <li>Falls deeply in love with Valentine Villefort.</li>
+            <li>When he believes Valentine is dead (poisoned), prepares to <strong>kill himself in grief</strong>.</li>
+            <li>On the appointed day, the Count reveals the truth: Valentine is alive.</li>
+            <li>Falls to his knees in overwhelming joy.</li>
+            <li>His and Valentine's love is what prompts Edmond's first genuine warm smile.</li>
+            <li>Receives the entire Fortune of Monte Cristo from Edmond in Chapter 12.</li>
+            <li>Brought to Monte Cristo island; hears Edmond's final wisdom: "mercy is greater than revenge."</li>
+            <li>Represents the next generation of hope — the embodiment of loyalty rewarded.</li>
+          </ul>
+        </div>
+
+        <div class="char-card">
+          <h4>Valentine Villefort</h4>
+          <div class="char-role">Innocent Victim · Symbol of Purity</div>
+          <ul class="bullet-list">
+            <li>Daughter of Villefort — innocent of her father's crimes.</li>
+            <li>Falls in love with Maximilien Morrel (forbidden by family differences in status).</li>
+            <li>Poisoned by her own stepmother (Madame de Villefort) — collateral damage of her family's corruption.</li>
+            <li>The Count secretly saves her — keeps her alive and hidden as the danger passes.</li>
+            <li>Her "death" drives Maximilien to the brink of suicide.</li>
+            <li>Revealed alive by the Count on the appointed day — reunion with Maximilien.</li>
+            <li>Brought to Monte Cristo island; receives Edmond's fortune alongside Maximilien.</li>
+            <li>Represents the innocence that Edmond's plan endangered but ultimately protected.</li>
+            <li>Her survival is the clearest evidence that Edmond still distinguished innocent from guilty.</li>
+          </ul>
+        </div>
+
+        <div class="char-card">
+          <h4>Abbé Faria (as Memory &amp; Influence)</h4>
+          <div class="char-role">Moral Conscience · Mentor Figure (Posthumous)</div>
+          <ul class="bullet-list">
+            <li>Though dead before Term 2 begins, Faria's voice appears repeatedly as Edmond's moral memory.</li>
+            <li>Chapter 7: "Do not let hatred destroy you." — first remembered warning.</li>
+            <li>Chapter 8: "Be careful, Edmond. Do not let hatred eat your heart." — second remembered warning.</li>
+            <li>He gave Edmond two gifts: the treasure of the Spada family (material) and the moral warning against hatred (spiritual).</li>
+            <li>Edmond uses the material gift fully but repeatedly ignores the spiritual one — the central tragic irony of his arc.</li>
+            <li>Faria's wisdom is ultimately vindicated in Chapter 12 when Edmond realises "mercy is greater than revenge" — the very lesson Faria tried to teach.</li>
+            <li>Functions as the novel's voice of reason and compassion against the Count's increasingly cold worldview.</li>
+          </ul>
+        </div>
+
+        <div class="char-card">
+          <h4>Caderousse</h4>
+          <div class="char-role">Catalyst · Passive Accomplice · Cautionary Figure</div>
+          <ul class="bullet-list">
+            <li>The neighbour who witnessed Edmond's arrest and did nothing to stop it — chose selfishness over justice.</li>
+            <li>By Term 2, has fallen into misery — lives as a greedy innkeeper and criminal.</li>
+            <li>The Count (as Abbé Busoni) visits him in Chapter 9; Caderousse confesses he witnessed the arrest and stayed silent.</li>
+            <li>Edmond decides not to punish him directly — believes "his own choices will bring his ruin."</li>
+            <li>In Chapter 10, Caderousse attempts to steal a diamond from a jeweller — kills the jeweller.</li>
+            <li>Stabbed by an accomplice while trying to escape.</li>
+            <li>The Count (as Abbé Busoni) visits him on his deathbed; says: "Your greed destroyed you, Caderousse."</li>
+            <li>With his last breath, recognises Edmond: "You… you are Edmond Dantès!" — then dies.</li>
+            <li>The Count's exit line after his death: "Justice had been served."</li>
+            <li>Represents the consequence of moral passivity — not actively evil, but complicit in evil through inaction.</li>
+          </ul>
+        </div>
+
+        <div class="char-card">
+          <h4>Madame de Villefort (The Second Wife)</h4>
+          <div class="char-role">Secondary Villain · Poisoner</div>
+          <ul class="bullet-list">
+            <li>Villefort's second wife — a calculating, murderous woman whose crimes the Count exposes.</li>
+            <li>Poisons Valentine (her stepdaughter) in an attempt to control the family inheritance.</li>
+            <li>Her crimes are part of the secret history the Count reveals to destroy Villefort's honour.</li>
+            <li>When her crimes are publicly exposed through the Count's machinations, she is caught in her lies.</li>
+            <li>She poisons herself and their young son after the exposure — a horrific act that completes Villefort's destruction.</li>
+            <li>Her villainy is independent of the Count but becomes an instrument in his plan's collateral damage.</li>
+            <li>Represents how corruption and evil within Villefort's world extended beyond him personally.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TIER 3 -->
+      <div class="tier-label tier-3"><i class="fa-solid fa-users"></i> TIER 3 — Minor Figures</div>
+      <div class="char-grid">
+
+        <div class="char-card">
+          <h4>Monsieur Morrel</h4>
+          <div class="char-role">Minor Figure · Symbol of Loyalty</div>
+          <ul class="bullet-list">
+            <li>The kind ship-owner who always trusted Edmond as a sailor.</li>
+            <li>By Term 2, has fallen deeply into debt and risks losing his shipping company.</li>
+            <li>The Count secretly uses part of his new fortune to save Morrel's business — his first act of rewarding loyalty.</li>
+            <li>Father of Maximilien Morrel — his legacy of loyalty passes to his son.</li>
+          </ul>
+        </div>
+
+        <div class="char-card">
+          <h4>Albert de Morcerf</h4>
+          <div class="char-role">Minor Figure · Son of Fernand · Innocent</div>
+          <ul class="bullet-list">
+            <li>Son of Fernand and Mercédès — innocent of his father's crimes.</li>
+            <li>Challenges the Count to a duel when Fernand is branded a traitor, defending family honour.</li>
+            <li>Spared by the Count at Mercédès's urgent plea.</li>
+            <li>Nearly ruined by the fall of his family; lives with Mercédès in poverty.</li>
+            <li>Receives Fernand's fortune from the Count in Chapter 12; instructed to build a life of honour.</li>
+            <li>Swears to live with courage and honesty.</li>
+          </ul>
+        </div>
+
+        <div class="char-card">
+          <h4>Haydée</h4>
+          <div class="char-role">Minor Figure (Ch 12) · New Beginning · Companion</div>
+          <ul class="bullet-list">
+            <li>Daughter of Ali Pasha — the commander whom Fernand betrayed during the war.</li>
+            <li>Saved from slavery by Edmond Dantès at some point before Chapter 12.</li>
+            <li>Her presence connects her to the Fernand betrayal case — she is living proof of that crime's human cost.</li>
+            <li>Edmond asks her: "Will you walk with me into this new life?"</li>
+            <li>Answers with quiet certainty: "Forever."</li>
+            <li>Sails away with Edmond on the Yacht of Monte Cristo — into a new future, away from the ashes of revenge.</li>
+            <li>Represents redemption through new love — unburdened by the ghosts of the old life.</li>
+          </ul>
+        </div>
+
+        <div class="char-card">
+          <h4>Ali Pasha</h4>
+          <div class="char-role">Historical Figure · Fernand's Victim</div>
+          <ul class="bullet-list">
+            <li>A military commander during wartime — Fernand served under him.</li>
+            <li>Fernand betrayed him — sold him to the enemy for personal gain.</li>
+            <li>Ali Pasha's betrayal is the secret the Count uses to destroy Fernand's reputation at the government trial.</li>
+            <li>His daughter Haydée was sold into slavery as a consequence of Fernand's betrayal.</li>
+            <li>Does not appear directly in Term 2 but is central to the evidence used against Fernand.</li>
+          </ul>
+        </div>
+
+        <div class="char-card">
+          <h4>The Smugglers</h4>
+          <div class="char-role">Minor Figures · Tool of Escape</div>
+          <ul class="bullet-list">
+            <li>A group Edmond joins in Chapter 7 sailing between Italy and Corsica carrying untaxed goods.</li>
+            <li>They unknowingly return Edmond to the island of Monte Cristo regularly — thinking it merely a cargo hiding spot.</li>
+            <li>Edmond uses their access to the island to discover and claim the Spada treasure.</li>
+            <li>Gain him experience, courage, and freedom of movement across the Mediterranean.</li>
+          </ul>
+        </div>
+
+        <div class="char-card">
+          <h4>The Count's Allies (Italy)</h4>
+          <div class="char-role">Minor Figures · Instruments of Revenge</div>
+          <ul class="bullet-list">
+            <li>Unnamed allies stationed in Italy by the Count as part of his network.</li>
+            <li>When Danglars tries to flee Paris to Italy, these allies intercept him.</li>
+            <li>They rob him of everything and hold him prisoner; starve him until his pride breaks.</li>
+            <li>Represent the Count's far-reaching influence and the completeness of his preparation.</li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+
+<script>
+// ── DARK MODE ──
+(function(){
+  const toggle = document.getElementById('theme-toggle');
+  const label = document.getElementById('toggle-label');
+  const saved = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  label.textContent = saved === 'dark' ? 'Light Mode' : 'Dark Mode';
+
+  toggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    label.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+  });
+})();
+
+// ── READING PROGRESS BAR ──
+window.addEventListener('scroll', () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+  document.getElementById('reading-progress').style.width = pct + '%';
+
+  // Back to top button
+  const btn = document.getElementById('back-to-top');
+  if (window.scrollY > 400) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+
+// ── BACK TO TOP ──
+document.getElementById('back-to-top').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ── ACTIVE SIDEBAR LINK ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.sticky-sidebar nav a');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.sticky-sidebar nav a[href="#${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.25 });
+
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

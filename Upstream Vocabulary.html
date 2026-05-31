@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upstream C1 — English Vocabulary Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --surface: #161820;
+  --surface2: #1e2028;
+  --surface3: #252830;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #e8e9f0;
+  --text2: #9fa0b0;
+  --text3: #5c5d70;
+  --accent: #7c6af7;
+  --accent2: #a891ff;
+  --gold: #f0b429;
+  --teal: #2dd4aa;
+  --coral: #f07060;
+  --green: #5dba7a;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.6; min-height: 100vh; }
+
+/* NAV */
+nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; gap: 0; position: sticky; top: 0; z-index: 100; }
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--accent2); padding: 1rem 1.5rem 1rem 0; border-right: 1px solid var(--border); margin-right: 1rem; white-space: nowrap; }
+.nav-tabs { display: flex; gap: 0; overflow-x: auto; }
+.nav-tab { padding: 1.1rem 1.2rem; font-size: 13px; font-weight: 500; color: var(--text2); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap; letter-spacing: 0.02em; }
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active { color: var(--accent2); border-bottom-color: var(--accent); }
+
+/* MAIN */
+main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+/* UNIT FILTER */
+.unit-strip { display: flex; gap: 8px; margin-bottom: 2rem; flex-wrap: wrap; }
+.unit-btn { padding: 6px 16px; border-radius: 100px; border: 1px solid var(--border2); background: var(--surface2); color: var(--text2); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+.unit-btn:hover { border-color: var(--accent); color: var(--accent2); }
+.unit-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* SECTION HIDDEN */
+.section { display: none; }
+.section.visible { display: block; }
+
+/* FLASHCARD GRID */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.flashcard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; cursor: pointer; transition: all 0.25s; position: relative; min-height: 100px; }
+.flashcard:hover { border-color: var(--accent); transform: translateY(-2px); background: var(--surface2); }
+.flashcard .word { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.flashcard .type { font-size: 11px; color: var(--accent2); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+.flashcard .unit-tag { position: absolute; top: 10px; right: 10px; font-size: 10px; background: var(--surface3); color: var(--text3); padding: 2px 8px; border-radius: 100px; }
+.flashcard .back { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.flashcard.flipped .back { display: block; }
+.flashcard.flipped { border-color: var(--teal); background: var(--surface2); }
+.back .meaning { font-size: 13px; color: var(--teal); font-weight: 500; margin-bottom: 8px; }
+.back .example { font-size: 12px; color: var(--text2); font-style: italic; line-height: 1.5; }
+.back .prep { margin-top: 8px; font-size: 12px; color: var(--gold); }
+.back .prep span { background: rgba(240,180,41,0.12); padding: 2px 8px; border-radius: 4px; font-family: 'DM Mono', monospace; }
+.flip-hint { font-size: 11px; color: var(--text3); margin-top: 8px; }
+
+/* IDIOM CARDS */
+.idiom-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; cursor: pointer; transition: all 0.25s; }
+.idiom-card:hover { border-color: var(--gold); }
+.idiom-card.flipped { border-color: var(--gold); background: var(--surface2); }
+.idiom-card .idiom-text { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--gold); }
+
+/* SEARCH */
+.search-box { width: 100%; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius); color: var(--text); font-size: 14px; font-family: 'DM Sans', sans-serif; margin-bottom: 1.5rem; outline: none; }
+.search-box:focus { border-color: var(--accent); }
+.search-box::placeholder { color: var(--text3); }
+
+/* PHRASAL VERB TABLES */
+.pv-section { margin-bottom: 2.5rem; }
+.pv-title { font-size: 14px; font-weight: 500; color: var(--accent2); margin-bottom: 1rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.pv-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pv-table th { background: var(--surface2); color: var(--text2); text-align: left; padding: 10px 14px; font-weight: 500; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
+.pv-table th:first-child { border-radius: 8px 0 0 0; }
+.pv-table th:last-child { border-radius: 0 8px 0 0; }
+.pv-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
+.pv-table tr:hover td { background: var(--surface2); }
+.pv-verb { font-family: 'DM Mono', monospace; color: var(--coral); font-size: 13px; font-weight: 500; }
+.pv-particle { color: var(--gold); font-weight: 500; }
+.pv-meaning { color: var(--text2); font-size: 13px; }
+.pv-example { color: var(--text3); font-style: italic; font-size: 12px; margin-top: 3px; }
+
+/* DIAGRAM BOX */
+.diagram-container { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2rem; overflow-x: auto; }
+.diagram-title { font-size: 13px; color: var(--text2); margin-bottom: 1rem; font-weight: 500; }
+.diagram-row { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+.pv-box { flex: 1; min-width: 140px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 10px; padding: 12px; }
+.pv-box-verb { font-family: 'DM Mono', monospace; color: var(--coral); font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.pv-box-meaning { font-size: 12px; color: var(--teal); margin-bottom: 4px; }
+.pv-box-ex { font-size: 11px; color: var(--text3); font-style: italic; }
+.diagram-arrow { display: flex; align-items: center; color: var(--text3); font-size: 20px; padding-top: 4px; }
+
+/* TEST SECTION */
+.test-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.test-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text); }
+.test-meta { font-size: 13px; color: var(--text2); background: var(--surface2); padding: 4px 12px; border-radius: 100px; }
+.progress-bar-wrap { background: var(--surface2); border-radius: 100px; height: 6px; margin-bottom: 2rem; }
+.progress-bar { height: 6px; border-radius: 100px; background: var(--accent); transition: width 0.4s; }
+.question-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+.q-number { font-size: 11px; color: var(--text3); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+.q-text { font-size: 15px; color: var(--text); line-height: 1.65; margin-bottom: 1.2rem; }
+.q-text strong { color: var(--gold); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(240,180,41,0.4); }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.option-btn { padding: 10px 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 13px; cursor: pointer; text-align: left; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+.option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface3); }
+.option-btn.correct { background: rgba(93,186,122,0.15); border-color: var(--green); color: var(--green); }
+.option-btn.wrong { background: rgba(240,112,96,0.12); border-color: var(--coral); color: var(--coral); }
+.option-btn:disabled { cursor: default; }
+.test-nav { display: flex; gap: 10px; align-items: center; margin-top: 1.5rem; flex-wrap: wrap; }
+.btn { padding: 10px 22px; border-radius: var(--radius-sm); border: 1px solid var(--border2); background: var(--surface2); color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+.btn:hover { border-color: var(--accent); background: var(--surface3); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent2); }
+.score-banner { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; margin-top: 1.5rem; }
+.score-num { font-family: 'Playfair Display', serif; font-size: 48px; color: var(--accent2); }
+.score-label { color: var(--text2); font-size: 14px; margin-top: 4px; }
+.test-selector { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-bottom: 2rem; }
+.test-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.4rem; cursor: pointer; transition: all 0.2s; }
+.test-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.test-card h3 { font-size: 16px; color: var(--text); margin-bottom: 4px; }
+.test-card p { font-size: 13px; color: var(--text2); }
+.test-card .q-count { font-size: 11px; color: var(--accent2); margin-top: 8px; font-weight: 500; }
+.feedback-text { font-size: 12px; margin-top: 10px; padding: 8px 12px; border-radius: var(--radius-sm); display: none; }
+.feedback-text.show { display: block; }
+.feedback-text.correct-fb { background: rgba(93,186,122,0.1); color: var(--green); }
+.feedback-text.wrong-fb { background: rgba(240,112,96,0.1); color: var(--coral); }
+
+/* SECTION HEADERS */
+.section-header { margin-bottom: 1.5rem; }
+.section-header h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--text); }
+.section-header p { color: var(--text2); font-size: 14px; margin-top: 4px; }
+
+/* FILL-IN-THE-BLANK */
+.fill-input { background: var(--surface2); border: 1px solid var(--border2); border-radius: var(--radius-sm); color: var(--text); padding: 6px 12px; font-family: 'DM Mono', monospace; font-size: 14px; width: 160px; outline: none; }
+.fill-input:focus { border-color: var(--accent); }
+.fill-input.correct { border-color: var(--green); background: rgba(93,186,122,0.1); }
+.fill-input.wrong { border-color: var(--coral); background: rgba(240,112,96,0.1); }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .options { grid-template-columns: 1fr; }
+  .card-grid { grid-template-columns: 1fr 1fr; }
+  nav { padding: 0 1rem; }
+  main { padding: 1.5rem 1rem 4rem; }
+}
+
+.count-badge { font-size: 11px; background: var(--surface3); color: var(--text3); padding: 2px 8px; border-radius: 100px; margin-left: 8px; }
+.category-label { font-size: 12px; color: var(--text3); margin-bottom: 1rem; margin-top: -8px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Upstream C1</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showSection('flashcards')">Vocabulary Flashcards</div>
+    <div class="nav-tab" onclick="showSection('idioms')">Idioms</div>
+    <div class="nav-tab" onclick="showSection('phrasal')">Phrasal Verbs</div>
+    <div class="nav-tab" onclick="showSection('tests')">Progress Tests</div>
+  </div>
+</nav>
+
+<main>
+
+<!-- FLASHCARDS SECTION -->
+<div id="section-flashcards" class="section visible">
+  <div class="section-header">
+    <h2>Vocabulary Flashcards</h2>
+    <p>Click any card to reveal its meaning and example. Filter by unit below.</p>
+  </div>
+  <input class="search-box" type="text" placeholder="Search words..." id="vocab-search" oninput="filterCards()">
+  <div class="unit-strip" id="unit-strip">
+    <div class="unit-btn active" onclick="filterUnit('all', this)">All Units</div>
+    <div class="unit-btn" onclick="filterUnit('1', this)">Unit 1</div>
+    <div class="unit-btn" onclick="filterUnit('2', this)">Unit 2</div>
+    <div class="unit-btn" onclick="filterUnit('4', this)">Unit 4</div>
+    <div class="unit-btn" onclick="filterUnit('7', this)">Unit 7</div>
+    <div class="unit-btn" onclick="filterUnit('8', this)">Unit 8</div>
+  </div>
+  <div class="card-grid" id="vocab-grid"></div>
+</div>
+
+<!-- IDIOMS SECTION -->
+<div id="section-idioms" class="section">
+  <div class="section-header">
+    <h2>Idioms & Fixed Phrases</h2>
+    <p>Click each idiom to reveal its meaning and example.</p>
+  </div>
+  <div class="unit-strip">
+    <div class="unit-btn active" onclick="filterIdiomUnit('all', this)">All Units</div>
+    <div class="unit-btn" onclick="filterIdiomUnit('1', this)">Unit 1</div>
+    <div class="unit-btn" onclick="filterIdiomUnit('2', this)">Unit 2</div>
+    <div class="unit-btn" onclick="filterIdiomUnit('4', this)">Unit 4</div>
+    <div class="unit-btn" onclick="filterIdiomUnit('7', this)">Unit 7</div>
+    <div class="unit-btn" onclick="filterIdiomUnit('8', this)">Unit 8</div>
+  </div>
+  <div class="card-grid" id="idiom-grid"></div>
+</div>
+
+<!-- PHRASAL VERBS SECTION -->
+<div id="section-phrasal" class="section">
+  <div class="section-header">
+    <h2>Phrasal Verbs</h2>
+    <p>Grouped by base verb for pattern recognition. Similar particles are grouped together.</p>
+  </div>
+
+  <div class="diagram-container">
+    <div class="diagram-title">CARRY — particle meanings at a glance</div>
+    <div class="diagram-row">
+      <div class="pv-box"><div class="pv-box-verb">carry out</div><div class="pv-box-meaning">execute / do</div><div class="pv-box-ex">"carry out an experiment"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">carry on</div><div class="pv-box-meaning">continue</div><div class="pv-box-ex">"carry on working"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">carry off</div><div class="pv-box-meaning">succeed at sth difficult</div><div class="pv-box-ex">"she carried it off"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">carry over</div><div class="pv-box-meaning">transfer to new context</div><div class="pv-box-ex">"carried over from old customs"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">carry through</div><div class="pv-box-meaning">succeed in putting into practice</div><div class="pv-box-ex">"determined to carry it through"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">carry away</div><div class="pv-box-meaning">lose self-control / behave rashly</div><div class="pv-box-ex">"don't get carried away"</div></div>
+    </div>
+  </div>
+
+  <div class="diagram-container">
+    <div class="diagram-title">WEAR — contrasting particles (tricky!)</div>
+    <div class="diagram-row">
+      <div class="pv-box"><div class="pv-box-verb">wear away</div><div class="pv-box-meaning">erode / disappear through use</div><div class="pv-box-ex">"the inscription wore away"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">wear down</div><div class="pv-box-meaning">weaken gradually (person)</div><div class="pv-box-ex">"wore him down with questions"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">wear off</div><div class="pv-box-meaning">effect gradually disappears</div><div class="pv-box-ex">"painkillers wore off"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">wear on</div><div class="pv-box-meaning">time passes slowly</div><div class="pv-box-ex">"as the day wore on"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">wear out</div><div class="pv-box-meaning">damage by overuse</div><div class="pv-box-ex">"wore out his shoes"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">wear through</div><div class="pv-box-meaning">develop a hole through friction</div><div class="pv-box-ex">"elbows wore through"</div></div>
+    </div>
+  </div>
+
+  <div class="diagram-container">
+    <div class="diagram-title">SET — contrasting particles (tricky!)</div>
+    <div class="diagram-row">
+      <div class="pv-box"><div class="pv-box-verb">set back</div><div class="pv-box-meaning">cost sb money</div><div class="pv-box-ex">"set her back a fortune"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">set in</div><div class="pv-box-meaning">unpleasant condition begins</div><div class="pv-box-ex">"winter was setting in"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">set off</div><div class="pv-box-meaning">begin a journey</div><div class="pv-box-ex">"they set off at dawn"</div></div>
+    </div>
+  </div>
+
+  <div class="diagram-container">
+    <div class="diagram-title">PUT — contrasting particles</div>
+    <div class="diagram-row">
+      <div class="pv-box"><div class="pv-box-verb">put up</div><div class="pv-box-meaning">construct / build</div><div class="pv-box-ex">"put up shelves"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">put off</div><div class="pv-box-meaning">postpone</div><div class="pv-box-ex">"put off the meeting"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">put down</div><div class="pv-box-meaning">humiliate sb publicly</div><div class="pv-box-ex">"put him down in front of class"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">put up with</div><div class="pv-box-meaning">tolerate</div><div class="pv-box-ex">"put up with his rudeness"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">put aside</div><div class="pv-box-meaning">save for later</div><div class="pv-box-ex">"put aside some money"</div></div>
+      <div class="pv-box"><div class="pv-box-verb">put back</div><div class="pv-box-meaning">return to original place</div><div class="pv-box-ex">"put the book back"</div></div>
+    </div>
+  </div>
+
+  <div class="pv-section">
+    <div class="pv-title">HOLD — phrasal verbs</div>
+    <table class="pv-table">
+      <thead><tr><th>Phrasal Verb</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pv-verb">hold out</span></td><td class="pv-meaning">extend sth so sb can take it</td><td class="pv-example">"She held out her hand to greet him."</td></tr>
+        <tr><td><span class="pv-verb">hold up</span></td><td class="pv-meaning">rob at gunpoint</td><td class="pv-example">"Armed men held up the bank."</td></tr>
+        <tr><td><span class="pv-verb">hold back</span></td><td class="pv-meaning">restrain / prevent</td><td class="pv-example">"She couldn't hold back her tears."</td></tr>
+        <tr><td><span class="pv-verb">hold off</span></td><td class="pv-meaning">delay / postpone</td><td class="pv-example">"The doctor held off the operation."</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pv-section">
+    <div class="pv-title">CLEAR — phrasal verbs</div>
+    <table class="pv-table">
+      <thead><tr><th>Phrasal Verb</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pv-verb">clear out</span></td><td class="pv-meaning">remove unwanted things</td><td class="pv-example">"She cleared out the spare room."</td></tr>
+        <tr><td><span class="pv-verb">clear up</span></td><td class="pv-meaning">(disease) to disappear</td><td class="pv-example">"Her rash cleared up after antibiotics."</td></tr>
+        <tr><td><span class="pv-verb">clear away</span></td><td class="pv-meaning">tidy after eating</td><td class="pv-example">"Clear away the dishes, please."</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pv-section">
+    <div class="pv-title">DRAG & KEEP — phrasal verbs</div>
+    <table class="pv-table">
+      <thead><tr><th>Phrasal Verb</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pv-verb">drag down</span></td><td class="pv-meaning">pull sb towards bad behaviour</td><td class="pv-example">"Bad company can drag you down."</td></tr>
+        <tr><td><span class="pv-verb">drag in</span></td><td class="pv-meaning">mention sth irrelevant</td><td class="pv-example">"She always drags in old arguments."</td></tr>
+        <tr><td><span class="pv-verb">drag on</span></td><td class="pv-meaning">continue unnecessarily</td><td class="pv-example">"The meeting dragged on for hours."</td></tr>
+        <tr><td><span class="pv-verb">drag out</span></td><td class="pv-meaning">obtain info with difficulty</td><td class="pv-example">"I had to drag it out of her."</td></tr>
+        <tr><td><span class="pv-verb">keep to</span></td><td class="pv-meaning">adhere / obey rules</td><td class="pv-example">"Keep to the speed limit."</td></tr>
+        <tr><td><span class="pv-verb">keep up with</span></td><td class="pv-meaning">stay at the same level</td><td class="pv-example">"He struggled to keep up with the class."</td></tr>
+        <tr><td><span class="pv-verb">keep back</span></td><td class="pv-meaning">reserve / save for later</td><td class="pv-example">"Keep some cheese back for the topping."</td></tr>
+        <tr><td><span class="pv-verb">keep on</span></td><td class="pv-meaning">continue to employ sb</td><td class="pv-example">"They kept him on despite poor results."</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TESTS SECTION -->
+<div id="section-tests" class="section">
+  <div class="section-header">
+    <h2>Progress Tests</h2>
+    <p>Questions from the official Test Booklet. Choose a test to begin.</p>
+  </div>
+  <div id="test-selector-view">
+    <div class="test-selector" id="test-selector"></div>
+  </div>
+  <div id="test-view" style="display:none">
+    <div class="test-header">
+      <div class="test-title" id="test-view-title"></div>
+      <div class="test-meta" id="test-view-meta"></div>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+    <div id="questions-container"></div>
+    <div class="test-nav">
+      <button class="btn" onclick="backToSelector()">← Back</button>
+      <button class="btn primary" onclick="checkAll()">Check Answers</button>
+      <button class="btn" onclick="resetTest()" id="reset-btn" style="display:none">Reset</button>
+    </div>
+    <div class="score-banner" id="score-banner" style="display:none">
+      <div class="score-num" id="score-num"></div>
+      <div class="score-label" id="score-label"></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+const VOCAB = [
+  // UNIT 1
+  {word:"foresight",type:"n",unit:"1",meaning:"ability to predict future events and act accordingly",example:"They had the foresight to save money before the crisis.",prep:null},
+  {word:"diplomacy",type:"n",unit:"1",meaning:"skill in dealing with people without causing offence",example:"With great diplomacy, he persuaded the delegate to stay.",prep:null},
+  {word:"persuasion",type:"n",unit:"1",meaning:"ability to make someone believe something is true",example:"She used all her powers of persuasion to convince him.",prep:null},
+  {word:"team spirit",type:"n",unit:"1",meaning:"feeling of pride and loyalty among group members",example:"Playing sport together improved team spirit in the office.",prep:null},
+  {word:"gut instinct",type:"n",unit:"1",meaning:"feeling based on emotion rather than reason",example:"She had a gut instinct that something was wrong.",prep:null},
+  {word:"javelin",type:"n",unit:"1",meaning:"long spear thrown in athletic competitions",example:"He threw the javelin further than any other competitor.",prep:null},
+  {word:"potential",type:"adj",unit:"1",meaning:"likely or possible in the future",example:"All potential candidates must attend an interview.",prep:null},
+  {word:"hurdle",type:"n",unit:"1",meaning:"an obstacle or difficulty to overcome",example:"Most candidates fail at the first hurdle.",prep:null},
+  {word:"resilience",type:"n",unit:"1",meaning:"ability to recover quickly from difficulties",example:"Her resilience after the setback was remarkable.",prep:null},
+  {word:"persistence",type:"n",unit:"1",meaning:"continuing despite difficulty or opposition",example:"Her persistence eventually paid off.",prep:null},
+  {word:"charisma",type:"n",unit:"1",meaning:"ability to attract and inspire others by personal qualities",example:"The leader's charisma made people trust her completely.",prep:null},
+  {word:"ruthlessness",type:"n",unit:"1",meaning:"quality of being cruel and having no pity",example:"His ruthlessness in business shocked his colleagues.",prep:null},
+  {word:"assertive",type:"adj",unit:"1",meaning:"stating needs and opinions clearly so people listen",example:"She was assertive and no one ignored her requests.",prep:null},
+  {word:"proactive",type:"adj",unit:"1",meaning:"causing change rather than reacting to it",example:"A proactive approach prevents problems before they arise.",prep:null},
+  {word:"self-belief",type:"n",unit:"1",meaning:"confidence in one's own abilities or judgement",example:"His self-belief carried him through the hardest challenges.",prep:null},
+  {word:"visualisation",type:"n",unit:"1",meaning:"forming a mental picture of something",example:"Athletes use visualisation to prepare for competition.",prep:null},
+  {word:"forthcoming",type:"adj",unit:"1",meaning:"happening soon; about to occur",example:"Please attend the forthcoming meeting next Monday.",prep:null},
+  {word:"resolve",type:"n",unit:"1",meaning:"firm determination to do something",example:"Nothing could break his resolve to finish the race.",prep:null},
+  {word:"strive for",type:"v",unit:"1",meaning:"make great effort to achieve something",example:"The school has always strived for excellence.",prep:"strive for sth"},
+  {word:"surpass",type:"v",unit:"1",meaning:"do or be better than someone else",example:"Today you have surpassed yourself — the food is incredible.",prep:null},
+  {word:"channel efforts into",type:"v",unit:"1",meaning:"direct all your effort toward one aim",example:"She channelled all her efforts into meeting the deadline.",prep:"channel sth into sth"},
+  {word:"block out",type:"v",unit:"1",meaning:"try not to think about something",example:"He blocked out all thoughts of failure.",prep:"block out sth"},
+  {word:"set a goal",type:"exp",unit:"1",meaning:"decide on what you hope to achieve",example:"The counsellor advised her to set a realistic goal.",prep:null},
+  {word:"pursue a goal",type:"exp",unit:"1",meaning:"make efforts to achieve something over time",example:"John pursued his goal of becoming a writer for years.",prep:"pursue sth"},
+  {word:"competitive spirit",type:"n",unit:"1",meaning:"eagerness to be more successful than others",example:"Team sports help students develop a competitive spirit.",prep:null},
+  {word:"breakthrough",type:"n",unit:"1",meaning:"an important development or achievement",example:"Fleming made a breakthrough in medical science.",prep:null},
+  {word:"sincere",type:"adj",unit:"1",meaning:"genuinely meaning what one says",example:"She sent her sincere thanks to the volunteers.",prep:null},
+  {word:"gratitude",type:"n",unit:"1",meaning:"warm feeling of thankfulness toward someone",example:"They expressed their gratitude to the rescue team.",prep:null},
+
+  // UNIT 2
+  {word:"unparalleled",type:"adj",unit:"2",meaning:"having no equal; unique",example:"The view was an unparalleled opportunity to see New Zealand.",prep:null},
+  {word:"dismiss",type:"v",unit:"2",meaning:"decide something is too unimportant to consider",example:"The PM dismissed the allegations as unfounded.",prep:"dismiss sth as sth"},
+  {word:"dismay",type:"n",unit:"2",meaning:"strong feeling of fear, worry or sadness",example:"His dismay was obvious when he saw the results.",prep:null},
+  {word:"ingrained",type:"adj",unit:"2",meaning:"rooted deeply; difficult to change",example:"His beliefs were so ingrained that nobody could change them.",prep:null},
+  {word:"avidly",type:"adv",unit:"2",meaning:"with great enthusiasm and eagerness",example:"He avidly participated in every class discussion.",prep:null},
+  {word:"deride",type:"v",unit:"2",meaning:"ridicule; say something has no value",example:"His colleagues derided his proposals at the meeting.",prep:"deride sb/sth"},
+  {word:"notion",type:"n",unit:"2",meaning:"an idea or concept",example:"The notion that she would fail never crossed her mind.",prep:null},
+  {word:"realm",type:"n",unit:"2",meaning:"an area of activity, interest or thought",example:"Stick to your own realm of expertise.",prep:null},
+  {word:"expertise",type:"n",unit:"2",meaning:"special skill or knowledge from training",example:"Her expertise in tax law made her invaluable.",prep:null},
+  {word:"quandary",type:"n",unit:"2",meaning:"state of uncertainty; a dilemma",example:"Governments are in a quandary about immigration policy.",prep:null},
+  {word:"tread lightly",type:"exp",unit:"2",meaning:"be very careful about what one does or says",example:"Tread lightly — he's very sensitive about that topic.",prep:null},
+  {word:"genuine",type:"adj",unit:"2",meaning:"real; authentic; not fake",example:"Is this a genuine Picasso, or a reproduction?",prep:null},
+  {word:"solitude",type:"n",unit:"2",meaning:"state of being alone, especially peacefully",example:"She relished the solitude of the mountain cabin.",prep:null},
+  {word:"pristine",type:"adj",unit:"2",meaning:"extremely clean, fresh, or untouched",example:"Greece has miles of pristine coastline.",prep:null},
+  {word:"exhilarating",type:"adj",unit:"2",meaning:"making one feel very happy and excited",example:"The speedboat ride was absolutely exhilarating.",prep:null},
+  {word:"soothing",type:"adj",unit:"2",meaning:"making pain or discomfort less intense",example:"A hot bath after a hard day is extremely soothing.",prep:null},
+  {word:"temperate",type:"adj",unit:"2",meaning:"(climate) neither too hot nor too cold",example:"The region has a temperate climate, ideal for hiking.",prep:null},
+  {word:"daunting",type:"adj",unit:"2",meaning:"making one feel slightly afraid about dealing with sth",example:"Teaching twenty children alone is a daunting prospect.",prep:null},
+  {word:"gruelling",type:"adj",unit:"2",meaning:"extremely tiring and demanding",example:"It was a gruelling climb to the summit.",prep:null},
+  {word:"harrowing",type:"adj",unit:"2",meaning:"extremely upsetting or disturbing",example:"The documentary showed harrowing scenes of poverty.",prep:null},
+  {word:"trek",type:"n",unit:"2",meaning:"a long difficult journey, usually on foot",example:"The trek across the desert took five days.",prep:null},
+  {word:"pilgrimage",type:"n",unit:"2",meaning:"journey to a holy place for religious reasons",example:"Thousands make a pilgrimage to Lourdes each year.",prep:null},
+  {word:"compelling",type:"adj",unit:"2",meaning:"holding attention; very interesting",example:"It was the most compelling novel I had read in years.",prep:null},
+  {word:"strenuous",type:"adj",unit:"2",meaning:"requiring great energy and effort",example:"The fitness training was strenuous and exhausting.",prep:null},
+  {word:"snorkelling",type:"n",unit:"2",meaning:"swimming underwater with a breathing tube",example:"My favourite summer activity is snorkelling in the sea.",prep:null},
+
+  // UNIT 4
+  {word:"invasion of privacy",type:"n",unit:"4",meaning:"interference in one's personal life without permission",example:"Reading her diary was an invasion of her privacy.",prep:null},
+  {word:"surveillance",type:"n",unit:"4",meaning:"careful watching by police or authorities",example:"Police surveillance was carried out on the suspects.",prep:null},
+  {word:"anonymity",type:"n",unit:"4",meaning:"state of keeping one's identity secret",example:"Some writers use a pen name to seek anonymity.",prep:null},
+  {word:"database",type:"n",unit:"4",meaning:"collection of information stored in a computer",example:"Your details are already on our database.",prep:null},
+  {word:"vandalism",type:"n",unit:"4",meaning:"deliberate damage to public property",example:"The students were convicted of vandalism.",prep:null},
+  {word:"hooligan",type:"n",unit:"4",meaning:"young person behaving noisily and violently in public",example:"Hooligans smashed windows after the match.",prep:null},
+  {word:"manslaughter",type:"n",unit:"4",meaning:"killing a person without intending to",example:"He was charged with manslaughter, not murder.",prep:null},
+  {word:"prosecutor",type:"n",unit:"4",meaning:"lawyer who tries to prove someone is guilty",example:"The prosecutor demanded a tough sentence.",prep:null},
+  {word:"probation",type:"n",unit:"4",meaning:"period when a criminal must obey the law rather than go to prison",example:"He was on probation for six months after the offence.",prep:null},
+  {word:"community service",type:"n",unit:"4",meaning:"unpaid work in the community as a punishment",example:"He received 200 hours of community service.",prep:null},
+  {word:"capital punishment",type:"n",unit:"4",meaning:"legal killing of a criminal for a serious crime",example:"Capital punishment was abolished in Britain in 1969.",prep:null},
+  {word:"litter",type:"v",unit:"4",meaning:"throw rubbish around a place carelessly",example:"People who litter in public can be fined.",prep:null},
+  {word:"loiter",type:"v",unit:"4",meaning:"stay somewhere without purpose",example:"The youths were loitering on the pavement.",prep:"loiter (with intent)"},
+  {word:"mug",type:"v",unit:"4",meaning:"attack someone to steal their money",example:"She was mugged near the station last night.",prep:"mug sb"},
+  {word:"trespass",type:"v",unit:"4",meaning:"go on someone's land without permission",example:"Poachers were caught trespassing on the estate.",prep:"trespass on sth"},
+  {word:"fraud",type:"n",unit:"4",meaning:"crime of gaining money by deception",example:"Credit card fraud costs banks millions each year.",prep:null},
+  {word:"embezzlement",type:"n",unit:"4",meaning:"crime of taking money illegally from one's employer",example:"Several executives were involved in embezzlement.",prep:null},
+  {word:"humanitarian",type:"adj",unit:"4",meaning:"helping those who are suffering",example:"The UN sent humanitarian aid after the earthquake.",prep:null},
+  {word:"prevalent",type:"adj",unit:"4",meaning:"widespread; most common",example:"Common sense prevailed and she sold the house.",prep:null},
+  {word:"impose",type:"v",unit:"4",meaning:"use authority to force people to accept something",example:"The judge imposed a heavy fine on the offender.",prep:"impose sth on sb"},
+  {word:"slander",type:"v",unit:"4",meaning:"say untrue things about someone to damage their reputation",example:"He was sued for slandering the company's name.",prep:"slander sb"},
+  {word:"libel",type:"v",unit:"4",meaning:"print damaging falsehoods about someone",example:"The newspaper was sued for libelling him.",prep:"libel sb"},
+  {word:"valid",type:"adj",unit:"4",meaning:"accepted by people in authority; justifiable",example:"Do you have any valid reasons for your absence?",prep:null},
+  {word:"lenient",type:"adj",unit:"4",meaning:"not strict or severe in punishing",example:"The judge was lenient because it was a first offence.",prep:null},
+  {word:"deter",type:"v",unit:"4",meaning:"discourage someone from doing something",example:"Higher fines should deter speeding drivers.",prep:"deter sb from sth"},
+
+  // UNIT 7
+  {word:"diagnose",type:"v",unit:"7",meaning:"identify an illness or its cause",example:"The doctor diagnosed the patient with pneumonia.",prep:"diagnose sb with sth"},
+  {word:"acupuncture",type:"n",unit:"7",meaning:"treatment by inserting needles into the body",example:"He tried acupuncture to relieve his back pain.",prep:null},
+  {word:"contradict",type:"v",unit:"7",meaning:"oppose; say the opposite of what someone else says",example:"His actions directly contradicted his promises.",prep:"contradict sth/sb"},
+  {word:"dispel",type:"v",unit:"7",meaning:"make a feeling or belief disappear",example:"The doctor tried to dispel her fears about surgery.",prep:"dispel sth"},
+  {word:"riddle",type:"n",unit:"7",meaning:"a puzzle that is difficult to understand",example:"The cause of his illness remained a riddle for months.",prep:null},
+  {word:"misconception",type:"n",unit:"7",meaning:"an incorrect idea or belief",example:"There is a common misconception that the earth is flat.",prep:null},
+  {word:"bacterial",type:"adj",unit:"7",meaning:"connected with or caused by bacteria",example:"Cholera is a bacterial infection.",prep:null},
+  {word:"contagious",type:"adj",unit:"7",meaning:"spreading easily from person to person",example:"Measles is highly contagious.",prep:null},
+  {word:"debilitating",type:"adj",unit:"7",meaning:"causing the body to become gradually weaker",example:"Chronic fatigue is a debilitating condition.",prep:null},
+  {word:"fatigue",type:"n",unit:"7",meaning:"extreme physical and mental tiredness",example:"Climbers turned back due to cold and fatigue.",prep:null},
+  {word:"sprain",type:"n",unit:"7",meaning:"injury to a joint by sudden twisting",example:"He had a painful ankle sprain after the game.",prep:null},
+  {word:"invigorating",type:"adj",unit:"7",meaning:"refreshing and making one feel energetic",example:"An invigorating morning swim set him up for the day.",prep:null},
+  {word:"stamina",type:"n",unit:"7",meaning:"physical or mental energy for long tiring activity",example:"Marathon runners need incredible stamina.",prep:null},
+  {word:"excruciating",type:"adj",unit:"7",meaning:"unbearably painful",example:"The pain from the fracture was excruciating.",prep:null},
+  {word:"rigorous",type:"adj",unit:"7",meaning:"extremely thorough and exact",example:"All candidates must pass rigorous medical tests.",prep:null},
+  {word:"stroke",type:"n",unit:"7",meaning:"sudden illness caused by blocked or burst blood vessel in the brain",example:"He suffered a stroke and lost movement in his left hand.",prep:null},
+  {word:"concussion",type:"n",unit:"7",meaning:"loss of consciousness after a blow to the head",example:"He was taken to hospital with concussion.",prep:null},
+  {word:"arthritis",type:"n",unit:"7",meaning:"painful swelling of the joints",example:"Arthritis made it hard for her to walk.",prep:null},
+  {word:"homeopathy",type:"n",unit:"7",meaning:"treatment using tiny amounts of substances that produce symptoms of the illness",example:"She turned to homeopathy after conventional medicine failed.",prep:null},
+
+  // UNIT 8
+  {word:"plagiarism",type:"n",unit:"8",meaning:"illegal use of someone else's work or ideas",example:"He was expelled for plagiarism after copying an article.",prep:null},
+  {word:"iconoclastic",type:"adj",unit:"8",meaning:"opposing traditionally accepted beliefs",example:"His essay was iconoclastic — it challenged all the standard theories.",prep:null},
+  {word:"innovative",type:"adj",unit:"8",meaning:"ground-breaking; introducing new ideas",example:"The computer was one of the most innovative inventions of the century.",prep:null},
+  {word:"assessment",type:"n",unit:"8",meaning:"evaluation of work or progress",example:"This test is for the assessment of students' abilities.",prep:null},
+  {word:"inevitable",type:"adj",unit:"8",meaning:"cannot be avoided or prevented",example:"After six hours in the sun, sunburn was inevitable.",prep:null},
+  {word:"tutorial",type:"n",unit:"8",meaning:"period of study with a tutor in a small group",example:"He found the tutorial very helpful for discussing ideas.",prep:null},
+  {word:"assignment",type:"n",unit:"8",meaning:"a piece of work given to a student",example:"I must finish this assignment before tomorrow.",prep:null},
+  {word:"arrogant",type:"adj",unit:"8",meaning:"thinking one is better than everyone else",example:"He was so arrogant he never admitted his mistakes.",prep:null},
+  {word:"cramming",type:"n",unit:"8",meaning:"learning many things in a very short time before an exam",example:"Cramming the night before rarely leads to good results.",prep:null},
+  {word:"bigoted",type:"adj",unit:"8",meaning:"having fixed unreasonable beliefs and refusing to change them",example:"He was too bigoted to consider other points of view.",prep:null},
+  {word:"opinionated",type:"adj",unit:"8",meaning:"dogmatic; unable to accept that one may be wrong",example:"It's impossible to discuss anything with someone so opinionated.",prep:null},
+  {word:"paramount",type:"adj",unit:"8",meaning:"more important than anything else",example:"Teaching reading should be paramount in early education.",prep:null},
+  {word:"compel",type:"v",unit:"8",meaning:"force someone to do something",example:"The law compels all cyclists to wear a helmet.",prep:"compel sb to do sth"},
+  {word:"voracious",type:"adj",unit:"8",meaning:"very eager; having an insatiable appetite for something",example:"She was a voracious reader who devoured books daily.",prep:"voracious for sth"},
+  {word:"exuberant",type:"adj",unit:"8",meaning:"very energetic and enthusiastic",example:"Robin is an exuberant child who never sits still.",prep:null},
+  {word:"perverse",type:"adj",unit:"8",meaning:"deliberately opposing the expected or acceptable behaviour",example:"He was so perverse — he disagreed just to be difficult.",prep:null},
+  {word:"coerce",type:"v",unit:"8",meaning:"force someone to do something against their will",example:"The suspect claimed police coerced him into a confession.",prep:"coerce sb into sth"},
+  {word:"meddle",type:"v",unit:"8",meaning:"interfere in things that are not your responsibility",example:"Stop meddling in their business — it's not your concern.",prep:"meddle in sth"},
+  {word:"stigmatised",type:"adj",unit:"8",meaning:"treated unfairly because of disapproval by society",example:"He was stigmatised for his mental health issues.",prep:null},
+  {word:"nostalgic",type:"adj",unit:"8",meaning:"feeling slightly sad about the past",example:"Old photographs made her feel intensely nostalgic.",prep:"nostalgic about/for sth"},
+  {word:"welfare",type:"n",unit:"8",meaning:"system of government support for people in need",example:"He relied on welfare benefits after losing his job.",prep:null},
+  {word:"detention",type:"n",unit:"8",meaning:"punishment of being kept at school after classes",example:"The teacher gave him a detention for misbehaving.",prep:null},
+];
+
+const IDIOMS = [
+  // UNIT 1
+  {idiom:"have the world at one's feet",unit:"1",meaning:"to be offered all opportunities in life",example:"After winning the award, she had the world at her feet."},
+  {idiom:"be in seventh heaven",unit:"1",meaning:"to be extremely happy",example:"When they moved into their new home, they were in seventh heaven."},
+  {idiom:"be a feather in one's cap",unit:"1",meaning:"to be an achievement one is proud of",example:"Representing your country is a feather in anyone's cap."},
+  {idiom:"have one's head in the clouds",unit:"1",meaning:"to be out of touch with reality",example:"The president must have his head in the clouds if he thinks that will work."},
+  {idiom:"keep on top of things",unit:"1",meaning:"to be organised and in control of one's work",example:"A good boss keeps on top of things by checking progress daily."},
+  {idiom:"steal the show",unit:"1",meaning:"to get the most attention or praise in a performance",example:"The child actor stole the show despite having only two lines."},
+  {idiom:"work one's way up to the top",unit:"1",meaning:"to advance slowly to a senior position",example:"She started as an intern and worked her way up to the top."},
+  {idiom:"work one's fingers to the bone",unit:"1",meaning:"to work extremely hard",example:"He worked his fingers to the bone to make the business succeed."},
+  {idiom:"keep up with the Joneses",unit:"1",meaning:"to try to match what other people have or do",example:"Too many people borrow money just to keep up with the Joneses."},
+  {idiom:"rub sb up the wrong way",unit:"1",meaning:"to offend or annoy someone unintentionally",example:"I don't know why, but he just rubs me up the wrong way."},
+  // UNIT 2
+  {idiom:"paint the town red",unit:"2",meaning:"to go out and enjoy oneself exuberantly",example:"It was his birthday, so they decided to paint the town red."},
+  {idiom:"read between the lines",unit:"2",meaning:"to understand the hidden meaning",example:"Read between the lines — she clearly wants you to leave."},
+  {idiom:"be at a loss",unit:"2",meaning:"not to know what to do in a situation",example:"She was completely at a loss for words when she heard the news."},
+  {idiom:"at odds with sb",unit:"2",meaning:"disagreeing and quarrelling with someone",example:"The brothers were at odds with each other over the inheritance."},
+  {idiom:"at a standstill",unit:"2",meaning:"completely stopped; not moving forward",example:"Traffic was at a standstill due to the accident ahead."},
+  {idiom:"at a glance",unit:"2",meaning:"immediately, without looking carefully",example:"I could tell at a glance that something was wrong."},
+  {idiom:"at a loose end",unit:"2",meaning:"having nothing in particular to do",example:"He'd finished his work and was at a loose end all afternoon."},
+  {idiom:"let one's hair down",unit:"2",meaning:"to relax and enjoy oneself without inhibitions",example:"After weeks of hard work, it was time to let her hair down."},
+  {idiom:"off the beaten track",unit:"2",meaning:"away from places most people visit",example:"They found a lovely cottage well off the beaten track."},
+  {idiom:"on a shoestring budget",unit:"2",meaning:"spending very little money",example:"They travelled across Asia on a shoestring budget."},
+  {idiom:"on the house",unit:"2",meaning:"offered free by the establishment",example:"As regulars, the owner often gave them a drink on the house."},
+  {idiom:"face the music",unit:"2",meaning:"to accept punishment or criticism for one's actions",example:"He caused the accident and had to face the music."},
+  {idiom:"bring the house down",unit:"2",meaning:"to make the audience react with great enthusiasm",example:"Her final song brought the house down."},
+  // UNIT 4
+  {idiom:"kill two birds with one stone",unit:"4",meaning:"to achieve two things with one action",example:"Visit gran on the way — you'll kill two birds with one stone."},
+  {idiom:"take the law into one's own hands",unit:"4",meaning:"to punish someone yourself instead of involving police",example:"After the attack, he took the law into his own hands."},
+  {idiom:"on the fringes of society",unit:"4",meaning:"separated from mainstream society",example:"Homeless people often live on the fringes of society."},
+  {idiom:"the law of the jungle",unit:"4",meaning:"situation with no rules; survival of the fittest",example:"It's the law of the jungle in that company — very competitive."},
+  {idiom:"make a killing",unit:"4",meaning:"to make a large profit very quickly",example:"She made a killing selling property before prices dropped."},
+  {idiom:"charity begins at home",unit:"4",meaning:"look after those close to you before helping others",example:"I can't donate — charity begins at home.",},
+  {idiom:"bridge the generation gap",unit:"4",meaning:"reduce differences in attitudes between generations",example:"The project aimed to bridge the generation gap between young and old."},
+  {idiom:"foot the bill",unit:"4",meaning:"to pay for something",example:"After the dinner, John generously footed the entire bill."},
+  {idiom:"keep close tabs on sb",unit:"4",meaning:"to monitor someone's actions closely",example:"The manager kept close tabs on the new employee."},
+  // UNIT 7
+  {idiom:"be over the hill",unit:"7",meaning:"to be too old to be effective any more",example:"At 55, he felt he was over the hill for the job."},
+  {idiom:"be given a clean bill of health",unit:"7",meaning:"to be told by a doctor one is fully healthy",example:"After months of treatment, he was given a clean bill of health."},
+  {idiom:"be fit as a fiddle",unit:"7",meaning:"to be in excellent physical health",example:"Despite being 80, she was fit as a fiddle."},
+  {idiom:"have butterflies in one's stomach",unit:"7",meaning:"to feel nervous and excited",example:"She had butterflies in her stomach before going on stage."},
+  {idiom:"have nerves of steel",unit:"7",meaning:"to be very calm and not easily upset",example:"Surgeons must have nerves of steel.",},
+  {idiom:"keep a stiff upper lip",unit:"7",meaning:"to not show one's emotions",example:"He kept a stiff upper lip throughout the ordeal.",},
+  {idiom:"be black and blue",unit:"7",meaning:"to be covered in bruises",example:"After the fall, he was black and blue from head to toe."},
+  {idiom:"scare the life out of sb",unit:"7",meaning:"to frighten someone greatly",example:"The news about surgery scared the life out of her."},
+  {idiom:"kick up one's heels",unit:"7",meaning:"to enjoy oneself very much",example:"After the exams, they kicked up their heels at a party."},
+  {idiom:"see eye to eye",unit:"7",meaning:"to agree with someone; share the same view",example:"They rarely see eye to eye on financial matters."},
+  // UNIT 8
+  {idiom:"pass with flying colours",unit:"8",meaning:"to pass an examination with a very high score",example:"She studied hard and passed with flying colours."},
+  {idiom:"make the grade",unit:"8",meaning:"to succeed because one's skills are good enough",example:"Without more experience, he won't make the grade."},
+  {idiom:"know sth like the back of one's hand",unit:"8",meaning:"to know something very well",example:"Don't worry — I know this city like the back of my hand."},
+  {idiom:"learn sth by heart",unit:"8",meaning:"to memorise something perfectly",example:"The teacher told them to learn the poem by heart."},
+  {idiom:"mind one's p's and q's",unit:"8",meaning:"to be careful to be polite",example:"Mind your p's and q's when you meet the director."},
+  {idiom:"the teacher's pet",unit:"8",meaning:"a student favoured by the teacher",example:"Everyone knew Claire was the teacher's pet."},
+  {idiom:"be of the old school",unit:"8",meaning:"to have traditional ideas; resist new ways",example:"The headmaster is of the old school and hates change."},
+  {idiom:"pick sb's brains",unit:"8",meaning:"to ask for information from someone who knows more",example:"Can I pick your brains about the marketing strategy?"},
+  {idiom:"pull out all the stops",unit:"8",meaning:"to make maximum effort to achieve something",example:"She pulled out all the stops to make the party perfect."},
+  {idiom:"put all one's eggs in one basket",unit:"8",meaning:"to risk everything on a single plan",example:"Don't put all your eggs in one basket — diversify."},
+  {idiom:"strike a balance",unit:"8",meaning:"find a reasonable compromise between two things",example:"You need to strike a balance between work and rest."},
+  {idiom:"teach sb a lesson",unit:"8",meaning:"punish someone so they don't misbehave again",example:"He was grounded for a week to teach him a lesson."},
+  {idiom:"stand on one's own two feet",unit:"8",meaning:"to be independent; not rely on others",example:"It's time to stand on your own two feet."},
+  {idiom:"deal a blow to",unit:"8",meaning:"to cause serious harm to someone or something",example:"The rejection dealt a huge blow to his confidence."},
+];
+
+const TESTS = [
+  {
+    id:"pt1",
+    title:"Progress Test 1",
+    subtitle:"Unit 1 — Vocabulary & Grammar",
+    questions:[
+      {type:"mcq",text:"Our main ________ is to reduce debt by cutting costs.",options:["objective","decision","resolution","desire"],answer:"objective"},
+      {type:"mcq",text:"The discovery of penicillin was a significant medical ________ .",options:["revolution","innovation","novelty","breakthrough"],answer:"breakthrough"},
+      {type:"mcq",text:"Employers are not allowed to discriminate against an applicant because of their social or financial ________ .",options:["past","background","history","precedent"],answer:"background"},
+      {type:"mcq",text:"It's important to project a(n) ________ image during the interview.",options:["upbeat","positive","optimistic","cheerful"],answer:"positive"},
+      {type:"mcq",text:"Aspirin was used as a medicine as far ________ as the 5th century BC.",options:["back","beyond","behind","before"],answer:"back"},
+      {type:"mcq",text:"Competitive ________ is an essential requirement for success in the entertainment industry.",options:["mind","thought","spirit","soul"],answer:"spirit"},
+      {type:"mcq",text:"The brochure stated the hotel was situated ________ beside the sea.",options:["direct","precise","right","exact"],answer:"right"},
+      {type:"mcq",text:"There is a wide ________ of options to choose from with something to suit all tastes.",options:["degree","variance","scale","range"],answer:"range"},
+      {type:"mcq",text:"They say he inherited his money from a ________ relative he had never met.",options:["faraway","remote","distant","slight"],answer:"distant"},
+      {type:"mcq",text:"Carrie doesn't do her own washing, she ________ her little sister to do it for her.",options:["makes","gets","lets","puts"],answer:"gets"},
+      {type:"mcq",text:"When the workload got too much for him, he gave in and decided to ________ .",options:["allot","entrust","assign","delegate"],answer:"delegate"},
+      {type:"mcq",text:"You must complete the Business ________ course before you can progress to the third year programme.",options:["Morals","Values","Rights","Ethics"],answer:"Ethics"},
+      {type:"mcq",text:"For the ________ of rewiring your home, hiring an electrician is a wise move.",options:["aim","purpose","object","intention"],answer:"purpose"},
+      {type:"mcq",text:"He agreed to give me his car for the weekend on ________ that I helped him write his essay.",options:["condition","term","rule","decree"],answer:"condition"},
+      {type:"mcq",text:"The Beatles remain hugely popular among the ________ and the old alike.",options:["youth","young","adolescents","teenagers"],answer:"young"},
+      {type:"mcq",text:"The manager really wanted Anna to join the company; he believed she would be a valuable ________ to his team.",options:["addition","accumulation","supplement","appendage"],answer:"addition"},
+      {type:"mcq",text:"Expect seminars and tutorials to ________ approximately 15% of your time at university.",options:["cover","receive","occupy","complete"],answer:"occupy"},
+      {type:"mcq",text:"Some say that success in today's competitive workplace calls for toughness and ________ .",options:["ruthlessness","rudeness","cruelty","callousness"],answer:"ruthlessness"},
+      {type:"mcq",text:"When he learned that the assistant manager was retiring, he felt this was an opportunity he just had to ________ .",options:["grab","follow","pull","seize"],answer:"seize"},
+      {type:"mcq",text:"For such an old house, it is in excellent ________ .",options:["state","condition","form","shape"],answer:"condition"},
+      {type:"underline",text:"It was a rough {travel / voyage / trip / crossing} and a lot of people on the ferry were seasick.",options:["travel","voyage","trip","crossing"],answer:"crossing"},
+      {type:"underline",text:"Losing weight is a great way to {boost / push / shape / foster} your confidence.",options:["boost","push","shape","foster"],answer:"boost"},
+      {type:"underline",text:"The number {complications / permutations / transformation / incarnations} you can get out of these figures is in the millions.",options:["complications","permutations","transformation","incarnations"],answer:"permutations"},
+      {type:"underline",text:"Having to travel so far to work and back every day is beginning to wear me {off / through / down / in}.",options:["off","through","down","in"],answer:"down"},
+      {type:"underline",text:"Even though it started to rain, Pete carried {through / in / over / on} watering the garden.",options:["through","in","over","on"],answer:"on"},
+      {type:"underline",text:"Even though Joe tries to be nice, he always rubs me up the wrong {side / way / end / time}.",options:["side","way","end","time"],answer:"way"},
+      {type:"underline",text:"I was thinking of going out tonight, but on {stronger / second / better / deeper} thoughts, it might be better to stay in.",options:["stronger","second","better","deeper"],answer:"second"},
+      {type:"underline",text:"John's face was {glistening / glaring / beaming / flashing} when he heard he had won first prize.",options:["glistening","glaring","beaming","flashing"],answer:"beaming"},
+      {type:"underline",text:"Rob {made / passed / sent / offered} so good an impression at the interview that they offered him the job on the spot.",options:["made","passed","sent","offered"],answer:"made"},
+      {type:"underline",text:"Although he wasn't the star of the film, Keanu Reeves {took / robbed / grabbed / stole} the show.",options:["took","robbed","grabbed","stole"],answer:"stole"},
+    ]
+  },
+  {
+    id:"pt2",
+    title:"Progress Test 2",
+    subtitle:"Unit 2 — Vocabulary & Grammar",
+    questions:[
+      {type:"mcq",text:"The boys have gone on a fishing ________ with their father.",options:["trip","journey","trek","hike"],answer:"trip"},
+      {type:"mcq",text:"The band gave a rousing ________ of the Stones' classic 'Brown Sugar'.",options:["translation","execution","rendition","edition"],answer:"rendition"},
+      {type:"mcq",text:"His voice was barely ________ above the loud music.",options:["listened","audible","loud","clear"],answer:"audible"},
+      {type:"mcq",text:"I think you need a jacket, there's a ________ breeze blowing outside.",options:["chilly","frosty","frigid","glacial"],answer:"chilly"},
+      {type:"mcq",text:"He stood on the ________ of the ship and watched the seagulls dive for fish.",options:["floor","ground","platform","deck"],answer:"deck"},
+      {type:"mcq",text:"The resort boasts a ________ beach and crystal clear sea.",options:["pristine","pure","faultless","untouched"],answer:"pristine"},
+      {type:"mcq",text:"The brother and sister were ________ over who would get to inherit the beach house.",options:["at large","at standstill","at odds","at a loose end"],answer:"at odds"},
+      {type:"mcq",text:"Guests are requested to state their ________ for smoking or non-smoking accommodation.",options:["likeness","preference","care","inclination"],answer:"preference"},
+      {type:"mcq",text:"The city was under ________ for six months before it finally fell.",options:["blockade","cordon","closure","siege"],answer:"siege"},
+      {type:"mcq",text:"It's impossible to travel in the ________ heat of the desert.",options:["bubbling","smoldering","blistering","sizzling"],answer:"blistering"},
+      {type:"mcq",text:"I enjoy taking a ________ bath as soon as I get home from work.",options:["restful","gentle","soothing","mild"],answer:"soothing"},
+      {type:"mcq",text:"Frank has been the ________ of the local history museum for over 10 years now.",options:["curator","escort","dean","conductor"],answer:"curator"},
+      {type:"mcq",text:"He found the fact that Susan had been saving money secretly quite ________ .",options:["discordant","disconcerting","discontenting","discouraging"],answer:"disconcerting"},
+      {type:"mcq",text:"The ceiling-high bookcase swayed for a few seconds, then crashed to the floor with a ________ noise.",options:["vociferous","raucous","boisterous","deafening"],answer:"deafening"},
+      {type:"mcq",text:"Use the ________ to drain the spaghetti, but make sure that you do it quickly.",options:["whisk","colander","saucepan","grater"],answer:"colander"},
+      {type:"mcq",text:"After congratulating his team, the coach left, allowing the players to let their ________ down for a while.",options:["hair","heads","hearts","souls"],answer:"hair"},
+      {type:"mcq",text:"Turn to page 24 to find out at a ________ which courses are available to you.",options:["look","stare","glance","glimpse"],answer:"glance"},
+      {type:"mcq",text:"Mrs Robinson ________ great pride in her cooking.",options:["gets","finds","has","takes"],answer:"takes"},
+      {type:"mcq",text:"Sleep is ________ to our health, and lack of it can lead to many illnesses.",options:["needed","required","essential","desirable"],answer:"essential"},
+      {type:"mcq",text:"The aircraft experienced severe ________ during the final approach, but the pilot kept his cool.",options:["turbulence","instability","unsteadiness","wavering"],answer:"turbulence"},
+      {type:"underline",text:"The road was very {slippery / slick / slimy / greasy} as a result of the overnight frost.",options:["slippery","slick","slimy","greasy"],answer:"slippery"},
+      {type:"underline",text:"Following the accident, Sheila has been advised to take it {careful / slow / gradual / easy} for a while.",options:["careful","slow","gradual","easy"],answer:"easy"},
+      {type:"underline",text:"The company is {into / under / on / in} investigation for suspected tax evasion.",options:["into","under","on","in"],answer:"under"},
+      {type:"underline",text:"How do you {suppose / presume / hypothesise / believe} that he got that job without any experience?",options:["suppose","presume","hypothesise","believe"],answer:"suppose"},
+      {type:"underline",text:"The organisers expressed their {dissention / disturbance / discourse / dismay} at the poor attendance figures.",options:["dissention","disturbance","discourse","dismay"],answer:"dismay"},
+      {type:"underline",text:"The notion of organ transplant {avoids / warns / repels / rebukes} most people.",options:["avoids","warns","repels","rebukes"],answer:"repels"},
+      {type:"underline",text:"Visiting the famine victims was a {harrowing / worrying / stressing / terrorising} experience.",options:["harrowing","worrying","stressing","terrorising"],answer:"harrowing"},
+      {type:"underline",text:"Job retraining in middle age is a(n) {unapproachable / disheartening / daunting / demoralising} task for most people.",options:["unapproachable","disheartening","daunting","demoralising"],answer:"daunting"},
+      {type:"underline",text:"Asking the staff to take a pay cut was a(n) {absurd / abnormal / absent} suggestion.",options:["absurd","abnormal","absent"],answer:"absurd"},
+      {type:"underline",text:"Negotiations between the union and the management are at a {stoppage / pause / hurdle / standstill}.",options:["stoppage","pause","hurdle","standstill"],answer:"standstill"},
+    ]
+  },
+  {
+    id:"pt4",
+    title:"Progress Test 4",
+    subtitle:"Unit 4 — Law & Society",
+    questions:[
+      {type:"mcq",text:"The suspect was seen ________ with intent outside of the jewellery store.",options:["lying","loitering","waiting","standing"],answer:"loitering"},
+      {type:"mcq",text:"The careless driver was charged with ________ .",options:["manslaughter","killing","murder","homicide"],answer:"manslaughter"},
+      {type:"mcq",text:"The ________ asked the judge to impose a life sentence because of the severity of the crime.",options:["accuser","critic","prosecutor","juror"],answer:"prosecutor"},
+      {type:"mcq",text:"The decision to build a nuclear reactor in the area ________ a very strong reaction from the local community.",options:["raised","originated","developed","produced"],answer:"produced"},
+      {type:"mcq",text:"Paul's ability to ________ a challenge made him the perfect candidate to head up the new sales division.",options:["control","handle","run","order"],answer:"handle"},
+      {type:"mcq",text:"Several members of the environmental ________ group were arrested at the scene.",options:["force","stressing","compelling","pressure"],answer:"pressure"},
+      {type:"mcq",text:"David Sylvester is considered to be a ________ authority on modern art.",options:["leading","first","premier","main"],answer:"leading"},
+      {type:"mcq",text:"Amnesty International is an internationally recognised ________ organisation.",options:["humanitarian","people's","human","popular"],answer:"humanitarian"},
+      {type:"mcq",text:"Travellers should have no problem finding assistance as the organisation is ________ in several other European countries.",options:["acted for","represented","embodied","stood for"],answer:"represented"},
+      {type:"mcq",text:"The documentary skilfully depicts a nation ________ crisis.",options:["in","on","under","at"],answer:"in"},
+      {type:"mcq",text:"In Britain, ________ authorities are responsible for handling the budgets of public services.",options:["regional","native","local","resident"],answer:"local"},
+      {type:"mcq",text:"You'll have to go into the bank if you want money, the cash machine isn't ________ correctly.",options:["practising","serving","exercising","functioning"],answer:"functioning"},
+      {type:"mcq",text:"It's time the government ________ a stand against tax evaders and began prosecuting them.",options:["had","took","got","gave"],answer:"took"},
+      {type:"mcq",text:"I'd like to make ________ for crashing your car. Let me pay for the repairs.",options:["improvements","corrections","amends","adjustments"],answer:"amends"},
+      {type:"mcq",text:"I don't want to sound like I'm ________ the law, but if you don't keep the noise down, you'll have to leave.",options:["putting in","laying down","passing over","giving over"],answer:"laying down"},
+      {type:"mcq",text:"The painting's value goes ________ economic measurement; it also has sentimental value.",options:["far from","ahead of","beyond","outside"],answer:"beyond"},
+      {type:"mcq",text:"It's the government's responsibility to ________ for the sick.",options:["care","treat","guard","cure"],answer:"care"},
+      {type:"mcq",text:"Sharon ________ the old man when she did some volunteer work at the shelter.",options:["friend","became friends","made friends","befriended"],answer:"befriended"},
+      {type:"mcq",text:"Nathan is taking part in a research ________ on the effects of GM foods.",options:["job","task","mission","project"],answer:"project"},
+      {type:"mcq",text:"America holds ________ elections every four years.",options:["presidential","president","presiding","presided"],answer:"presidential"},
+    ]
+  },
+  {
+    id:"pt7",
+    title:"Progress Test 7",
+    subtitle:"Unit 7 — Health & Medicine",
+    questions:[
+      {type:"mcq",text:"The front layer of the eye is called the ________ .",options:["eyelid","cornea","pupil","eyelash"],answer:"cornea"},
+      {type:"mcq",text:"Jeff's constant coughing and ________ is a sign he should give up smoking.",options:["wheezing","whooshing","whistling","whining"],answer:"wheezing"},
+      {type:"mcq",text:"The operation left him with a small ________ on his left cheek.",options:["line","graze","injury","scar"],answer:"scar"},
+      {type:"mcq",text:"Arthritis causes the joints to become swollen and ________ .",options:["inflamed","flaming","flammable","inflammable"],answer:"inflamed"},
+      {type:"mcq",text:"You shouldn't drive while taking this medication as it can cause ________ vision.",options:["hazy","misty","vague","blurred"],answer:"blurred"},
+      {type:"mcq",text:"He had to withdraw from the race because of a ________ muscle.",options:["dragged","sprained","hung","pulled"],answer:"pulled"},
+      {type:"mcq",text:"Following her collapse from exhaustion, the doctor recommended lots of bed ________ .",options:["sleep","rest","stay","leisure"],answer:"rest"},
+      {type:"mcq",text:"The races were cancelled because the race ________ was waterlogged.",options:["ring","rink","tarmac","track"],answer:"track"},
+      {type:"mcq",text:"'I've had a ________ pain in my side all day.' 'It's probably indigestion.'",options:["whimpering","nagging","pestering","muttering"],answer:"nagging"},
+      {type:"mcq",text:"A protective ________ will not only protect you if you fall but will also prevent injury from falling rocks from above.",options:["cap","helmet","beret","bonnet"],answer:"helmet"},
+      {type:"mcq",text:"The doctors think that there might be ________ bleeding.",options:["inside","internal","innate","ingrown"],answer:"internal"},
+      {type:"mcq",text:"Once released from the hospital, you'll have to return for another six weeks of outpatient ________ .",options:["action","dealing","handling","treatment"],answer:"treatment"},
+      {type:"mcq",text:"We were invited to watch the game from the ________ box.",options:["executive","luxury","managerial","special"],answer:"executive"},
+      {type:"mcq",text:"________ swimming requires very high levels of fitness, as well as ability to move gracefully.",options:["Simultaneous","Synchronised","Timely","Coordinated"],answer:"Synchronised"},
+      {type:"mcq",text:"Carol won't be back at work for some time, she's suffered a ________ breakdown.",options:["mind","mental","psychic","nerve"],answer:"mental"},
+      {type:"mcq",text:"You have to have nerves of ________ to be an air traffic controller.",options:["iron","metal","steel","granite"],answer:"steel"},
+      {type:"mcq",text:"James never shows his emotions; no matter what happens, he always keeps a stiff upper ________ .",options:["mouth","eye","head","lip"],answer:"lip"},
+      {type:"mcq",text:"Dave's been involved in a ________ accident at work. He's been taken to hospital.",options:["wrong","bad","faulty","critical"],answer:"bad"},
+      {type:"mcq",text:"Alternative medicine is ________ popularity in the West.",options:["gaining","adding","taking","collecting"],answer:"gaining"},
+      {type:"mcq",text:"The injury destroyed his hopes of being ________ world champion.",options:["peaked","crowned","awarded","topped"],answer:"crowned"},
+    ]
+  },
+  {
+    id:"pt8",
+    title:"Progress Test 8",
+    subtitle:"Unit 8 — Education & Learning",
+    questions:[
+      {type:"mcq",text:"A: 'I liked the music to that film.' B: 'Yes. The ________ was written by Elton John.'",options:["script","lines","score","writing"],answer:"score"},
+      {type:"mcq",text:"She didn't go to university, she got her MA through distance ________ .",options:["schooling","learning","education","teaching"],answer:"learning"},
+      {type:"mcq",text:"The government will pay the ________ fees for those who go on to train as teachers.",options:["tuition","schooling","teaching","learning"],answer:"tuition"},
+      {type:"mcq",text:"Linda passed all of her exams with flying ________ .",options:["ease","colours","speed","looks"],answer:"colours"},
+      {type:"mcq",text:"We engaged in a ________ debate on the causes of truancy.",options:["vivid","alive","living","lively"],answer:"lively"},
+      {type:"mcq",text:"Pete says he doesn't need to study because he's awfully good at ________ .",options:["jamming","cramming","clamping","ramming"],answer:"cramming"},
+      {type:"mcq",text:"Go through this document and ________ any discrepancies with a coloured marker.",options:["show up","stress","emphasise","highlight"],answer:"highlight"},
+      {type:"mcq",text:"If you want to draw a perfect circle, you'll have to use a ________ .",options:["drawer","roller","ruler","compass"],answer:"compass"},
+      {type:"mcq",text:"In order to carry out this experiment, you need a test ________ and bunsen burner.",options:["tube","cylinder","hose","pipe"],answer:"tube"},
+      {type:"mcq",text:"The information contained in this guide book is too ________ to be of any use.",options:["archaic","antiquated","early","outdated"],answer:"outdated"},
+      {type:"mcq",text:"I didn't realise Jean had such a ________ singing voice.",options:["pleasurable","pleased","pleasant","pleasure"],answer:"pleasant"},
+      {type:"mcq",text:"My grandfather didn't have a(n) ________ education but he was an avid reader.",options:["standard","formal","official","prescribed"],answer:"formal"},
+      {type:"mcq",text:"Shirley gets away with handing in her homework late because she's the teacher's ________ .",options:["bird","dog","pet","cat"],answer:"pet"},
+      {type:"mcq",text:"Although she was dedicated, Tania failed to make the ________ as a professional dancer.",options:["success","top","grade","mark"],answer:"grade"},
+      {type:"mcq",text:"Among the ________ at the fair there is an aromatherapy and massage tent.",options:["attractions","appeals","temptations","enticements"],answer:"attractions"},
+      {type:"mcq",text:"If you think you have a(n) ________ complaint, please put it in writing.",options:["lawful","authorised","legitimate","permissible"],answer:"legitimate"},
+      {type:"mcq",text:"All the major heads of state were present at the ________ of the agreement.",options:["sign","signature","signing","signal"],answer:"signing"},
+      {type:"mcq",text:"Ed knows London like the back of his ________ . He used to be a cab driver.",options:["head","hand","mind","life"],answer:"hand"},
+      {type:"mcq",text:"Applicants are required to pay a small registration ________ of £15.00 towards administration costs.",options:["cash","prize","fee","bill"],answer:"fee"},
+      {type:"mcq",text:"They don't need to advertise, they get most of their business by word of ________ .",options:["mouth","legend","myth","ear"],answer:"mouth"},
+    ]
+  }
+];
+
+let activeUnit = 'all';
+let activeIdiomUnit = 'all';
+let currentTest = null;
+let answered = {};
+let checked = false;
+
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('visible');
+  event.target.classList.add('active');
+}
+
+function buildVocabGrid() {
+  const grid = document.getElementById('vocab-grid');
+  grid.innerHTML = '';
+  const search = document.getElementById('vocab-search').value.toLowerCase();
+  const filtered = VOCAB.filter(v => {
+    const unitOk = activeUnit === 'all' || v.unit === activeUnit;
+    const searchOk = !search || v.word.toLowerCase().includes(search) || v.meaning.toLowerCase().includes(search);
+    return unitOk && searchOk;
+  });
+  filtered.forEach((v, i) => {
+    const card = document.createElement('div');
+    card.className = 'flashcard';
+    card.innerHTML = `<div class="unit-tag">Unit ${v.unit}</div><div class="word">${v.word}</div><div class="type">${v.type}</div><div class="flip-hint">tap to reveal</div><div class="back"><div class="meaning">${v.meaning}</div><div class="example">"${v.example}"</div>${v.prep ? `<div class="prep">Prep: <span>${v.prep}</span></div>` : ''}</div>`;
+    card.onclick = () => { card.classList.toggle('flipped'); card.querySelector('.flip-hint').style.display = card.classList.contains('flipped') ? 'none' : ''; };
+    grid.appendChild(card);
+  });
+  if (!filtered.length) grid.innerHTML = '<p style="color:var(--text3);padding:2rem">No results found.</p>';
+}
+
+function filterUnit(unit, btn) {
+  activeUnit = unit;
+  document.querySelectorAll('#unit-strip .unit-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildVocabGrid();
+}
+
+function filterCards() { buildVocabGrid(); }
+
+function buildIdiomGrid() {
+  const grid = document.getElementById('idiom-grid');
+  grid.innerHTML = '';
+  const filtered = IDIOMS.filter(i => activeIdiomUnit === 'all' || i.unit === activeIdiomUnit);
+  filtered.forEach(id => {
+    const card = document.createElement('div');
+    card.className = 'idiom-card';
+    card.innerHTML = `<div class="idiom-text">"${id.idiom}"</div><div class="unit-tag">Unit ${id.unit}</div><div class="back" style="display:none"><div class="meaning" style="color:var(--teal);font-size:13px;font-weight:500;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">${id.meaning}</div><div class="example" style="font-size:12px;color:var(--text2);font-style:italic;margin-top:6px">"${id.example}"</div></div>`;
+    card.onclick = () => {
+      card.classList.toggle('flipped');
+      const back = card.querySelector('.back');
+      back.style.display = card.classList.contains('flipped') ? 'block' : 'none';
+    };
+    grid.appendChild(card);
+  });
+}
+
+function filterIdiomUnit(unit, btn) {
+  activeIdiomUnit = unit;
+  document.querySelectorAll('#section-idioms .unit-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildIdiomGrid();
+}
+
+function buildTestSelector() {
+  const sel = document.getElementById('test-selector');
+  sel.innerHTML = '';
+  TESTS.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'test-card';
+    card.innerHTML = `<h3>${t.title}</h3><p>${t.subtitle}</p><div class="q-count">${t.questions.length} questions · Multiple choice</div>`;
+    card.onclick = () => startTest(t.id);
+    sel.appendChild(card);
+  });
+}
+
+function startTest(id) {
+  currentTest = TESTS.find(t => t.id === id);
+  answered = {};
+  checked = false;
+  document.getElementById('test-selector-view').style.display = 'none';
+  document.getElementById('test-view').style.display = 'block';
+  document.getElementById('test-view-title').textContent = currentTest.title;
+  document.getElementById('test-view-meta').textContent = currentTest.questions.length + ' questions';
+  document.getElementById('score-banner').style.display = 'none';
+  document.getElementById('reset-btn').style.display = 'none';
+  renderQuestions();
+  updateProgress();
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+  currentTest.questions.forEach((q, qi) => {
+    const qcard = document.createElement('div');
+    qcard.className = 'question-card';
+    qcard.id = 'q-' + qi;
+    const displayText = q.text.replace(/{([^}]+)}/g, '<strong>$1</strong>');
+    let optHTML = '<div class="options">';
+    q.options.forEach((opt, oi) => {
+      const label = String.fromCharCode(65 + oi);
+      optHTML += `<button class="option-btn" id="opt-${qi}-${oi}" onclick="selectAnswer(${qi}, '${opt}')">${label}. ${opt}</button>`;
+    });
+    optHTML += '</div>';
+    qcard.innerHTML = `<div class="q-number">Question ${qi + 1}</div><div class="q-text">${displayText}</div>${optHTML}<div class="feedback-text" id="fb-${qi}"></div>`;
+    container.appendChild(qcard);
+  });
+}
+
+function selectAnswer(qi, opt) {
+  if (checked) return;
+  answered[qi] = opt;
+  const q = currentTest.questions[qi];
+  q.options.forEach((o, oi) => {
+    document.getElementById('opt-' + qi + '-' + oi).classList.remove('correct','wrong');
+    document.getElementById('opt-' + qi + '-' + oi).style.borderColor = '';
+  });
+  q.options.forEach((o, oi) => {
+    if (o === opt) { document.getElementById('opt-' + qi + '-' + oi).style.borderColor = 'var(--accent2)'; }
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = currentTest.questions.length;
+  const done = Object.keys(answered).length;
+  document.getElementById('progress-bar').style.width = (done / total * 100) + '%';
+}
+
+function checkAll() {
+  checked = true;
+  let score = 0;
+  currentTest.questions.forEach((q, qi) => {
+    const userAns = answered[qi];
+    const fb = document.getElementById('fb-' + qi);
+    q.options.forEach((o, oi) => {
+      const btn = document.getElementById('opt-' + qi + '-' + oi);
+      btn.disabled = true;
+      btn.style.borderColor = '';
+      if (o === q.answer) btn.classList.add('correct');
+      else if (o === userAns && userAns !== q.answer) btn.classList.add('wrong');
+    });
+    if (userAns === q.answer) {
+      score++;
+      fb.className = 'feedback-text correct-fb show';
+      fb.textContent = '✓ Correct!';
+    } else {
+      fb.className = 'feedback-text wrong-fb show';
+      fb.textContent = userAns ? `✗ Your answer: "${userAns}" — Correct: "${q.answer}"` : `✗ Not answered — Correct: "${q.answer}"`;
+    }
+  });
+  const pct = Math.round(score / currentTest.questions.length * 100);
+  const banner = document.getElementById('score-banner');
+  banner.style.display = 'block';
+  document.getElementById('score-num').textContent = score + '/' + currentTest.questions.length;
+  document.getElementById('score-label').textContent = pct + '% — ' + (pct >= 80 ? 'Excellent work!' : pct >= 60 ? 'Good effort, keep reviewing!' : 'Keep practising — review the flashcards!');
+  document.getElementById('reset-btn').style.display = 'inline-block';
+  banner.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function resetTest() {
+  startTest(currentTest.id);
+}
+
+function backToSelector() {
+  document.getElementById('test-selector-view').style.display = 'block';
+  document.getElementById('test-view').style.display = 'none';
+  currentTest = null;
+}
+
+buildVocabGrid();
+buildIdiomGrid();
+buildTestSelector();
+</script>
+</body>
+</html>

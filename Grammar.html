@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1814;--ink2:#3d3a33;--ink3:#6b6760;
+  --paper:#faf8f4;--card:#ffffff;--accent:#c0392b;--accent2:#e67e22;--gold:#b8860b;
+  --teal:#0f6e56;--teal-bg:#e1f5ee;--teal-border:#1d9e75;
+  --rule:rgba(26,24,20,0.12);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#e8e4dc;--ink2:#b8b4ac;--ink3:#888480;--paper:#18160f;--card:#1e1c15;--rule:rgba(232,228,220,0.1);--teal-bg:rgba(15,110,86,0.15);--teal-border:#1d9e75}
+}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.7;min-height:100vh}
+.site-header{text-align:center;padding:56px 24px 40px;border-bottom:1px solid var(--rule);position:relative;overflow:hidden}
+.site-header::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 28px,var(--rule) 28px,var(--rule) 29px);pointer-events:none;opacity:.4}
+.eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
+.site-title{font-family:var(--serif);font-size:clamp(32px,6vw,58px);font-weight:900;color:var(--ink);line-height:1.1;margin-bottom:8px}
+.site-title em{color:var(--accent);font-style:italic}
+.site-sub{font-size:14px;color:var(--ink3);max-width:420px;margin:0 auto}
+nav{display:flex;gap:2px;padding:0 24px;border-bottom:1px solid var(--rule);overflow-x:auto;background:var(--card)}
+.tab{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--ink3);padding:14px 18px;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab.exam-tab.active{color:var(--teal);border-bottom-color:var(--teal)}
+.page{display:none;max-width:820px;margin:0 auto;padding:40px 24px 80px}
+.page.active{display:block}
+.chapter{margin-bottom:48px}
+.ch-num{font-family:var(--sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:6px}
+.ch-num.teal{color:var(--teal)}
+.ch-title{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.section-title{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);margin:28px 0 12px}
+p{margin-bottom:12px;color:var(--ink2)}
+strong{color:var(--ink);font-weight:500}
+code{font-family:monospace;font-size:13px;background:rgba(192,57,43,.08);color:var(--accent);padding:1px 5px;border-radius:3px}
+.rule-card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px 24px;margin:16px 0}
+.rule-card.highlight{border-left:3px solid var(--accent)}
+.rule-card.teal-hl{border-left:3px solid var(--teal-border)}
+.rule-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:500;margin-bottom:8px}
+.example-block{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:14px 18px;margin:10px 0;font-size:14px}
+.example-block .ex-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;font-weight:500}
+.example-block .ex-sent{color:var(--ink);margin-bottom:4px}
+.example-block .ex-sent em{font-style:normal;font-weight:500;color:var(--accent)}
+.example-block .ex-sent.teal-em em{color:var(--teal)}
+.example-block .ex-sent.wrong{color:var(--ink3);text-decoration:line-through}
+.formula{display:inline-flex;align-items:center;gap:8px;background:rgba(192,57,43,.06);border:1px solid rgba(192,57,43,.2);border-radius:6px;padding:8px 14px;font-size:13.5px;font-weight:500;color:var(--ink);margin:8px 0;flex-wrap:wrap}
+.formula span{color:var(--accent)}
+.formula.teal-f{background:rgba(15,110,86,.06);border-color:rgba(15,110,86,.2)}
+.formula.teal-f span{color:var(--teal)}
+.formula .arrow{color:var(--ink3)}
+.comp-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+.comp-table th{background:rgba(192,57,43,.07);padding:10px 14px;text-align:left;font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);border-bottom:1px solid var(--rule)}
+.comp-table.teal-t th{background:rgba(15,110,86,.07)}
+.comp-table td{padding:10px 14px;border-bottom:1px solid var(--rule);color:var(--ink2);vertical-align:top}
+.comp-table tr:last-child td{border-bottom:none}
+.callout{background:rgba(230,126,34,.07);border:1px solid rgba(230,126,34,.25);border-radius:8px;padding:14px 18px;margin:16px 0;font-size:13.5px}
+.callout.teal-c{background:var(--teal-bg);border-color:rgba(29,158,117,.3)}
+.callout .callout-head{font-weight:500;color:var(--accent2);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.callout.teal-c .callout-head{color:var(--teal)}
+.steps{counter-reset:step;margin:16px 0}
+.step{display:flex;gap:14px;margin-bottom:12px;align-items:flex-start}
+.step-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.step-num.teal-n{background:var(--teal)}
+.step-body{font-size:14px;color:var(--ink2);padding-top:3px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:3px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.tag-red{background:rgba(192,57,43,.1);color:var(--accent)}
+.tag-teal{background:var(--teal-bg);color:var(--teal)}
+.tag-gold{background:rgba(184,134,11,.1);color:var(--gold)}
+.divider{height:1px;background:var(--rule);margin:32px 0}
+ul.clist{list-style:none;padding:0;margin:8px 0}
+ul.clist li{padding:5px 0;padding-left:18px;position:relative;font-size:14px;color:var(--ink2)}
+ul.clist li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:12px;top:6px}
+ul.clist.teal-list li::before{color:var(--teal)}
+
+/* ── EXAM PAGE SPECIFICS ── */
+.exam-intro{background:var(--teal-bg);border:1px solid rgba(29,158,117,.25);border-radius:10px;padding:18px 22px;margin-bottom:36px;font-size:14px;color:var(--ink2)}
+.exam-intro strong{color:var(--teal)}
+
+/* Rule items styled as expandable cards */
+.rule-item{background:var(--card);border:1px solid var(--rule);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.rule-item-head{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;user-select:none}
+.rule-item-head:hover{background:var(--paper)}
+.rule-item-icon{width:28px;height:28px;border-radius:50%;background:var(--teal-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:500;color:var(--teal)}
+.rule-item-title{font-size:14px;font-weight:500;color:var(--ink);flex:1}
+.rule-item-chevron{font-size:16px;color:var(--ink3);transition:transform .25s}
+.rule-item.open .rule-item-chevron{transform:rotate(180deg)}
+.rule-item-body{display:none;padding:0 20px 18px;border-top:1px solid var(--rule)}
+.rule-item.open .rule-item-body{display:block}
+.rule-body-prose{font-size:14px;color:var(--ink2);margin:12px 0 8px}
+.ex-quote{background:var(--paper);border-left:2px solid var(--teal-border);padding:10px 14px;border-radius:0;margin-top:10px;font-size:13.5px;color:var(--ink2);font-style:italic}
+.ex-quote::before{content:'e.g. ';font-style:normal;font-weight:500;color:var(--teal);font-size:12px}
+
+/* ── QUIZ ── */
+#quiz-page{padding-top:32px}
+.quiz-header{text-align:center;margin-bottom:32px}
+.quiz-header h2{font-family:var(--serif);font-size:28px;font-weight:700;margin-bottom:6px}
+.quiz-header p{font-size:13.5px;color:var(--ink3)}
+.quiz-progress{display:flex;gap:4px;justify-content:center;margin-bottom:32px}
+.q-dot{width:8px;height:8px;border-radius:50%;background:var(--rule);transition:background .3s}
+.q-dot.done{background:var(--accent)}
+.q-dot.current{background:var(--accent2)}
+.q-card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:28px;margin-bottom:20px}
+.q-num{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:500}
+.q-text{font-family:var(--serif);font-size:17px;font-weight:400;color:var(--ink);line-height:1.55;margin-bottom:20px}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border:1px solid var(--rule);border-radius:8px;cursor:pointer;background:var(--card);transition:all .2s;font-size:14px;color:var(--ink2);text-align:left;width:100%}
+.opt:hover:not(.locked){background:var(--paper);border-color:rgba(192,57,43,.3)}
+.opt .opt-key{flex-shrink:0;width:22px;height:22px;border-radius:50%;border:1px solid var(--rule);font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;color:var(--ink3);transition:all .2s}
+.opt.selected .opt-key{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.correct{background:rgba(39,174,96,.06);border-color:rgba(39,174,96,.4)}
+.opt.correct .opt-key{background:#27ae60;border-color:#27ae60;color:#fff}
+.opt.wrong{background:rgba(192,57,43,.05);border-color:rgba(192,57,43,.3)}
+.opt.wrong .opt-key{background:var(--accent);border-color:var(--accent);color:#fff}
+.explanation{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:16px 20px;margin-top:16px;font-size:13.5px;display:none}
+.explanation.show{display:block}
+.explanation .ex-verdict{font-weight:500;margin-bottom:8px}
+.explanation .ex-verdict.right{color:#27ae60}
+.explanation .ex-verdict.wrong2{color:var(--accent)}
+.explanation p{font-size:13px;color:var(--ink2);margin-bottom:0}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.btn{padding:10px 22px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .2s;font-family:var(--sans)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#a93226}
+.btn-ghost{background:transparent;border:1px solid var(--rule);color:var(--ink3)}
+.btn-ghost:hover{background:var(--paper)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.score-card{text-align:center;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:48px 32px;margin-top:16px}
+.score-big{font-family:var(--serif);font-size:72px;font-weight:900;color:var(--accent);line-height:1}
+.score-label{font-size:14px;color:var(--ink3);margin-top:8px}
+.score-msg{font-size:17px;font-weight:500;color:var(--ink);margin:20px 0 8px}
+svg text{font-family:var(--sans)!important}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="eyebrow">Synthesized from Upstream Grammar Reference & El Moaasser</div>
+  <h1 class="site-title">Advanced <em>Grammar</em><br>Reference</h1>
+  <p class="site-sub">C1 level • 9 core topics • past exam notes • 10-question crucible test</p>
+</header>
+
+<nav>
+  <button class="tab active" onclick="showPage('ref',this)">Revision Notes</button>
+  <button class="tab exam-tab" onclick="showPage('exam',this)">Past Exam Notes</button>
+  <button class="tab" onclick="showPage('quiz',this)">Practice Test</button>
+</nav>
+
+<!-- ═══════════════ REFERENCE PAGE ═══════════════ -->
+<div id="ref-page" class="page active">
+  <div class="chapter">
+    <div class="ch-num">Chapter 1</div>
+    <h2 class="ch-title">Advanced Verb Tenses & Aspect</h2>
+    <div class="section-title">1.1 Present Perfect Continuous vs. Past Perfect Continuous</div>
+    <p>Examiners love testing the subtle differences between these tenses, especially regarding <strong>duration</strong> and <strong>visible results</strong>.</p>
+    <table class="comp-table">
+      <thead><tr><th>Tense</th><th>Structure</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Present Perfect Continuous</strong></td><td><code>has/have been + V-ing</code></td><td>Action started in past, still continuing or just stopped with visible present result</td></tr>
+        <tr><td><strong>Past Perfect Continuous</strong></td><td><code>had been + V-ing</code></td><td>Duration of an action before another past event</td></tr>
+      </tbody>
+    </table>
+    <div class="example-block">
+      <div class="ex-label">Examples</div>
+      <div class="ex-sent">He <em>is exhausted</em> because he <em>has been working</em> all day.</div>
+      <div class="ex-sent">By the time the manager arrived, the team <em>had been waiting</em> for two hours.</div>
+    </div>
+    <div class="callout">
+      <div class="callout-head">Tricky Exceptions</div>
+      <ul class="clist">
+        <li><strong>Stative Verbs</strong> (know, believe, belong, like) — never use continuous. Use simple form: <em>"I had known him for five years."</em></li>
+        <li><strong>Passive Voice</strong> — continuous forms rarely used in passive. Use simple perfect passive: <code>had been + V3</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num">Chapter 2</div>
+    <h2 class="ch-title">Advanced Conditionals & Inversion</h2>
+    <div class="section-title">2.1 Mixed Conditionals</div>
+    <p>Mixed conditionals combine parts of Type 2 (unreal present) and Type 3 (unreal past).</p>
+    <div id="mixed-cond-diagram"></div>
+    <table class="comp-table">
+      <thead><tr><th>Type</th><th>Structure</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag tag-red">3/2</span></td><td><code>If + Past Perfect, would + bare inf.</code></td><td>Past condition → Present result</td></tr>
+        <tr><td><span class="tag tag-gold">2/3</span></td><td><code>If + Past Simple, would have + V3</code></td><td>Present fact → Past result</td></tr>
+      </tbody>
+    </table>
+    <div class="example-block">
+      <div class="ex-label">Type 3/2 — Past Condition → Present Result</div>
+      <div class="ex-sent">If I <em>had won</em> the lottery last year, I <em>would be</em> a millionaire now.</div>
+      <div class="ex-sent">If she <em>had taken</em> the doctor's advice, she <em>wouldn't be</em> sick today.</div>
+    </div>
+    <div class="example-block">
+      <div class="ex-label">Type 2/3 — Present Fact → Past Result</div>
+      <div class="ex-sent">If I <em>were</em> a better speaker, I <em>would have gotten</em> the promotion yesterday.</div>
+      <div class="ex-sent">If we <em>didn't live</em> so far away, we <em>would have attended</em> the wedding.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="section-title">2.2 Conditional Inversions <span class="tag tag-red">Highly Tested</span></div>
+    <p>Drop "if" and invert the subject and auxiliary verb to make conditionals more formal.</p>
+    <div class="rule-card highlight">
+      <div class="rule-label">First Conditional — Should</div>
+      <div class="formula"><span>Should</span> + Subject + V1</div>
+      <div class="example-block"><div class="ex-sent"><em>Should you require</em> further assistance, please contact the front desk.</div></div>
+    </div>
+    <div class="rule-card highlight">
+      <div class="rule-label">Second Conditional — Were</div>
+      <div class="formula"><span>Were</span> + Subject + to + V1</div>
+      <div class="example-block"><div class="ex-sent"><em>Were the board to reject</em> the proposal, we would lose our funding.</div></div>
+    </div>
+    <div class="rule-card highlight">
+      <div class="rule-label">Third Conditional — Had</div>
+      <div class="formula"><span>Had</span> + Subject + V3</div>
+      <div class="example-block"><div class="ex-sent"><em>Had I known</em> about the traffic, I would have taken a different route.</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="section-title">2.3 Negative & Time Adverb Inversion <span class="tag tag-red">Highly Tested</span></div>
+    <div class="callout">
+      <div class="callout-head">Step-by-Step Logic</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-body">Place the negative adverb at the beginning.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body">Immediately invert the past perfect auxiliary (<code>had</code>) and the subject.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body">Use <strong>than</strong> for "no sooner" — use <strong>when</strong> for "hardly / scarcely".</div></div>
+      </div>
+    </div>
+    <table class="comp-table">
+      <thead><tr><th>Adverb</th><th>Connector</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>No sooner</strong></td><td><code>than</code></td><td><em>No sooner had I checked my email than I went to bed.</em></td></tr>
+        <tr><td><strong>Hardly</strong></td><td><code>when</code></td><td><em>Hardly had she walked in the door when the phone rang.</em></td></tr>
+        <tr><td><strong>Scarcely</strong></td><td><code>when</code></td><td><em>Scarcely had we finished dinner when the guests arrived.</em></td></tr>
+        <tr><td><strong>Never before</strong></td><td>—</td><td><em>Never before have I seen such beautiful architecture.</em></td></tr>
+        <tr><td><strong>Rarely</strong></td><td>—</td><td><em>Rarely does he visit his hometown anymore.</em></td></tr>
+      </tbody>
+    </table>
+    <div class="divider"></div>
+    <div class="section-title">2.4 The "Only if" Inversion — Tricky Exception</div>
+    <div class="callout">
+      <div class="callout-head">Key Rule</div>
+      When a sentence begins with <strong>"Only if"</strong>, inversion does not happen in the "if" clause. It happens in the <strong>main clause</strong>.
+    </div>
+    <div class="example-block">
+      <div class="ex-sent"><em>Only if</em> you really like Beethoven <em>is it</em> worth coming tonight.</div>
+      <div class="ex-sent"><em>Only if</em> it rains <em>will the match</em> be cancelled.</div>
+    </div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num">Chapter 3</div>
+    <h2 class="ch-title">The Causative Form</h2>
+    <p>The causative is used when you arrange for someone else to do something for you.</p>
+    <div class="rule-card">
+      <div class="rule-label">3.1 Passive Causative — Focus on the action done to the object</div>
+      <div class="formula"><span>Have / Get</span> + Object + V3</div>
+      <div class="example-block">
+        <div class="ex-sent">I <em>had my car repaired</em> yesterday.</div>
+        <div class="ex-sent">She is going to <em>get her hair cut</em> tomorrow.</div>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-label">3.2 Active Causative — Mention who does the action</div>
+      <table class="comp-table" style="margin-top:8px">
+        <thead><tr><th>Verb</th><th>Pattern</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><code>have</code></td><td>have + Person + Base Verb</td><td><em>The manager had the assistant print the reports.</em></td></tr>
+          <tr><td><code>get</code></td><td>get + Person + to + Base Verb</td><td><em>The manager got the assistant to print the reports.</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num">Chapter 4</div>
+    <h2 class="ch-title">Reported Speech: Advanced Verb Patterns</h2>
+    <table class="comp-table">
+      <thead><tr><th>Pattern</th><th>Verbs</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Verb + Gerund (V-ing)</strong></td><td>admit, deny, recommend, suggest</td><td><em>He denied stealing the money.</em></td></tr>
+        <tr><td><strong>Verb + Infinitive</strong></td><td>agree, offer, promise, refuse, threaten</td><td><em>They offered to give us a ride.</em></td></tr>
+        <tr><td><strong>Verb + Object + Infinitive</strong></td><td>advise, ask, convince, warn</td><td><em>The doctor advised me to exercise.</em></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num">Chapter 5</div>
+    <h2 class="ch-title">Participle Clauses & Relative Clause Reductions</h2>
+    <div class="rule-card highlight">
+      <div class="rule-label">Active Voice → Present Participle (-ing)</div>
+      <div class="example-block">
+        <div class="ex-label">Reduced</div>
+        <div class="ex-sent">The man <em>standing</em> by the door is my uncle.</div>
+      </div>
+    </div>
+    <div class="rule-card highlight">
+      <div class="rule-label">Passive Voice → Past Participle (V3)</div>
+      <div class="example-block">
+        <div class="ex-label">Reduced</div>
+        <div class="ex-sent">The book <em>written</em> by Orwell is a masterpiece.</div>
+      </div>
+    </div>
+    <div class="section-title">5.2 Perfect Participles — <code>Having + V3</code></div>
+    <div class="example-block">
+      <div class="ex-sent">Active: <em>Having finished</em> his homework, he went out to play.</div>
+      <div class="ex-sent">Passive: <em>Having been promoted</em>, she moved to a larger office.</div>
+    </div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num">Chapter 6</div>
+    <h2 class="ch-title">Articles: Institutional Usage</h2>
+    <table class="comp-table">
+      <thead><tr><th>Article</th><th>When</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Zero Article (Ø)</strong></td><td>Goes for primary purpose</td><td><em>Mark was sent to prison. She was taken to hospital.</em></td></tr>
+        <tr><td><strong>Definite Article (the)</strong></td><td>Goes as visitor or other reason</td><td><em>His wife went to the prison to visit him.</em></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num">Chapter 7</div>
+    <h2 class="ch-title">Compound Adjective Hyphenation</h2>
+    <div class="rule-card highlight">
+      <div class="formula"><span>Number</span> - <span>Singular Noun</span> + Noun <span class="arrow">— always hyphenate, never pluralize</span></div>
+    </div>
+    <table class="comp-table">
+      <thead><tr><th>Correct ✓</th><th>Incorrect ✗</th></tr></thead>
+      <tbody>
+        <tr><td><em>a five-year-old son</em></td><td><em>a five-years-old son</em></td></tr>
+        <tr><td><em>a ten-page report</em></td><td><em>a ten-pages report</em></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num">Chapter 8</div>
+    <h2 class="ch-title">Subject–Verb Agreement: Tricky "Gotchas"</h2>
+    <div class="rule-card"><div class="rule-label">Neither/Nor & Either/Or</div><p style="font-size:14px;margin-bottom:10px">Verb agrees with the closest subject.</p><div class="example-block"><div class="ex-sent">Neither the employees nor the <em>manager <strong>is</strong></em> happy.</div></div></div>
+    <div class="rule-card"><div class="rule-label">Every / Each — always singular</div><div class="example-block"><div class="ex-sent"><em>Every</em> boy and girl <em><strong>does</strong></em> volunteer work.</div></div></div>
+    <div class="rule-card"><div class="rule-label">As well as / Along with — verb agrees with first subject</div><div class="example-block"><div class="ex-sent"><em>The teacher</em>, along with her students, <em><strong>is</strong></em> going on a trip.</div></div></div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num">Chapter 9</div>
+    <h2 class="ch-title">The Make / See / Hear Infinitive Trick</h2>
+    <div class="rule-card highlight">
+      <div class="rule-label">Active Voice → Bare Infinitive (no "to")</div>
+      <div class="example-block"><div class="ex-sent">The teacher <em>made him copy</em> the sentence.</div></div>
+    </div>
+    <div class="rule-card highlight">
+      <div class="rule-label">Passive Voice → Full Infinitive (with "to")</div>
+      <div class="example-block"><div class="ex-sent">He <em>was made to copy</em> the sentence.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PAST EXAM NOTES PAGE ═══════════════ -->
+<div id="exam-page" class="page">
+
+  <div class="exam-intro">
+    <strong>Past Exam Notes</strong> — These rules were extracted directly from historical exam papers. Each entry reflects a pattern that has appeared as a tested question. Click any rule to expand its explanation and example.
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num teal">Section 1</div>
+    <h2 class="ch-title">Verb Tenses & Time Expressions</h2>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">1</div>
+        <div class="rule-item-title">Present Perfect with "since"</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use the present perfect with <strong>"since"</strong> to indicate an action that started in the past and continues to the present.</div>
+        <div class="ex-quote">His health has declined gradually since the accident.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">2</div>
+        <div class="rule-item-title">Past Perfect & Past Perfect Continuous</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use the <strong>past perfect</strong> for an action completed before another past action. Use the <strong>continuous form</strong> for ongoing past actions up to a point in time.</div>
+        <div class="ex-quote">As soon as I arrived home, I realized I had forgotten my phone.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">3</div>
+        <div class="rule-item-title">Future Perfect</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>will have + past participle</strong> for actions that will be completed by a specific future time.</div>
+        <div class="ex-quote">By 2020, we will have bought a new car.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">4</div>
+        <div class="rule-item-title">Future in the Past — "was/were going to"</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>"was/were going to"</strong> to express an intention or prediction made in the past about the future.</div>
+        <div class="ex-quote">I had a feeling that the vacation was going to be a disaster.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">5</div>
+        <div class="rule-item-title">Time Clauses — present for future</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">After time expressions like <strong>as soon as</strong> and <strong>until</strong>, use the present simple or present perfect to refer to future events — never "will".</div>
+        <div class="ex-quote">They are going to have lunch as soon as their father gets home.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num teal">Section 2</div>
+    <h2 class="ch-title">Modals & Degrees of Certainty</h2>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">1</div>
+        <div class="rule-item-title">Past deduction — certainty: "must have"</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>must have + past participle</strong> when you are almost certain something happened in the past.</div>
+        <div class="ex-quote">They left two hours ago, so they must have arrived by now.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">2</div>
+        <div class="rule-item-title">Past deduction — possibility: "could have"</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>could have + past participle</strong> to indicate something was possible in the past but didn't necessarily happen.</div>
+        <div class="ex-quote">The accident could have been worse.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">3</div>
+        <div class="rule-item-title">Lack of obligation — "needn't"</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>"needn't"</strong> to express that an action is not necessary.</div>
+        <div class="ex-quote">I'm quite happy to walk. You needn't drive me home.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">4</div>
+        <div class="rule-item-title">Past obligation — "had to"</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>"had to"</strong> as the past tense of "must" for obligations.</div>
+        <div class="ex-quote">At her first school, she had to wear a blue uniform.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num teal">Section 3</div>
+    <h2 class="ch-title">Conditionals & Unreal Pasts</h2>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">1</div>
+        <div class="rule-item-title">First Conditional structure</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>Present Simple</strong> in the "if" clause and <strong>Future Simple</strong> in the main clause.</div>
+        <div class="ex-quote">If you study hard, you will succeed.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">2</div>
+        <div class="rule-item-title">Second & Third Conditionals</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>would + base verb</strong> for unlikely present/future events (Type 2), and <strong>would have + past participle</strong> for impossible past events (Type 3).</div>
+        <div class="ex-quote">She wouldn't have been tired if she had gone to bed earlier.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">3</div>
+        <div class="rule-item-title">Alternatives to "if" — "in case of", "as long as"</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Words like <strong>"in case of"</strong> (followed by a gerund or noun) and <strong>"as long as"</strong> can substitute "if" depending on context.</div>
+        <div class="ex-quote">The system works as long as markets reward those who devise solutions.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">4</div>
+        <div class="rule-item-title">Wishes about the past — "wish + past perfect"</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>wish + past perfect</strong> to express regrets about past events.</div>
+        <div class="ex-quote">I wish I had changed my car when I had money.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">5</div>
+        <div class="rule-item-title">"It's time" + past simple</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>"It's time + past simple"</strong> to indicate that something should be done now.</div>
+        <div class="ex-quote">It's time you went to work.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num teal">Section 4</div>
+    <h2 class="ch-title">Passive Voice & Causative Verbs</h2>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">1</div>
+        <div class="rule-item-title">Passive formations — tense matching</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Ensure the verb "to be" matches the tense of the sentence before adding the past participle.</div>
+        <div class="ex-quote">By this time next week, the exam results will have been published.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">2</div>
+        <div class="rule-item-title">Passive infinitives after verbs</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>"to be + past participle"</strong> or <strong>"to have been + past participle"</strong> after verbs that take an infinitive.</div>
+        <div class="ex-quote">Randa hoped to be invited to Reham's party.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">3</div>
+        <div class="rule-item-title">Causative with get/have</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>get/have + object + past participle</strong> to indicate someone else is performing the action for you.</div>
+        <div class="ex-quote">We are going to get the house painted before summer.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num teal">Section 5</div>
+    <h2 class="ch-title">Gerunds vs. Infinitives</h2>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">1</div>
+        <div class="rule-item-title">Verbs followed by infinitives</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Verbs like <strong>promise, try</strong> (when meaning an attempt) take the <strong>to + infinitive</strong>.</div>
+        <div class="ex-quote">My sister promised to meet me after school.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">2</div>
+        <div class="rule-item-title">Verbs followed by gerunds</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Verbs like <strong>advise, stop</strong> (when quitting an action), and <strong>remember</strong> (recalling a past event) take the <strong>-ing form</strong>.</div>
+        <div class="ex-quote">I remember putting the money in the top drawer.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">3</div>
+        <div class="rule-item-title">Gerunds as sentence subjects</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">An <strong>-ing verb</strong> can act as the main subject of a sentence.</div>
+        <div class="ex-quote">Taking care of pets can teach children responsibility.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num teal">Section 6</div>
+    <h2 class="ch-title">Inversion Rules</h2>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">1</div>
+        <div class="rule-item-title">Negative adverbials — Never, Not only, No sooner</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">When starting a sentence with a negative word, <strong>invert the subject and the auxiliary verb</strong>.</div>
+        <div class="ex-quote">Never does she come to work late.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">2</div>
+        <div class="rule-item-title">Conditional inversion — Should, Were, Had</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Drop "if" and invert the subject with <strong>Should, Were,</strong> or <strong>Had</strong> for formal conditionals.</div>
+        <div class="ex-quote">Should Nader concentrate, he will solve this problem.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">3</div>
+        <div class="rule-item-title">Agreement with So / Neither</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>"as + auxiliary + subject"</strong> or <strong>"neither + auxiliary + subject"</strong> to show agreement.</div>
+        <div class="ex-quote">I spent my holidays in Alex, as did all my relatives.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num teal">Section 7</div>
+    <h2 class="ch-title">Relative & Reduced Clauses</h2>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">1</div>
+        <div class="rule-item-title">Relative pronouns — who, which, whose</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>"which"</strong> for things, <strong>"who/whom"</strong> for people, and <strong>"whose"</strong> for possession.</div>
+        <div class="ex-quote">How did you know the man whose house you bought?</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">2</div>
+        <div class="rule-item-title">Prepositions in relative clauses</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">A preposition can be placed before <strong>"whom"</strong> or <strong>"which"</strong> in formal structures.</div>
+        <div class="ex-quote">I've just finished a novel in which the main character is an 80-year-old man.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">3</div>
+        <div class="rule-item-title">Reduced relative clauses</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Omit the relative pronoun and "to be", leaving a <strong>past participle</strong> (passive meaning) or <strong>-ing verb</strong> (active meaning).</div>
+        <div class="ex-quote">The weapon used in the murder has now been found.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapter">
+    <div class="ch-num teal">Section 8</div>
+    <h2 class="ch-title">Modifiers, Quantifiers & Comparisons</h2>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">1</div>
+        <div class="rule-item-title">The more... the more — parallel comparatives</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>parallel comparative structures</strong> to show cause and effect.</div>
+        <div class="ex-quote">The more carefully you read, the better you will understand.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">2</div>
+        <div class="rule-item-title">Compound adjectives — hyphenation rules</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">When combining words as a single adjective before a noun, <strong>hyphenate them and never make them plural</strong>.</div>
+        <div class="ex-quote">The monster in the film was a two-headed man.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">3</div>
+        <div class="rule-item-title">Quantifiers — much/many/little/few</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>much/little</strong> with uncountable nouns, and <strong>many/few</strong> with countable nouns.</div>
+        <div class="ex-quote">There's little use in complaining.</div>
+      </div>
+    </div>
+
+    <div class="rule-item" onclick="toggleRule(this)">
+      <div class="rule-item-head">
+        <div class="rule-item-icon">4</div>
+        <div class="rule-item-title">Neither vs. Either</div>
+        <div class="rule-item-chevron">▾</div>
+      </div>
+      <div class="rule-item-body">
+        <div class="rule-body-prose">Use <strong>"neither"</strong> in positive sentences to mean "not one or the other". Use <strong>"either"</strong> in negative sentences for the same meaning.</div>
+        <div class="ex-quote">Adel has two brothers, but he doesn't speak to either of them.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════ QUIZ PAGE ═══════════════ -->
+<div id="quiz-page" class="page">
+  <div class="quiz-header">
+    <h2>C1 Nightmare Grammar Crucible</h2>
+    <p>10 high-stakes questions designed to break you. Choose carefully.</p>
+  </div>
+  <div class="quiz-progress" id="progress-dots"></div>
+  <div id="quiz-content"></div>
+</div>
+
+<script>
+function showPage(id, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id+'-page').classList.add('active');
+  el.classList.add('active');
+  if(id==='quiz') initQuiz();
+}
+
+function toggleRule(el){
+  el.classList.toggle('open');
+}
+
+const diagWrap = document.getElementById('mixed-cond-diagram');
+diagWrap.innerHTML=`<svg width="100%" viewBox="0 0 680 230" role="img"><title>Mixed Conditionals Diagram</title><desc>Diagram showing the two types of mixed conditionals</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="30" y="30" width="175" height="56" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="0.5"/><text x="117" y="52" text-anchor="middle" font-size="12" font-weight="500" fill="#c0392b">CONDITION (past)</text><text x="117" y="70" text-anchor="middle" font-size="11" fill="#3d3a33">If + Past Perfect</text><line x1="205" y1="58" x2="290" y2="58" stroke="#c0392b" stroke-width="1" marker-end="url(#arr)"/><text x="247" y="50" text-anchor="middle" font-size="10" fill="#c0392b" font-weight="500">TYPE 3/2</text><text x="247" y="72" text-anchor="middle" font-size="10" fill="#888480">past → present</text><rect x="295" y="30" width="175" height="56" rx="8" fill="#fef9e7" stroke="#b8860b" stroke-width="0.5"/><text x="382" y="52" text-anchor="middle" font-size="12" font-weight="500" fill="#b8860b">RESULT (now)</text><text x="382" y="70" text-anchor="middle" font-size="11" fill="#3d3a33">would + bare inf.</text><rect x="490" y="24" width="165" height="68" rx="8" fill="#f8f6f1" stroke="#ccc9c0" stroke-width="0.5"/><text x="572" y="46" text-anchor="middle" font-size="11" fill="#6b6760" font-style="italic">"If I had won...</text><text x="572" y="62" text-anchor="middle" font-size="11" fill="#6b6760" font-style="italic">...I would be</text><text x="572" y="78" text-anchor="middle" font-size="11" fill="#6b6760" font-style="italic">a millionaire now."</text><rect x="30" y="144" width="175" height="56" rx="8" fill="#fef9e7" stroke="#b8860b" stroke-width="0.5"/><text x="117" y="166" text-anchor="middle" font-size="12" font-weight="500" fill="#b8860b">CONDITION (present)</text><text x="117" y="184" text-anchor="middle" font-size="11" fill="#3d3a33">If + Past Simple</text><line x1="205" y1="172" x2="290" y2="172" stroke="#b8860b" stroke-width="1" marker-end="url(#arr)"/><text x="247" y="164" text-anchor="middle" font-size="10" fill="#b8860b" font-weight="500">TYPE 2/3</text><text x="247" y="186" text-anchor="middle" font-size="10" fill="#888480">present → past</text><rect x="295" y="144" width="175" height="56" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="0.5"/><text x="382" y="166" text-anchor="middle" font-size="12" font-weight="500" fill="#c0392b">RESULT (past)</text><text x="382" y="184" text-anchor="middle" font-size="11" fill="#3d3a33">would have + V3</text><rect x="490" y="138" width="165" height="68" rx="8" fill="#f8f6f1" stroke="#ccc9c0" stroke-width="0.5"/><text x="572" y="160" text-anchor="middle" font-size="11" fill="#6b6760" font-style="italic">"If I were better...</text><text x="572" y="176" text-anchor="middle" font-size="11" fill="#6b6760" font-style="italic">...I would have</text><text x="572" y="192" text-anchor="middle" font-size="11" fill="#6b6760" font-style="italic">gotten the job."</text><line x1="30" y1="120" x2="470" y2="120" stroke="#ccc9c0" stroke-width="0.5" stroke-dasharray="4 4"/><text x="120" y="116" text-anchor="middle" font-size="10" fill="#888480">PAST</text><text x="380" y="116" text-anchor="middle" font-size="10" fill="#888480">PRESENT / NOW</text></svg>`;
+
+const questions=[{num:1,topic:"The Inversion Trap",text:"______ that the CEO was stepping down, the stock market plunged into chaos.",options:["Hardly the news had broken","Scarcely had the news broken when","No sooner had the news broken when","No sooner the news broke than"],correct:1,explanation:"\"No sooner\" MUST pair with \"than\", never \"when\". \"Scarcely\" and \"Hardly\" pair with \"when\". Both require immediate auxiliary inversion. Options A and D lack inversion."},{num:2,topic:"The Time-Bending Conditional",text:"If it ______ for the lawyer's swift intervention yesterday, the company ______ bankrupt right now.",options:["wasn't / would be","hadn't been / would have been","hadn't been / would be","weren't / would have been"],correct:2,explanation:"Mixed Conditional (Type 3/2). The condition is past (\"yesterday\" → Past Perfect: hadn't been), but the result is present (\"right now\" → would be). Option B is purely Type 3, ignoring \"right now\"."},{num:3,topic:"The Passive Infinitive Flip",text:"During the interrogation, the suspect was seen ______ the premises shortly before the alarm was triggered.",options:["leave","to leave","left","to leaving"],correct:1,explanation:"Verbs of perception (see, hear) take a bare infinitive in active voice. In the passive voice, you MUST use the full infinitive with \"to\"."},{num:4,topic:'The "Only If" Shift',text:"Only if the board approves the emergency funding ______ to avoid mass layoffs.",options:["the project can proceed","can the project proceed","proceed can the project","the project could proceed"],correct:1,explanation:"When a sentence begins with \"Only if\", inversion does NOT happen in the \"if\" clause. It is delayed to the main clause."},{num:5,topic:"The Unreal Past Regret",text:"I'd rather you ______ the client without consulting me first. Now we have a massive PR disaster.",options:["didn't contact","hadn't contacted","haven't contacted","not contact"],correct:1,explanation:"\"Would rather\" + subject steps back in tense. Since the action is past (causing a present disaster), step back to Past Perfect (hadn't contacted)."},{num:6,topic:"SVA + Hyphenation Gauntlet",text:"Neither the regional managers nor the vice president ______ aware of the systemic flaws in the ______ contract.",options:["were / fifty-pages","was / fifty-pages","were / fifty-page","was / fifty-page"],correct:3,explanation:"Two rules: (1) With Neither/Nor, verb agrees with closest subject — \"vice president\" is singular → \"was\". (2) Compound adjectives are never pluralized → \"fifty-page\"."},{num:7,topic:"The Active Causative Split",text:"We had the architect ______ the blueprints immediately, but we couldn't get the contractor ______ work until Tuesday.",options:["redraft / start","to redraft / to start","redrafted / starting","redraft / to start"],correct:3,explanation:"HAVE + Person = Bare Infinitive (had the architect redraft). GET + Person = Full Infinitive (get the contractor to start). The two use different patterns."},{num:8,topic:"The Participle Chronology",text:"______ all the forensic evidence thoroughly, the lead detective concluded that it had been an inside job.",options:["Having examined","Examined","Being examined","Examining"],correct:0,explanation:"The Perfect Participle Active (Having + V3) shows one past action was completely finished before the next. \"Examining\" would imply simultaneous actions."},{num:9,topic:"The Subjunctive Institution",text:"The judge ordered that the defendant ______ to prison immediately, as he posed a severe flight risk.",options:["was sent","be sent","to be sent","is sent"],correct:1,explanation:"Verbs of command (order, insist, demand) trigger the Subjunctive Mood in a \"that\" clause. The base form of the passive is \"be sent\". Also: \"prison\" takes zero article as he goes as an inmate."},{num:10,topic:'The Phantom "If"',text:"Had it not been for the unprecedented storm, we ______ the summit by noon.",options:["will reach","would reach","would have reached","reached"],correct:2,explanation:"\"Had it not been for...\" is a formal inverted 3rd Conditional. Because it's unreal past, the result clause MUST take would have + V3."}];
+
+let state={current:0,answers:new Array(10).fill(null),revealed:new Array(10).fill(false),done:false};
+let quizInited=false;
+
+function initQuiz(){if(quizInited)return;quizInited=true;renderDots();renderQuestion();}
+function renderDots(){const d=document.getElementById('progress-dots');d.innerHTML=questions.map((q,i)=>`<div class="q-dot${i===state.current?' current':''}" id="dot-${i}"></div>`).join('');}
+function updateDots(){questions.forEach((q,i)=>{const dot=document.getElementById('dot-'+i);if(!dot)return;dot.className='q-dot'+(state.answers[i]!==null?' done':'')+(i===state.current?' current':'');});}
+function renderQuestion(){
+  if(state.done){renderScore();return;}
+  const q=questions[state.current];
+  const content=document.getElementById('quiz-content');
+  const labels=['A','B','C','D'];
+  const optHtml=q.options.map((o,i)=>{let cls='opt';if(state.revealed[state.current]){if(i===q.correct)cls+=' correct';else if(i===state.answers[state.current]&&i!==q.correct)cls+=' wrong';}else if(i===state.answers[state.current])cls+=' selected';return`<button class="${cls} locked" onclick="selectOpt(${i})" ${state.revealed[state.current]?'disabled':''}><span class="opt-key">${labels[i]}</span>${o}</button>`;}).join('');
+  const exShow=state.revealed[state.current]?'show':'';
+  const isRight=state.answers[state.current]===q.correct;
+  const verdict=state.revealed[state.current]?`<div class="ex-verdict ${isRight?'right':'wrong2'}">${isRight?'✓ Correct!':'✗ Incorrect'} — The answer is <strong>${labels[q.correct]}</strong>: ${q.options[q.correct]}</div>`:'';
+  const isLast=state.current===9;
+  const canReveal=state.answers[state.current]!==null&&!state.revealed[state.current];
+  const canNext=state.revealed[state.current];
+  content.innerHTML=`<div class="q-card"><div class="q-num">Question ${q.num} of 10 — ${q.topic}</div><div class="q-text">${q.text}</div><div class="options">${optHtml}</div><div class="explanation ${exShow}">${verdict}<p>${q.explanation}</p></div></div><div class="quiz-nav"><button class="btn btn-ghost" onclick="goBack()" ${state.current===0?'disabled':''}>← Back</button><div style="display:flex;gap:8px">${canReveal?`<button class="btn btn-ghost" onclick="revealAnswer()">Check Answer</button>`:''}${canNext?`<button class="btn btn-primary" onclick="nextQ()">${isLast?'See Results':'Next →'}</button>`:''}${!canReveal&&!canNext?`<button class="btn btn-primary" disabled>Choose an answer</button>`:''}</div></div>`;
+  if(!state.revealed[state.current])document.querySelectorAll('.opt').forEach(o=>o.classList.remove('locked'));
+  updateDots();
+}
+function selectOpt(i){if(state.revealed[state.current])return;state.answers[state.current]=i;renderQuestion();}
+function revealAnswer(){state.revealed[state.current]=true;renderQuestion();}
+function nextQ(){if(state.current<9){state.current++;renderQuestion();}else{state.done=true;renderScore();}}
+function goBack(){if(state.current>0){state.current--;renderQuestion();}}
+function renderScore(){
+  const correct=questions.filter((q,i)=>state.answers[i]===q.correct).length;
+  const pct=Math.round(correct/10*100);
+  let msg,sub;
+  if(pct===100){msg="Perfect. Flawless.";sub="You absorbed every rule. Examiners have nothing on you.";}
+  else if(pct>=80){msg="Excellent command.";sub="A few traps caught you, but you clearly know your grammar.";}
+  else if(pct>=60){msg="Solid foundation.";sub="Review the explanations on your wrong answers carefully.";}
+  else if(pct>=40){msg="Needs work.";sub="Go back through the revision notes, especially inversions and conditionals.";}
+  else{msg="Back to the books.";sub="Don't worry — that's what revision is for. Read, practice, return.";}
+  document.getElementById('quiz-content').innerHTML=`<div class="score-card"><div class="score-big">${correct}/10</div><div class="score-label">${pct}% correct</div><div class="score-msg">${msg}</div><p style="color:var(--ink3);font-size:14px;margin-bottom:28px">${sub}</p><button class="btn btn-primary" onclick="restartQuiz()">Try Again</button></div><div style="margin-top:24px"><h3 style="font-family:var(--serif);font-size:17px;margin-bottom:16px">Answer Review</h3>${questions.map((q,i)=>{const ok=state.answers[i]===q.correct;const lbl=['A','B','C','D'];return`<div style="background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px 18px;margin-bottom:10px;border-left:3px solid ${ok?'#27ae60':'var(--accent)'}"><div style="font-size:12px;font-weight:500;color:${ok?'#27ae60':'var(--accent)'};margin-bottom:4px">${ok?'✓':'✗'} Q${q.num}: ${q.topic}</div><div style="font-size:13px;color:var(--ink2)">Your answer: <strong>${state.answers[i]!==null?lbl[state.answers[i]]+'  '+q.options[state.answers[i]]:'Not answered'}</strong></div>${!ok?`<div style="font-size:13px;color:#27ae60;margin-top:4px">Correct: <strong>${lbl[q.correct]}  ${q.options[q.correct]}</strong></div>`:''}</div>`;}).join('')}</div>`;
+}
+function restartQuiz(){state={current:0,answers:new Array(10).fill(null),revealed:new Array(10).fill(false),done:false};renderDots();renderQuestion();}
+</script>
+</body>
+</html>

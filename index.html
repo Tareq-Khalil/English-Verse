@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English-Verse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0c10;
+      --surface: #13151a;
+      --surface2: #1c1f27;
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.13);
+      --text: #e4e6f0;
+      --text2: #8b8fa8;
+      --text3: #4e5168;
+      --accent: #4f8ef7;
+      --accent-glow: rgba(79,142,247,0.18);
+      --nav-h: 56px;
+      --font: 'Sora', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    /* ── NAV BAR ── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(11,12,16,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border2);
+      display: flex;
+      align-items: center;
+      gap: 0;
+      z-index: 9999;
+      padding: 0 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    #nav::-webkit-scrollbar { display: none; }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: 0 14px 0 6px;
+      border-right: 1px solid var(--border2);
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 14px;
+      height: 36px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text2);
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.18s, background 0.18s;
+      text-decoration: none;
+    }
+    .nav-btn:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+    .nav-btn.active {
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(79,142,247,0.25);
+    }
+    .nav-btn .icon {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* ── HOME BUTTON ── */
+    .nav-home {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text2);
+      cursor: pointer;
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: color 0.18s, background 0.18s;
+      margin-right: 2px;
+    }
+    .nav-home:hover { background: var(--surface2); color: var(--text); }
+    .nav-home.active { background: var(--accent-glow); color: var(--accent); }
+
+    /* ── IFRAME ── */
+    #frame-wrap {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0; bottom: 0;
+    }
+    #page-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ── HOME SCREEN ── */
+    #home-screen {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0; bottom: 0;
+      overflow-y: auto;
+      background: var(--bg);
+      display: none;
+      padding: 48px 24px 64px;
+    }
+    #home-screen.visible { display: block; }
+
+    .home-hero {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .home-hero .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .home-hero h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+    .home-hero h1 span {
+      color: var(--accent);
+    }
+    .home-hero p {
+      font-size: 15px;
+      color: var(--text2);
+      max-width: 440px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 24px;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--card-color, var(--accent));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-color, var(--accent));
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: -.01em;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 14px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+      font-family: var(--mono);
+      background: rgba(255,255,255,0.05);
+      color: var(--text3);
+      border: 1px solid var(--border);
+    }
+
+    /* loading overlay */
+    #loading {
+      position: fixed;
+      top: var(--nav-h); left: 0; right: 0; bottom: 0;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s;
+    }
+    #loading.show { opacity: 1; pointer-events: all; }
+    .spinner {
+      width: 32px; height: 32px;
+      border: 2px solid var(--border2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* card entrance animation */
+    .card {
+      animation: cardIn 0.4s both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.10s; }
+    .card:nth-child(3) { animation-delay: 0.15s; }
+    .card:nth-child(4) { animation-delay: 0.20s; }
+    .card:nth-child(5) { animation-delay: 0.25s; }
+    .card:nth-child(6) { animation-delay: 0.30s; }
+    .card:nth-child(7) { animation-delay: 0.35s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV BAR -->
+  <nav id="nav">
+    <div class="nav-logo">English-Verse</div>
+
+    <button class="nav-home active" id="btn-home" onclick="showHome()" title="Home">⌂</button>
+
+    <button class="nav-btn" id="btn-0" onclick="loadPage(0)">
+      <span class="icon">📝</span> MCQs
+    </button>
+    <button class="nav-btn" id="btn-1" onclick="loadPage(1)">
+      <span class="icon">📖</span> Grammar
+    </button>
+    <button class="nav-btn" id="btn-2" onclick="loadPage(2)">
+      <span class="icon">🔤</span> Hello Vocab
+    </button>
+    <button class="nav-btn" id="btn-3" onclick="loadPage(3)">
+      <span class="icon">📚</span> Novel Pt.1
+    </button>
+    <button class="nav-btn" id="btn-4" onclick="loadPage(4)">
+      <span class="icon">📚</span> Novel Pt.2
+    </button>
+    <button class="nav-btn" id="btn-5" onclick="loadPage(5)">
+      <span class="icon">🌊</span> Upstream Vocab
+    </button>
+    <button class="nav-btn" id="btn-6" onclick="loadPage(6)">
+      <span class="icon">✍️</span> Writing
+    </button>
+  </nav>
+
+  <!-- LOADING SPINNER -->
+  <div id="loading"><div class="spinner"></div></div>
+
+  <!-- IFRAME -->
+  <div id="frame-wrap" style="display:none;">
+    <iframe id="page-frame" title="Page content"></iframe>
+  </div>
+
+  <!-- HOME SCREEN -->
+  <div id="home-screen" class="visible">
+    <div class="home-hero">
+      <div class="tag">English-Verse · Study Hub</div>
+      <h1>All Your Resources,<br><span>One Place.</span></h1>
+      <p>Seven interactive study tools for grammar, vocabulary, novels, writing, and exam practice.</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="card" style="--card-color:#4f8ef7" onclick="loadPage(0)">
+        <span class="card-icon">📝</span>
+        <div class="card-title">280 MCQs — Past Exams</div>
+        <div class="card-desc">Grammar & vocabulary multiple-choice questions drawn from all previous STEM English exams.</div>
+        <div class="card-badge">Exam Practice</div>
+      </div>
+
+      <div class="card" style="--card-color:#f07060" onclick="loadPage(1)">
+        <span class="card-icon">📖</span>
+        <div class="card-title">Grammar</div>
+        <div class="card-desc">Comprehensive grammar reference and practice covering all key C1-level structures.</div>
+        <div class="card-badge">Reference</div>
+      </div>
+
+      <div class="card" style="--card-color:#2dd4aa" onclick="loadPage(2)">
+        <span class="card-icon">🔤</span>
+        <div class="card-title">Hello Vocabulary</div>
+        <div class="card-desc">Units 1–12 vocabulary mastery with interactive study tools.</div>
+        <div class="card-badge">Vocabulary</div>
+      </div>
+
+      <div class="card" style="--card-color:#f0b429" onclick="loadPage(3)">
+        <span class="card-icon">📚</span>
+        <div class="card-title">Novel — Part 1</div>
+        <div class="card-desc">Term 1 ultimate study guide for The Count of Monte Cristo — characters, themes, analysis.</div>
+        <div class="card-badge">Novel · Term 1</div>
+      </div>
+
+      <div class="card" style="--card-color:#c084fc" onclick="loadPage(4)">
+        <span class="card-icon">📚</span>
+        <div class="card-title">Novel — Part 2</div>
+        <div class="card-desc">Term 2 ultimate study guide for The Count of Monte Cristo — continued analysis and questions.</div>
+        <div class="card-badge">Novel · Term 2</div>
+      </div>
+
+      <div class="card" style="--card-color:#7c6af7" onclick="loadPage(5)">
+        <span class="card-icon">🌊</span>
+        <div class="card-title">Upstream Vocabulary</div>
+        <div class="card-desc">Upstream C1 vocabulary mastery — definitions, usage, and interactive review.</div>
+        <div class="card-badge">Vocabulary</div>
+      </div>
+
+      <div class="card" style="--card-color:#5dba7a" onclick="loadPage(6)">
+        <span class="card-icon">✍️</span>
+        <div class="card-title">Writing</div>
+        <div class="card-desc">STEM English Exam writing guide — essays, formal letters, reports, and C1 task types.</div>
+        <div class="card-badge">Writing</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const pages = [
+      '280 MCQs from all past exams.html',
+      'Grammar.html',
+      'Hello Vocabulary.html',
+      'Novel Part 1.html',
+      'Novel Part 2.html',
+      'Upstream Vocabulary.html',
+      'Writing.html'
+    ];
+
+    let current = -1; // -1 = home
+
+    function setActiveBtn(index) {
+      document.getElementById('btn-home').classList.remove('active');
+      for (let i = 0; i < pages.length; i++) {
+        document.getElementById('btn-' + i).classList.remove('active');
+      }
+      if (index === -1) {
+        document.getElementById('btn-home').classList.add('active');
+      } else {
+        document.getElementById('btn-' + index).classList.add('active');
+      }
+    }
+
+    function showHome() {
+      current = -1;
+      setActiveBtn(-1);
+      document.getElementById('frame-wrap').style.display = 'none';
+      document.getElementById('home-screen').classList.add('visible');
+      document.getElementById('loading').classList.remove('show');
+    }
+
+    function loadPage(index) {
+      if (current === index) return;
+      current = index;
+      setActiveBtn(index);
+
+      const home = document.getElementById('home-screen');
+      const frameWrap = document.getElementById('frame-wrap');
+      const frame = document.getElementById('page-frame');
+      const loading = document.getElementById('loading');
+
+      home.classList.remove('visible');
+      frameWrap.style.display = 'none';
+      loading.classList.add('show');
+
+      frame.onload = () => {
+        loading.classList.remove('show');
+        frameWrap.style.display = 'block';
+      };
+
+      frame.src = pages[index];
+    }
+  </script>
+</body>
+</html>

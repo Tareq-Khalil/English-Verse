@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEM English Exam Guide — C1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f6f2;--surface:#fff;--surface2:#f0ede6;--border:#e0dbd0;--border2:#c8c2b4;
+  --text:#1a1916;--text2:#6b6760;--text3:#9e9a93;
+  --arg:#2d2060;--arg-bg:#eeedf8;--arg-bd:#b8b3e8;
+  --info:#0d4a35;--info-bg:#e4f3ec;--info-bd:#7ecaaa;
+  --expr:#5c3000;--expr-bg:#fdf0dc;--expr-bd:#f0c06a;
+  --d1:#1a3a5c;--d1-bg:#e4eef8;--d1-bd:#89b4d8;
+  --d2:#3d1a5c;--d2-bg:#f0e8f8;--d2-bd:#b895d8;
+  --d3:#1a4a3a;--d3-bg:#e2f2ec;--d3-bd:#7acaaa;
+  --d4:#4a2a0a;--d4-bg:#faeede;--d4-bd:#e8a860;
+  --r:10px;--rs:6px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+.page{max-width:960px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+.header{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.header-tag{font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.header h1{font-size:24px;font-weight:500;letter-spacing:-.02em;margin-bottom:4px}
+.header p{font-size:13px;color:var(--text2)}
+.tabs{display:flex;gap:4px;margin-bottom:2rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:4px}
+.tab{flex:1;height:46px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:500;cursor:pointer;border-radius:8px;border:none;background:transparent;color:var(--text2);transition:all .18s;font-family:'DM Sans',sans-serif}
+.tab:hover{color:var(--text);background:var(--surface)}
+.tab.active{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tab-icon{font-size:15px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.slabel{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.families{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.frow{display:flex;border-radius:var(--r);overflow:hidden;border:1px solid var(--border)}
+.flabel{width:122px;min-width:122px;padding:10px 13px;display:flex;align-items:center;font-size:11px;font-weight:500;line-height:1.3}
+.fpills{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;align-items:center;flex:1;background:var(--surface);border-left:1px solid var(--border)}
+.pill{font-size:12px;padding:5px 12px;border-radius:20px;cursor:pointer;border:1px solid transparent;transition:all .15s;background:none;font-family:'DM Sans',sans-serif}
+.pill:hover{opacity:.8;transform:translateY(-1px)}
+.pill:active{transform:scale(.97)}
+.a .flabel{background:var(--arg-bg);color:var(--arg)}.a .pill{background:var(--arg-bg);color:var(--arg);border-color:var(--arg-bd)}.a .pill.on{background:var(--arg);color:#fff}
+.b .flabel{background:var(--info-bg);color:var(--info)}.b .pill{background:var(--info-bg);color:var(--info);border-color:var(--info-bd)}.b .pill.on{background:var(--info);color:#fff}
+.c .flabel{background:var(--expr-bg);color:var(--expr)}.c .pill{background:var(--expr-bg);color:var(--expr);border-color:var(--expr-bd)}.c .pill.on{background:var(--expr);color:#fff}
+.d1 .flabel{background:var(--d1-bg);color:var(--d1)}.d1 .pill{background:var(--d1-bg);color:var(--d1);border-color:var(--d1-bd)}.d1 .pill.on{background:var(--d1);color:#fff}
+.d2 .flabel{background:var(--d2-bg);color:var(--d2)}.d2 .pill{background:var(--d2-bg);color:var(--d2);border-color:var(--d2-bd)}.d2 .pill.on{background:var(--d2);color:#fff}
+.d3 .flabel{background:var(--d3-bg);color:var(--d3)}.d3 .pill{background:var(--d3-bg);color:var(--d3);border-color:var(--d3-bd)}.d3 .pill.on{background:var(--d3);color:#fff}
+.d4 .flabel{background:var(--d4-bg);color:var(--d4)}.d4 .pill{background:var(--d4-bg);color:var(--d4);border-color:var(--d4-bd)}.d4 .pill.on{background:var(--d4);color:#fff}
+.note{font-size:12.5px;color:var(--text2);padding:10px 14px;border-radius:var(--rs);background:var(--surface2);border:1px solid var(--border);margin-bottom:22px;line-height:1.65}
+.note strong{color:var(--text);font-weight:500}
+.cardarea{min-height:60px}
+.ph{text-align:center;padding:2.5rem;color:var(--text3);font-size:13px;background:var(--surface);border-radius:var(--r);border:1px dashed var(--border2)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;animation:si .2s ease}
+@keyframes si{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.chead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ctitle{font-size:17px;font-weight:500;letter-spacing:-.01em}
+.calias{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--surface2);color:var(--text2);border:1px solid var(--border);white-space:nowrap;flex-shrink:0;font-family:'DM Mono',monospace}
+.sigs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.sig{font-size:11.5px;padding:3px 10px;border-radius:4px;background:var(--surface2);color:var(--text2);border:1px solid var(--border);font-family:'DM Mono',monospace}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.clabel{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.pblock{margin-bottom:8px;padding:10px 12px;border-radius:0 var(--rs) var(--rs) 0;border-left:3px solid var(--border2);background:var(--surface2)}
+.phead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pname{font-size:12px;font-weight:500}
+.pw{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace}
+.pdesc{font-size:12px;color:var(--text2);line-height:1.55}
+.tblock{margin-bottom:8px;padding:10px 12px;border-radius:0 var(--rs) var(--rs) 0;background:var(--surface2);border-left:3px solid var(--border);font-size:12px;color:var(--text2);line-height:1.55}
+.tblock strong{color:var(--text);font-weight:500}
+.exblock{margin-bottom:10px;padding:12px 14px;border-radius:0 var(--rs) var(--rs) 0;border-left:3px solid var(--border2);background:var(--surface2)}
+.exhead{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.exnum{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--text3);min-width:76px}
+.exfunc{font-size:11px;padding:2px 8px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--text2)}
+.exroles{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:6px}
+.exroles b{color:var(--text);font-weight:500}
+.phrases{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.ph-tag{font-size:11px;padding:2px 8px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--text2);font-style:italic}
+.pbank{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem}
+.pbank h3{font-size:15px;font-weight:500;margin-bottom:4px}
+.pbank .sub{font-size:12px;color:var(--text2);margin-bottom:18px}
+.psec{margin-bottom:22px}
+.psec-title{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.psel{width:100%;padding:10px 12px;border-radius:var(--rs);border:1px solid var(--border);background:var(--surface2);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239e9a93' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.psel:focus{outline:none;border-color:var(--border2)}
+.pres{margin-top:10px;display:none}
+.pres.show{display:block;animation:si .2s ease}
+.ptext{font-size:13.5px;color:var(--text);line-height:1.65;padding:12px 14px;background:var(--surface2);border-radius:var(--rs);border:1px solid var(--border);margin-bottom:8px}
+.pmeta{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;padding:3px 10px;border-radius:12px;font-family:'DM Mono',monospace}
+.ba{background:var(--arg-bg);color:var(--arg);border:1px solid var(--arg-bd)}
+.bb{background:var(--info-bg);color:var(--info);border:1px solid var(--info-bd)}
+.bc{background:var(--expr-bg);color:var(--expr);border:1px solid var(--expr-bd)}
+.bd1{background:var(--d1-bg);color:var(--d1);border:1px solid var(--d1-bd)}
+.bd2{background:var(--d2-bg);color:var(--d2);border:1px solid var(--d2-bd)}
+.bd3{background:var(--d3-bg);color:var(--d3);border:1px solid var(--d3-bd)}
+.bd4{background:var(--d4-bg);color:var(--d4);border:1px solid var(--d4-bd)}
+.bdiff{background:var(--surface2);color:var(--text2);border:1px solid var(--border)}
+.bdiff.hard{background:#fdf0dc;color:#5c3000;border-color:#f0c06a}
+.bdiff.harder{background:#fde8e8;color:#5c1a1a;border-color:#e8a0a0}
+@media(max-width:600px){.cols{grid-template-columns:1fr}.flabel{width:88px;min-width:88px;font-size:10px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="header-tag">Egyptian STEM English · C1 Exam Prep</div>
+  <h1>Essays &amp; Dialogues Guide</h1>
+  <p>Tap any type to open its structure card. Use the Prompt Bank to practise.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('essays')"><span class="tab-icon">✍️</span> Essays</button>
+  <button class="tab" onclick="switchTab('dialogues')"><span class="tab-icon">💬</span> Dialogues</button>
+  <button class="tab" onclick="switchTab('prompts')"><span class="tab-icon">📋</span> Prompt Bank</button>
+</div>
+
+<!-- ESSAYS -->
+<div id="tab-essays" class="tab-panel active">
+  <div class="slabel">Essay families — tap a type to open its card</div>
+  <div class="families">
+    <div class="frow a"><div class="flabel">Argument &amp; Opinion</div><div class="fpills">
+      <button class="pill" onclick="openEssay('argumentative')">Argumentative</button>
+      <button class="pill" onclick="openEssay('persuasive')">Persuasive</button>
+      <button class="pill" onclick="openEssay('discussion')">Discussion</button>
+      <button class="pill" onclick="openEssay('opinion')">Opinion</button>
+    </div></div>
+    <div class="frow b"><div class="flabel">Information &amp; Analysis</div><div class="fpills">
+      <button class="pill" onclick="openEssay('expository')">Expository</button>
+      <button class="pill" onclick="openEssay('compare')">Compare &amp; Contrast</button>
+      <button class="pill" onclick="openEssay('cause')">Cause &amp; Effect</button>
+      <button class="pill" onclick="openEssay('problem')">Problem-Solution</button>
+    </div></div>
+    <div class="frow c"><div class="flabel">Expression &amp; Voice</div><div class="fpills">
+      <button class="pill" onclick="openEssay('descriptive')">Descriptive</button>
+      <button class="pill" onclick="openEssay('narrative')">Narrative</button>
+      <button class="pill" onclick="openEssay('reflective')">Reflective</button>
+      <button class="pill" onclick="openEssay('personal')">Personal</button>
+    </div></div>
+  </div>
+  <div class="note"><strong>Key overlaps:</strong> Opinion = Argumentative or Discussion depending on the prompt &nbsp;·&nbsp; Expository is the parent of Cause-Effect, Problem-Solution &amp; Compare-Contrast &nbsp;·&nbsp; Descriptive / Reflective / Personal share tone — the prompt label decides structure &nbsp;·&nbsp; Persuasive is Argumentative with emotional appeal</div>
+  <div class="cardarea" id="ecard"><div class="ph">← Tap any essay type above to open its card</div></div>
+</div>
+
+<!-- DIALOGUES -->
+<div id="tab-dialogues" class="tab-panel">
+  <div class="slabel">Dialogue types — tap a type to open its 5-exchange structure</div>
+  <div class="families">
+    <div class="frow d1"><div class="flabel">Advice &amp; Problem-Solving</div><div class="fpills">
+      <button class="pill" onclick="openDial('advice')">Advice / Problem-Solving</button>
+    </div></div>
+    <div class="frow d2"><div class="flabel">Preference &amp; Persuasion</div><div class="fpills">
+      <button class="pill" onclick="openDial('preference')">Preference / Persuasion</button>
+    </div></div>
+    <div class="frow d3"><div class="flabel">Interview &amp; Debate</div><div class="fpills">
+      <button class="pill" onclick="openDial('interview')">Interview / Expert Discussion</button>
+      <button class="pill" onclick="openDial('debate')">Two-Sided Debate</button>
+    </div></div>
+    <div class="frow d4"><div class="flabel">Plans &amp; Ambitions</div><div class="fpills">
+      <button class="pill" onclick="openDial('plans')">Future Plans / Ambitions</button>
+    </div></div>
+  </div>
+  <div class="note"><strong>Core rules for all types:</strong> 5 exchanges = 10 lines &nbsp;·&nbsp; Every exchange must move the conversation forward — no filler &nbsp;·&nbsp; Never give one-word or one-clause answers &nbsp;·&nbsp; Every opinion needs a reason &nbsp;·&nbsp; Both speakers contribute equally</div>
+  <div class="cardarea" id="dcard"><div class="ph">← Tap any dialogue type above to open its structure</div></div>
+</div>
+
+<!-- PROMPT BANK -->
+<div id="tab-prompts" class="tab-panel">
+  <div class="pbank">
+    <h3>Exam Prompt Bank</h3>
+    <p class="sub">Select a prompt to see its text, type, and difficulty. Open the Essays or Dialogues tab to match it with the right structure card.</p>
+    <div class="psec">
+      <div class="psec-title">Essay Prompts</div>
+      <select class="psel" onchange="showP('ep',essayP,this.value)">
+        <option value="">— Select an essay prompt —</option>
+        <optgroup label="Technology &amp; AI">
+          <option value="0">AI replacing human teachers</option>
+          <option value="1">Social media: connection or division?</option>
+          <option value="2">Digital privacy and data collection</option>
+          <option value="3">Should AI be strictly regulated?</option>
+          <option value="4">Automation and the future of employment</option>
+        </optgroup>
+        <optgroup label="Environment">
+          <option value="5">Renewable energy vs fossil fuels</option>
+          <option value="6">Individual vs government responsibility for climate change</option>
+          <option value="7">Sustainable cities: vision or reality?</option>
+        </optgroup>
+        <optgroup label="Education">
+          <option value="8">Online vs traditional learning</option>
+          <option value="9">Gap year: opportunity or risk?</option>
+          <option value="10">Academic pressure and student wellbeing</option>
+          <option value="11">Should STEM be compulsory throughout school?</option>
+        </optgroup>
+        <optgroup label="Society &amp; Ethics">
+          <option value="12">Genetic engineering: promise or peril?</option>
+          <option value="13">Misinformation and media literacy</option>
+          <option value="14">Work-life balance in modern society</option>
+          <option value="15">Volunteering as a civic duty</option>
+        </optgroup>
+      </select>
+      <div class="pres" id="ep"></div>
+    </div>
+    <div class="psec">
+      <div class="psec-title">Dialogue Prompts</div>
+      <select class="psel" onchange="showP('dp',dialP,this.value)">
+        <option value="">— Select a dialogue prompt —</option>
+        <optgroup label="Technology">
+          <option value="0">AI in education — two students disagree</option>
+          <option value="1">AI ethics regulation — engineer vs student</option>
+          <option value="2">Social media addiction — friend advises friend</option>
+          <option value="3">Misinformation — teacher and student</option>
+          <option value="4">Digital privacy — student and IT specialist</option>
+          <option value="5">Remote vs office work — two colleagues</option>
+        </optgroup>
+        <optgroup label="Environment">
+          <option value="6">Climate change — presenter and scientist</option>
+          <option value="7">Renewable energy costs — two friends debate</option>
+          <option value="8">Sustainable cities — planner and resident</option>
+        </optgroup>
+        <optgroup label="Education">
+          <option value="9">Gap year — student vs parent</option>
+          <option value="10">Exam stress — classmate advises classmate</option>
+          <option value="11">Online vs classroom — two teachers debate</option>
+        </optgroup>
+        <optgroup label="Society &amp; Harder C1">
+          <option value="12">Automation and jobs — two friends</option>
+          <option value="13">Genetic engineering — scientist and journalist</option>
+          <option value="14">Mental health — counselor and student</option>
+          <option value="15">Work-life balance — two employees debate</option>
+          <option value="16">Entrepreneurship — entrepreneur and friend</option>
+          <option value="17">Reliability of online sources — two friends</option>
+        </optgroup>
+      </select>
+      <div class="pres" id="dp"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function switchTab(n){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active')});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+  document.getElementById('tab-'+n).classList.add('active');
+  var m={essays:0,dialogues:1,prompts:2};
+  document.querySelectorAll('.tab')[m[n]].classList.add('active');
+}
+
+var eActive=null, dActive=null;
+function setActive(pool,btn){
+  if(pool==='e'){if(eActive)eActive.classList.remove('on');eActive=btn;}
+  else{if(dActive)dActive.classList.remove('on');dActive=btn;}
+  btn.classList.add('on');
+}
+
+/* ── ESSAYS ── */
+var E={
+argumentative:{title:"Argumentative essay",alias:"Also called: Opinion (one-sided)",sigs:["Do you agree or disagree?","To what extent…","Argue that…","Is it true that…"],
+paras:[{l:"Introduction",w:"40–50 words",d:"Hook (stat, bold claim, or question). Brief context. Clear thesis stating your position — don't delay it."},
+{l:"Body 1 — Strongest reason",w:"55–65 words",d:"Topic sentence = your reason. Explanation. One concrete example or fact. Link back to thesis."},
+{l:"Body 2 — Second reason",w:"55–65 words",d:"Different angle — not the same idea rephrased. Same structure as Body 1."},
+{l:"Body 3 — Counterargument + rebuttal",w:"45–55 words",d:"Acknowledge the opposing view briefly. Then refute it with a stronger point. This is a C1 marker."},
+{l:"Conclusion",w:"35–45 words",d:"Restate thesis in new words. Summarise your two main reasons. End with a forward-looking sentence."}],
+tips:[{t:"Pick a side immediately",d:"Don't hedge in the introduction. A clear position held throughout is what examiners reward."},
+{t:"Counterargument is not optional",d:"Without it, the essay reads like a list. One sentence conceding, two refuting — keep it tight."},
+{t:"Assertive but not aggressive",d:"Avoid 'obviously' or 'clearly' — show the reasoning instead of asserting it."}]},
+
+persuasive:{title:"Persuasive essay",alias:"Closest to: Argumentative (emotional push)",sigs:["Convince","Persuade","Should / Must","Encourage","Write a speech or letter"],
+paras:[{l:"Introduction",w:"40–50 words",d:"Open with a direct appeal or striking statement. State what you want the reader to do or believe."},
+{l:"Body 1 — Emotional appeal",w:"50–60 words",d:"Connect to values, fears, or aspirations. Use 'we' and 'you' to pull the reader in. One vivid example."},
+{l:"Body 2 — Practical benefit",w:"50–60 words",d:"A logical, concrete reason. Facts or data here balance the emotion."},
+{l:"Body 3 — Address doubt",w:"40–50 words",d:"Name the main objection. Dismiss it confidently but fairly."},
+{l:"Conclusion",w:"35–45 words",d:"Repeat your call to action. End with a memorable, motivating sentence — a challenge or a vision."}],
+tips:[{t:"Persuasive does not mean aggressive",d:"Respectful confidence is more persuasive than extreme statements. Move the reader, don't bully them."},
+{t:"Rhetorical devices: one of each",d:"One rhetorical question, one 'we' appeal, one three-part list. More reads as tricks."},
+{t:"The ending is everything",d:"Your last sentence should feel like a door opening, not closing."}]},
+
+discussion:{title:"Discussion essay",alias:"Also called: For and Against essay",sigs:["Discuss both views","Advantages and disadvantages","Debate","Consider both sides"],
+paras:[{l:"Introduction",w:"35–45 words",d:"Introduce the topic as a genuine debate. Don't state your opinion. Signal you will explore both sides."},
+{l:"Body 1 — Side A",w:"55–65 words",d:"Strongest arguments for one side. Neutral language: 'Proponents argue that…'"},
+{l:"Body 2 — Side B",w:"55–65 words",d:"Mirror Body 1 for the opposing side. Use contrast connectors: 'However', 'On the other hand'."},
+{l:"Conclusion — your opinion",w:"40–50 words",d:"Now give your view briefly. State which side you find more convincing and one reason why."}],
+tips:[{t:"Stay neutral until the conclusion",d:"Opinion leaking into Body 1 or 2 stops it being a discussion. Save your view for the end."},
+{t:"Equal weight on both sides",d:"A weak Side B after a strong Side A signals bias. Match word count and argument strength."},
+{t:"Conclusion opinion must feel earned",d:"Don't just say 'I believe X'. Give the reason that tipped the balance."}]},
+
+opinion:{title:"Opinion essay",alias:"Umbrella label — read the prompt carefully",sigs:["In your opinion…","What is your view?","I believe / I think…","Do you think…"],
+paras:[{l:"Introduction",w:"35–45 words",d:"State the topic and immediately signal your opinion. Don't build up to it."},
+{l:"Body 1 — Main reason",w:"55–65 words",d:"Your strongest reason, explained and supported. One focused point beats two underdeveloped ones."},
+{l:"Body 2 — Supporting reason",w:"55–65 words",d:"Different angle reinforcing your opinion. A brief concession ('While some disagree…') adds C1 nuance."},
+{l:"Conclusion",w:"35–45 words",d:"Restate your opinion in new words. Optional: end with a broader implication."}],
+tips:[{t:"Check if it's Argumentative or Discussion",d:"'Discuss both views' = Discussion. 'Agree/disagree' = Argumentative. 'Opinion essay' is just a label."},
+{t:"First person is expected",d:"'I believe', 'In my view' are correct here. Don't avoid them out of misguided formality."},
+{t:"Depth beats breadth",d:"Two well-supported opinions beat three underdeveloped ones. Go deep at 250 words."}]},
+
+expository:{title:"Expository essay",alias:"Parent of: Cause-Effect, Problem-Solution, Compare-Contrast",sigs:["Explain","Describe how or why","Give an account of","How does…"],
+paras:[{l:"Introduction",w:"35–45 words",d:"Introduce the topic. State what the essay will explain. Neutral tone — no personal opinion."},
+{l:"Body 1 — First point",w:"55–65 words",d:"Topic sentence = one clear aspect. Explanation + example. End with a linking sentence."},
+{l:"Body 2 — Second point",w:"55–65 words",d:"New aspect, same structure. Must be genuinely different from Body 1."},
+{l:"Conclusion",w:"35–45 words",d:"Summarise main points. Reinforce the main idea — no new information."}],
+tips:[{t:"Neutral does not mean boring",d:"Strong, clear topic sentences are your best tool. Precision and clarity impress."},
+{t:"Each paragraph = one idea only",d:"Two ideas in one paragraph = loss of control. Split it or cut one idea."},
+{t:"Examples are mandatory",d:"Every point needs grounding. Without examples, explanations float in the air."}]},
+
+compare:{title:"Compare & Contrast essay",alias:"Sub-type of: Expository",sigs:["Compare","Contrast","Similarities and differences","Which is better?","How do X and Y differ?"],
+paras:[{l:"Introduction",w:"35–45 words",d:"Name both subjects. State the basis of comparison. Optional thesis on which is more effective if asked."},
+{l:"Body 1 — Comparison point 1",w:"55–65 words",d:"One angle (cost, impact, method). Compare BOTH subjects in the same paragraph. Use contrast language."},
+{l:"Body 2 — Comparison point 2",w:"55–65 words",d:"Different angle, same structure. Keep both subjects balanced in word count."},
+{l:"Conclusion",w:"35–45 words",d:"Summarise key similarities and differences. State a preference here if the prompt asks."}],
+tips:[{t:"Point-by-point at 250 words",d:"Block method (all of A then all of B) loses the comparison. Cover both subjects per paragraph."},
+{t:"Analyse, don't just list",d:"'X costs more' is a fact. 'X costs more, making it less accessible for students' is analysis."},
+{t:"Contrast language = C1 signal",d:"'whereas', 'in contrast', 'similarly', 'both… and…' — use deliberately, not just once."}]},
+
+cause:{title:"Cause & Effect essay",alias:"Sub-type of: Expository",sigs:["Caused by","Because of","Effects of","Consequences of","Why does… / What happens when…"],
+paras:[{l:"Introduction",w:"35–45 words",d:"Introduce the situation. State whether you'll focus on causes, effects, or both."},
+{l:"Body 1 — First cause or effect",w:"55–65 words",d:"State it clearly. Explain the mechanism — how does this cause lead to that effect? One example."},
+{l:"Body 2 — Second cause or effect",w:"55–65 words",d:"Different cause/effect. Maintain a clear logical chain. Use 'consequently', 'therefore', 'as a result'."},
+{l:"Conclusion",w:"35–45 words",d:"Summarise the causal chain. Comment on significance — no new information."}],
+tips:[{t:"Fix your direction before writing",d:"Causes only / Effects only / Causes then Effects. Pick one and stick to it. Mixing loses marks."},
+{t:"The mechanism is the essay",d:"Don't just name cause and effect — explain the link. Show how and why it happens."},
+{t:"Correlation is not causation",d:"'This suggests' or 'evidence indicates' instead of 'proves' — this shows C1 academic maturity."}]},
+
+problem:{title:"Problem-Solution essay",alias:"Sub-type of: Expository",sigs:["Problem","Issue","What can be done?","How can we address…","Suggest ways to…"],
+paras:[{l:"Introduction",w:"35–45 words",d:"Introduce the problem clearly. State its significance. Signal that solutions will follow."},
+{l:"Body 1 — Problem developed",w:"45–55 words",d:"Causes, scale, or impact. This paragraph justifies why your solutions are necessary."},
+{l:"Body 2 — Solutions",w:"60–70 words",d:"Two realistic solutions. For each: what it is, how it works, why it's feasible."},
+{l:"Conclusion",w:"35–45 words",d:"Restate the problem briefly. Reinforce the solutions. End with an optimistic or call-to-action sentence."}],
+tips:[{t:"Match solution scope to problem scope",d:"National-scale problem + 'people should recycle more' = weak. Match the scale."},
+{t:"Specific beats generic",d:"A thought-through specific solution shows higher-order thinking. Vague solutions kill marks."},
+{t:"Can merge Body 1+2 at 250 words",d:"One paragraph on the problem, one longer paragraph on two solutions, then conclusion."}]},
+
+descriptive:{title:"Descriptive essay",alias:"Overlaps with: Reflective, Personal, Narrative",sigs:["Describe","Vivid details","Appearance","Atmosphere","A place or person that…"],
+paras:[{l:"Introduction",w:"35–45 words",d:"Introduce the subject. One strong sensory or atmospheric detail. Evoke, don't explain."},
+{l:"Body 1 — Surface details",w:"55–65 words",d:"What it looks, sounds, feels like. Specific nouns and precise adjectives. Show, don't tell."},
+{l:"Body 2 — Deeper qualities",w:"55–65 words",d:"What makes it meaningful or memorable. Move from surface to impression. C1 language shines here."},
+{l:"Conclusion",w:"30–40 words",d:"A final image or feeling. Don't summarise — end with atmosphere."}],
+tips:[{t:"Specific beats vague every time",d:"'A tall old building' is weak. 'A crumbling building with iron-framed windows' is C1. Precision is the mark."},
+{t:"Descriptive doesn't ban analysis",d:"Describing a person's influence — let the specific details carry analytical weight."},
+{t:"Vary sentence structure",d:"Mix short punchy sentences with longer flowing ones. Avoid five sentences starting with 'It was'."}]},
+
+narrative:{title:"Narrative essay",alias:"Overlaps with: Reflective, Personal",sigs:["A time when…","A significant moment…","Tell the story of…","Recount…","What happened when…"],
+paras:[{l:"Introduction — Setting",w:"40–50 words",d:"When, where, who. Drop the reader into a moment. Build tension or curiosity immediately."},
+{l:"Body 1 — Events",w:"55–65 words",d:"One chain of events, not a list. Time markers: 'At first…', 'Then…', 'As soon as…'"},
+{l:"Body 2 — Turning point",w:"45–55 words",d:"The key moment. Slow it down here. Add sensory detail at the climax."},
+{l:"Conclusion — Resolution",w:"35–45 words",d:"How it ended and what it meant. A reflective final sentence lands better than stating a lesson."}],
+tips:[{t:"Start in the middle of action",d:"Drop the reader into a moment of tension. Don't warm up slowly."},
+{t:"One story thread only at 250 words",d:"One event, one turning point, one resolution. Compression is a skill."},
+{t:"Show emotion through action",d:"'I was terrified' = telling. 'My hands wouldn't stop shaking' = showing. Examiners reward the second."}]},
+
+reflective:{title:"Reflective essay",alias:"Overlaps with: Personal, Narrative",sigs:["Reflect on…","How it changed you","What you learned","Looking back…","The impact of… on you"],
+paras:[{l:"Introduction",w:"35–45 words",d:"Introduce the experience or moment. Brief context. End with a hint of its significance."},
+{l:"Body 1 — The experience",w:"50–60 words",d:"What happened — enough detail to make the reflection meaningful, not a full story."},
+{l:"Body 2 — The reflection",w:"55–65 words",d:"Core of the essay. What did you think and feel? What did you understand that you didn't before?"},
+{l:"Conclusion",w:"35–45 words",d:"How it shaped you. What changed in your thinking or values. Avoid clichés."}],
+tips:[{t:"Reflection is not description",d:"'It was interesting' = description. 'It made me question my assumptions' = reflection. Push deeper."},
+{t:"Honest beats impressive",d:"A genuine small insight is more convincing than a fabricated grand life-changing revelation."},
+{t:"Use tense shifts deliberately",d:"Past for events, present for current beliefs. 'I didn't understand then, but I now realise…' = C1 maturity."}]},
+
+personal:{title:"Personal essay",alias:"Overlaps with: Reflective, Opinion, Narrative",sigs:["My experience…","About yourself","Your goals","A person who influenced you"],
+paras:[{l:"Introduction",w:"35–45 words",d:"Introduce yourself in relation to the topic. Warm, confident, first-person voice from line one."},
+{l:"Body 1 — Experience or view",w:"55–65 words",d:"Main point grounded in a specific moment from your life. Personal essays live in the specific."},
+{l:"Body 2 — Deeper dimension",w:"50–60 words",d:"A second aspect, complication, or how your view evolved. This separates C1 from B2."},
+{l:"Conclusion",w:"35–45 words",d:"Who you are now, what you believe. End with a sense of your voice and values."}],
+tips:[{t:"Voice is the whole point",d:"If your personality doesn't come through, it's a failed personal essay. Let your conviction show."},
+{t:"Specific moments over general claims",d:"'I have always loved science' is weak. A specific moment that grounds that love is the real opening."},
+{t:"Personal does not mean informal",d:"First person + honest voice + real examples — yes. Slang, contractions, incomplete sentences — no."}]}
+};
+
+function openEssay(k){
+  var d=E[k];
+  var btns=document.querySelectorAll('#tab-essays .pill');
+  btns.forEach(function(b){if(b.getAttribute('onclick')==="openEssay('"+k+"')"){setActive('e',b)}});
+  var sigs=d.sigs.map(function(s){return '<span class="sig">'+s+'</span>'}).join('');
+  var ps=d.paras.map(function(p){return '<div class="pblock"><div class="phead"><span class="pname">'+p.l+'</span><span class="pw">'+p.w+'</span></div><div class="pdesc">'+p.d+'</div></div>'}).join('');
+  var ts=d.tips.map(function(t){return '<div class="tblock"><strong>'+t.t+':</strong> '+t.d+'</div>'}).join('');
+  document.getElementById('ecard').innerHTML='<div class="card"><div class="chead"><span class="ctitle">'+d.title+'</span><span class="calias">'+d.alias+'</span></div><div class="slabel" style="margin-bottom:6px">Prompt signal words</div><div class="sigs">'+sigs+'</div><div class="cols"><div><div class="clabel">Structure for 250 words</div>'+ps+'</div><div><div class="clabel">Exam tips</div>'+ts+'</div></div></div>';
+  document.getElementById('ecard').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ── DIALOGUES ── */
+var D={
+advice:{title:"Advice / Problem-Solving dialogue",alias:"Topics: cybercrime, stress, online safety, environment",
+exs:[
+{n:"Exchange 1",f:"Introduce the problem",a:"Opens by describing a specific problem. Name what happened — don't be vague.",b:"Responds with concern and asks a clarifying question to understand the situation fully.",ph:["What happened exactly?","Could you explain the situation?","When did this start?","That sounds serious — tell me more."]},
+{n:"Exchange 2",f:"Explain causes / details",a:"Elaborates — causes, how it started, what's been tried. More than one sentence.",b:"Acknowledges, shows empathy, and identifies the core issue.",ph:["I can see why you're worried.","So the main issue is…","That must have been difficult."]},
+{n:"Exchange 3",f:"First piece of advice",a:"Gives one clear, specific piece of advice with a reason — not just a command.",b:"Responds thoughtfully — accepts or questions it. Never just say 'good idea'.",ph:["If I were you, I would…","I strongly advise you to…","It would be better to…","You ought to…"]},
+{n:"Exchange 4",f:"Second advice / deeper solution",a:"Offers a second, different approach. Can reference consequences of not acting.",b:"Reacts — agrees, adds a concern, or asks how to implement it.",ph:["Another thing you could do is…","Have you considered…?","It would be wise to…","You should also…"]},
+{n:"Exchange 5",f:"Resolution / commitment",a:"Commits to a course of action, expresses gratitude or relief.",b:"Encourages and closes positively.",ph:["I'll definitely try that.","Thanks, I feel much better about this.","I'm glad I could help.","Let me know how it goes."]}
+],
+tips:[{t:"The problem must be specific",d:"Vague problems get vague advice. Name the issue clearly in Exchange 1 — precision earns marks."},
+{t:"Advice must have reasons",d:"'You should stop using social media' is B2. 'You should limit usage because constant exposure disrupts concentration' is C1."},
+{t:"Speaker A is not passive",d:"The person with the problem should push back, ask questions, or add detail — not just accept every suggestion."}]},
+
+preference:{title:"Preference / Persuasion dialogue",alias:"Topics: online vs classroom, home vs restaurant, remote vs office",
+exs:[
+{n:"Exchange 1",f:"State preferences",a:"States their preference clearly and gives one reason.",b:"States a different preference and gives one reason.",ph:["I'd rather…","I prefer… because…","I would much rather… than…"]},
+{n:"Exchange 2",f:"Develop reasons",a:"Expands their case with a second, different reason or a specific example.",b:"Counters with a key advantage of their preference.",ph:["One major advantage is…","The main benefit is…","What I find particularly useful is…"]},
+{n:"Exchange 3",f:"Challenge / polite disagreement",a:"Acknowledges B's point but counters it with a drawback or rebuttal.",b:"Acknowledges A, then pushes back with a stronger point.",ph:["That's true, but…","I see your point, however…","I understand your view, but…","Don't you think that…?"]},
+{n:"Exchange 4",f:"Deeper persuasion",a:"Makes their strongest argument — something B hasn't addressed yet.",b:"Responds and makes a final persuasive push.",ph:["It would be more beneficial to…","Surely you'd agree that…","Consider the fact that…","When you weigh it all up…"]},
+{n:"Exchange 5",f:"Conclusion / partial agreement",a:"Concedes a point or reaches a compromise — natural, not forced.",b:"Confirms the agreed position or agrees to disagree respectfully.",ph:["You've convinced me on that point.","I agree with your suggestion, although…","That sounds reasonable.","I suppose we see it differently, but I respect your view."]}
+],
+tips:[{t:"Never fully cave in Exchange 5",d:"A total surrender reads as weak at C1. Partial agreement or 'agree to disagree' is more natural and shows higher-level discourse."},
+{t:"Each exchange must add new content",d:"Don't repeat the same reason. If A said 'it's cheaper' in Exchange 1, A cannot say 'it costs less' in Exchange 3."},
+{t:"Polite disagreement = C1 marker",d:"'That's true, but…' and 'I see your point, however…' are not filler — they are the discourse markers examiners look for."}]},
+
+interview:{title:"Interview / Expert Discussion dialogue",alias:"Format: host or journalist + expert or professor",
+exs:[
+{n:"Exchange 1",f:"Welcome + open question",a:"Welcomes the guest. Asks a broad opening question about the topic.",b:"Gives a substantive answer — defines the issue, states its scale or significance.",ph:["Could you tell us about…?","Welcome. What is your view on…?","One major factor is…","Research suggests that…"]},
+{n:"Exchange 2",f:"Drill into causes",a:"Asks specifically about causes or origins.",b:"Gives 1–2 clear causes with explanation. Uses academic register.",ph:["What are the main causes of…?","What has led to this situation?","It is important to note that…","A key contributing factor is…"]},
+{n:"Exchange 3",f:"Effects / impact",a:"Asks about consequences on people or society.",b:"Explains impact with a concrete example or data reference.",ph:["How does this affect…?","What are the consequences for…?","In my professional opinion…","Evidence indicates that…"]},
+{n:"Exchange 4",f:"Solutions / recommendations",a:"Asks what can or should be done.",b:"Gives specific, realistic recommendations — not vague generalities.",ph:["How can society address this?","What solutions would you recommend?","A possible solution would be…","It would be advisable to…"]},
+{n:"Exchange 5",f:"Closing / future outlook",a:"Asks for a final thought or future prediction.",b:"Gives a forward-looking, cautiously optimistic or realistic statement.",ph:["What does the future hold?","Any final message for our audience?","If current trends continue…","The key will be…"]}
+],
+tips:[{t:"The expert must sound like an expert",d:"'Research suggests', 'evidence indicates', 'in my professional opinion' — these carry the register of expertise. Vague answers break the role."},
+{t:"The interviewer guides, not comments",d:"Interviewers ask questions and brief follow-ups — no long opinions. Keep the interviewer's turns shorter than the expert's."},
+{t:"Follow the arc: Cause → Effect → Solution",d:"Most interview dialogues follow this logical sequence. If your five exchanges follow this arc, the dialogue writes itself."}]},
+
+debate:{title:"Two-Sided Debate dialogue",alias:"Format: two friends or students with opposing views",
+exs:[
+{n:"Exchange 1",f:"State opposing positions",a:"States their position clearly and gives one reason.",b:"Disagrees, states the opposite position, and gives one reason.",ph:["I firmly believe that…","In my view…","I'm afraid I disagree — I think…","I couldn't disagree more. In fact…"]},
+{n:"Exchange 2",f:"Develop arguments",a:"Gives a second, different argument supporting their side.",b:"Responds to A's argument and develops their own further.",ph:["Furthermore…","What's more…","This is supported by the fact that…","I'd counter that by saying…"]},
+{n:"Exchange 3",f:"Challenge each other",a:"Directly challenges one of B's points — why is it flawed or limited?",b:"Defends their point and turns it back on A.",ph:["But surely you'd have to admit that…","That argument falls short because…","You're overlooking the fact that…","That may be true in theory, but in practice…"]},
+{n:"Exchange 4",f:"Concession + stronger argument",a:"Concedes a minor point to B, but strengthens their own main claim.",b:"Does the same — small concession, stronger push.",ph:["You have a point, but the greater issue is…","I agree to some extent, however…","Fair enough, but that doesn't change the fact that…"]},
+{n:"Exchange 5",f:"Balanced close",a:"Suggests they've reached the limits of the debate. Proposes a nuanced conclusion.",b:"Agrees the issue is complex and acknowledges the value of both views.",ph:["I suppose this is a matter of…","Perhaps the truth lies somewhere between…","I think we can agree that…","This clearly isn't a black-and-white issue."]}
+],
+tips:[{t:"Both speakers must have equal depth",d:"A strong Speaker A with a weak Speaker B looks like a monologue. Both sides must be genuinely argued."},
+{t:"The close must be balanced, not a winner",d:"One side 'winning' the debate looks immature at C1. A nuanced, reflective close shows higher-level discourse."},
+{t:"Use adversative connectors deliberately",d:"'However', 'Nevertheless', 'That said', 'On the contrary' — these are the grammar of debate. Use them intentionally."}]},
+
+plans:{title:"Future Plans / Ambitions dialogue",alias:"Topics: careers, university, entrepreneurship, goals",
+exs:[
+{n:"Exchange 1",f:"Share your ambition",a:"States their ambition or future plan clearly and with conviction.",b:"Reacts positively and shares their own ambition or asks a follow-up question.",ph:["My ambition is to…","I hope to become…","I intend to…","I'm planning to…","That sounds promising — tell me more."]},
+{n:"Exchange 2",f:"Explain motivations",a:"Explains why they want this — what drives them.",b:"Connects this to their own experience or shares their own motivation.",ph:["What made you choose…?","I've always been passionate about…","My main motivation is…","I want to make a difference in…"]},
+{n:"Exchange 3",f:"Steps and preparation",a:"Outlines concrete steps they are taking or planning.",b:"Adds a challenge or question about how to deal with obstacles.",ph:["To achieve this, I plan to…","I'm currently working on…","One important step is…","Have you thought about what happens if…?"]},
+{n:"Exchange 4",f:"Challenges and responses",a:"Acknowledges a real challenge and explains how they will handle it.",b:"Offers a suggestion or shares how they are handling their own challenges.",ph:["One challenge I foresee is…","However, I believe I can overcome this by…","It would be wise to…","You might want to consider…"]},
+{n:"Exchange 5",f:"Encouragement and close",a:"Both express mutual support and confidence in each other's plans.",b:"Closes on a forward-looking, grounded optimistic note.",ph:["I'm sure you'll do well if you…","It's great that you have a clear plan.","I look forward to seeing where we both end up.","The key is to stay focused on…"]}
+],
+tips:[{t:"Plans must be specific",d:"'I want to be successful' is not a plan. 'I intend to study biomedical engineering and then specialise in AI diagnostics' is a plan."},
+{t:"Show awareness of challenges",d:"A C1 speaker doesn't just describe a dream — they acknowledge real obstacles and have thought through responses."},
+{t:"Both speakers must have ambitions",d:"This type fails if only one person has a plan. Both should share their own vision and engage with each other's."}]}
+};
+
+function openDial(k){
+  var d=D[k];
+  var btns=document.querySelectorAll('#tab-dialogues .pill');
+  btns.forEach(function(b){if(b.getAttribute('onclick')==="openDial('"+k+"')"){setActive('d',b)}});
+  var exs=d.exs.map(function(e){
+    var phr=e.ph.map(function(p){return '<span class="ph-tag">'+p+'</span>'}).join('');
+    return '<div class="exblock"><div class="exhead"><span class="exnum">'+e.n+'</span><span class="exfunc">'+e.f+'</span></div><div class="exroles"><b>Speaker A:</b> '+e.a+'<br><b>Speaker B:</b> '+e.b+'</div><div class="phrases">'+phr+'</div></div>';
+  }).join('');
+  var ts=d.tips.map(function(t){return '<div class="tblock"><strong>'+t.t+':</strong> '+t.d+'</div>'}).join('');
+  document.getElementById('dcard').innerHTML='<div class="card"><div class="chead"><span class="ctitle">'+d.title+'</span><span class="calias">'+d.alias+'</span></div><div class="cols"><div><div class="clabel">5-Exchange structure</div>'+exs+'</div><div><div class="clabel">Exam tips</div>'+ts+'</div></div></div>';
+  document.getElementById('dcard').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ── PROMPT BANK ── */
+var essayP=[
+{t:"Some educators argue that artificial intelligence will eventually replace human teachers entirely. To what extent do you agree with this view?",type:"Argumentative",tc:"ba",diff:"harder"},
+{t:"Social media platforms claim to connect people, yet critics argue they have created a more divided and anxious society. Discuss both views and give your own opinion.",type:"Discussion",tc:"ba",diff:"hard"},
+{t:"As governments and corporations collect increasing amounts of personal data, the right to digital privacy is under serious threat. Explain the main risks and argue for stronger protections.",type:"Problem-Solution",tc:"bb",diff:"hard"},
+{t:"Artificial intelligence poses significant ethical risks that current regulations are not equipped to address. Do you agree or disagree?",type:"Argumentative",tc:"ba",diff:"harder"},
+{t:"Automation will ultimately create more jobs than it destroys. To what extent is this claim supported by evidence? Discuss both sides and give your view.",type:"Discussion",tc:"ba",diff:"harder"},
+{t:"Compare the advantages and disadvantages of investing in renewable energy sources versus continuing to rely on fossil fuels.",type:"Compare & Contrast",tc:"bb",diff:"hard"},
+{t:"Governments, not individuals, bear primary responsibility for addressing climate change. Discuss both perspectives and give your opinion.",type:"Discussion",tc:"ba",diff:"hard"},
+{t:"Describe the features of a truly sustainable city and explain what steps are needed to make existing cities more environmentally responsible.",type:"Problem-Solution",tc:"bb",diff:"hard"},
+{t:"Online learning has transformed education, but it cannot fully replace the experience of the traditional classroom. To what extent do you agree?",type:"Argumentative",tc:"ba",diff:"hard"},
+{t:"A gap year between school and university can be more valuable than going directly into higher education. Discuss both views and give your own opinion.",type:"Discussion",tc:"ba",diff:"hard"},
+{t:"Excessive academic pressure on students is causing a mental health crisis that schools and governments are failing to address. Write a problem-solution essay.",type:"Problem-Solution",tc:"bb",diff:"harder"},
+{t:"Science, technology, engineering and mathematics should be compulsory throughout a student's entire education. Do you agree or disagree?",type:"Argumentative",tc:"ba",diff:"hard"},
+{t:"Genetic engineering offers enormous potential benefits for medicine and agriculture, but also carries serious risks. Discuss both views and give your opinion.",type:"Discussion",tc:"ba",diff:"harder"},
+{t:"The spread of misinformation online is one of the greatest threats to democratic society today. Argue for the most effective ways to address this problem.",type:"Problem-Solution",tc:"bb",diff:"harder"},
+{t:"In modern society, the pressure to achieve professional success has made it increasingly difficult to maintain a healthy work-life balance. Discuss the causes and effects of this problem.",type:"Cause & Effect",tc:"bb",diff:"hard"},
+{t:"Voluntary work benefits society as a whole more than it benefits the individual volunteer. Do you agree or disagree?",type:"Argumentative",tc:"ba",diff:"hard"}
+];
+
+var dialP=[
+{t:"Write a dialogue of FIVE exchanges between two students. One believes that artificial intelligence should play a major role in education, while the other believes that excessive dependence on AI may negatively affect students' critical thinking skills.",type:"Two-Sided Debate",tc:"bd3",diff:"hard"},
+{t:"Write a dialogue of FIVE exchanges between a software engineer and a university student discussing whether artificial intelligence should be subject to stricter ethical regulations.",type:"Interview / Expert Discussion",tc:"bd3",diff:"harder"},
+{t:"Write a dialogue of FIVE exchanges between two friends. One of them spends too much time on social media and is struggling to focus on his studies. The other advises him on how to manage his time more effectively.",type:"Advice / Problem-Solving",tc:"bd1",diff:"hard"},
+{t:"Write a dialogue of FIVE exchanges between a teacher and a student discussing the dangers of misinformation on social media and practical ways to identify reliable sources.",type:"Interview / Expert Discussion",tc:"bd3",diff:"hard"},
+{t:"Write a dialogue of FIVE exchanges between a student and an IT specialist discussing the importance of protecting personal information online and ways to improve digital privacy.",type:"Interview / Expert Discussion",tc:"bd3",diff:"hard"},
+{t:"Write a dialogue of FIVE exchanges between two colleagues. One prefers working remotely, while the other prefers working from an office. Each gives reasons for their preference and tries to persuade the other.",type:"Preference / Persuasion",tc:"bd2",diff:"hard"},
+{t:"Write a dialogue of FIVE exchanges between a television presenter and an environmental scientist discussing the causes, effects, and potential solutions to climate change.",type:"Interview / Expert Discussion",tc:"bd3",diff:"hard"},
+{t:"Write a dialogue of FIVE exchanges between two friends. One supports investing heavily in renewable energy sources, while the other is concerned about the high costs and impact on the economy.",type:"Two-Sided Debate",tc:"bd3",diff:"hard"},
+{t:"Write a dialogue of FIVE exchanges between a city planner and a local resident discussing how cities can become more environmentally sustainable without compromising quality of life.",type:"Interview / Expert Discussion",tc:"bd3",diff:"harder"},
+{t:"Write a dialogue of FIVE exchanges between a student and his parent. The student wants to take a gap year before university, while the parent is concerned about the consequences of delaying higher education.",type:"Two-Sided Debate",tc:"bd3",diff:"hard"},
+{t:"Write a dialogue of FIVE exchanges between two classmates. One is feeling severely stressed about upcoming exams, and the other offers practical, evidence-based advice on managing academic stress.",type:"Advice / Problem-Solving",tc:"bd1",diff:"hard"},
+{t:"Write a dialogue of FIVE exchanges between two teachers discussing the long-term advantages and disadvantages of online education replacing traditional classroom learning.",type:"Two-Sided Debate",tc:"bd3",diff:"hard"},
+{t:"Write a dialogue of FIVE exchanges between two friends. One believes that automation and AI will create new and better job opportunities, while the other fears it will permanently increase unemployment.",type:"Two-Sided Debate",tc:"bd3",diff:"harder"},
+{t:"Write a dialogue of FIVE exchanges between a scientist and a journalist discussing the benefits and risks of genetic engineering in medicine and food production.",type:"Interview / Expert Discussion",tc:"bd3",diff:"harder"},
+{t:"Write a dialogue of FIVE exchanges between a school counselor and a student discussing the importance of mental health awareness among young people and how schools can better support students.",type:"Interview / Expert Discussion",tc:"bd3",diff:"hard"},
+{t:"Write a dialogue of FIVE exchanges between two employees. One believes that career success requires long working hours, while the other argues that maintaining a healthy work-life balance is essential for sustained performance.",type:"Two-Sided Debate",tc:"bd3",diff:"hard"},
+{t:"Write a dialogue of FIVE exchanges between a young entrepreneur and his friend discussing the realistic benefits and challenges of starting a business immediately after graduation.",type:"Future Plans / Ambitions",tc:"bd4",diff:"hard"},
+{t:"Write a dialogue of FIVE exchanges between two friends discussing how to verify the reliability of online sources and why digital literacy is an essential life skill today.",type:"Advice / Problem-Solving",tc:"bd1",diff:"hard"}
+];
+
+function showP(id,data,idx){
+  var el=document.getElementById(id);
+  if(idx===''){el.classList.remove('show');return;}
+  var d=data[parseInt(idx)];
+  el.innerHTML='<div class="ptext">'+d.t+'</div><div class="pmeta"><span class="badge '+d.tc+'">'+d.type+'</span><span class="badge bdiff '+d.diff+'">'+( d.diff==='hard'?'Hard C1':'Harder C1')+'</span></div>';
+  el.classList.add('show');
+}
+</script>
+</body>
+</html>
